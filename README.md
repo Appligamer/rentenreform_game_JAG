@@ -63,12 +63,12 @@ Plattformübergreifendes Simulations- und Strategiespiel zur deutschen Rentenver
 
 
 <details open>
-<summary><strong>Aktueller Stand (2026-11-27) — Vollständiges Protokoll öffnen: <a href="Protocoll.md">Protocoll.md</a></strong></summary>
+<summary><strong>Aktueller Stand (2026-11-29) — Vollständiges Protokoll öffnen: <a href="Protocoll.md">Protocoll.md</a></strong></summary>
 
+- **Interaktives Live-Tutorial (Neu):** Geführte, mit `motion` animierte Spotlight-Tour direkt über die gesamte Spielseite (`CampaignHud`, 4 Vitalwert-Ringe, Dilemma, Reformkarten, Prognose-Chart) mit nahtlosem Ausblenden beim Start in Runde 1 (`2026`).
 - **Xcode-Projekte strikt getrennt:** `GenerationZukunft_macOS.xcodeproj` (macOS-only, Schema `Runner`) und `GenerationZukunft_iOS.xcodeproj` (iOS & iPadOS 15.0+, Schema `GenerationZukunft_iOS`).
-- **iPhone-11- & Watchdog-/SIGKILL-Fix:** `WKWebView`-Start und `LocalBundleHTTPServer` aus `viewDidLoad()`/`scene(_:willConnectTo:)` auf `viewDidAppear` + Hintergrund-GCD-Queue verlagert; natives Lade-/Retry-Overlay ergänzt; ATS-Ausnahmen (`127.0.0.1`, `localhost`), `es2020`/`safari15`-Build-Target, `EINTR`/`EAGAIN`-Socket-Härtung, Offline-Inline-Fallback (`buildInlinedAppHTML`) und explizites `WebKit.framework`-Linking integriert.
-- **Haptisches Feedback:** Web (`Navigator.vibrate` in `web/src/utils/haptics.ts`) + native Swift-`HapticBridge` (iOS Taptic Engine / macOS Trackpad).
-- **Root-Dateien:** `LICENSE.md` (PolyForm Noncommercial License 1.0.0), `README.md` und `Protocoll.md` liegen wieder direkt im Hauptverzeichnis.
+- **iPhone-11- & Watchdog-/SIGKILL-Fix:** `WKWebView`-Start und `LocalBundleHTTPServer` auf `viewDidAppear` + Hintergrund-GCD-Queue verlagert; natives Lade-/Retry-Overlay, ATS-Ausnahmen, `es2020`/`safari15`-Build-Target, gehärteter Socket-Server und Offline-Inline-Fallback integriert.
+- **Root-Dateien:** `LICENSE.md` (PolyForm Noncommercial License 1.0.0), `README.md` und `Protocoll.md` direkt im Hauptverzeichnis.
 
 👉 **[Komplette Historie ab 2026-10-20 in `Protocoll.md` lesen](Protocoll.md)**
 

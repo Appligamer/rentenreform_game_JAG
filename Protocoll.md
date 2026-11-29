@@ -4,7 +4,18 @@
 **Repository:** `https://github.com/Appligamer/rentenreform_game_JAG`  
 **Protokollregel:** Für jeden Kalendertag existiert **genau ein Abschnitt** (`## YYYY-MM-DD`). Alle Änderungen am selben Tag werden direkt in den bestehenden Abschnitt des jeweiligen Tages eingepflegt; erst an einem neuen Kalendertag wird oben ein neuer Tagesabschnitt angelegt.
 
---
+---
+
+## 2026-11-29
+
+### UI/UX-Erweiterung: Interaktives Live-Tutorial auf der echten Spielseite
+- **`web/src/components/game/InteractiveTutorialDock.tsx`:** Neues animiertes Tutorial-Dock (`motion/react`, `AnimatePresence`, `MotionConfig reducedMotion="user"`) mit 5 geführten Schritten direkt auf der vollständigen Spielseite (`Steuerzentrale`, `Die 4 Vitalwert-Ringe`, `Jahres-Dilemma`, `Reformkarten`, `Langzeit-Prognose`), klickbaren Fortschritts-Segmenten und Tastatursteuerung (`←` / `→` / `Esc`).
+- **`web/src/components/GameChallengeScreen.tsx`:** Alle Spielbereiche (`CampaignHud`, die 4 `AppleRadialGauge`-Ringe, `DilemmaPanel`, `ReformCardDeck`, `TrajectoryChart`) werden als reale Gesamtseite dargestellt, fokussierte Bereiche per Spotlight-Rahmen animiert hervorgehoben und automatisch zentriert gescrollt (`scrollIntoView`), während inaktive Bereiche sanft abdimmen. Beim Start in Runde 1 blenden Spotlight-Rahmen und Tutorial-Dock nahtlos aus (`opacity`/`transform`) und geben das Spielfeld ohne Seitenwechsel sofort für Jahr 2026 frei.
+- **`web/src/components/WelcomeScreen.tsx` & `web/src/App.tsx`:** Alte statische Text-Tutorialseite entfernt; „Live-Tutorial starten“ wechselt direkt auf das echte Spielfeld mit aktiviertem `tutorialActive`-Modus (`onFinishTutorial` → nahtloser Übergang in Runde 1).
+- **Verifikation:** `npm run lint` (`tsc --noEmit`), Vite-Production-Build (`web/dist/`) sowie bitgleicher Abgleich (`diff -qr`) in `platforms/ios/Runner/WebBundle` und `platforms/macos/Runner/WebBundle` geprüft.
+
+---
+
 ## 2026-11-27
 
 ### GitHub-Commits (Chronologisch)

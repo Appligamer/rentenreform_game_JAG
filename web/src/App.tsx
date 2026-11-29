@@ -23,6 +23,7 @@ import { DifficultyLevel } from './types';
 
 export default function App() {
   const [showWelcome, setShowWelcome] = useState<boolean>(true);
+  const [tutorialActive, setTutorialActive] = useState<boolean>(false);
   const [currentTab, setCurrentTab] = useState<AppTab>('game');
   const [devMode, setDevMode] = useState<boolean>(false);
   const [errorCount, setErrorCount] = useState<number>(0);
@@ -96,7 +97,17 @@ export default function App() {
   };
 
   const handleStartFromWelcome = () => {
+    setTutorialActive(false);
     setCurrentTab('game');
+    setShowWelcome(false);
+  };
+
+  const handleStartTutorial = () => {
+    if (game.gameStatus !== 'playing' || game.macro.year > 2026) {
+      handleRestartWithNewRun();
+    }
+    setCurrentTab('game');
+    setTutorialActive(true);
     setShowWelcome(false);
   };
 
@@ -109,8 +120,16 @@ export default function App() {
       {!showWelcome && (
         <Navbar
           currentTab={currentTab}
-          onSelectTab={setCurrentTab}
-          onOpenWelcome={() => setShowWelcome(true)}
+          onSelectTab={(tab) => {
+            if (tab !== 'game') {
+              setTutorialActive(false);
+            }
+            setCurrentTab(tab);
+          }}
+          onOpenWelcome={() => {
+            setTutorialActive(false);
+            setShowWelcome(true);
+          }}
           currentYear={game.macro.year}
           devMode={devMode}
           onToggleDevMode={handleToggleDevMode}
@@ -124,6 +143,7 @@ export default function App() {
           <WelcomeScreen
             scores={scoreHistory}
             onStartGame={handleStartFromWelcome}
+            onStartTutorial={handleStartTutorial}
             onClearScores={handleClearScores}
           />
         ) : (
@@ -151,6 +171,8 @@ export default function App() {
                 onRetirementShiftChange={game.setRetirementShiftMonths}
                 forceHaltelinie={game.modifiers.forceHaltelinie48}
                 onToggleHaltelinie={game.toggleHaltelinie}
+                tutorialActive={tutorialActive}
+                onFinishTutorial={() => setTutorialActive(false)}
               />
             )}
 
