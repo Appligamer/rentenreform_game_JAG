@@ -18,7 +18,7 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
-		335B24F12FF7D7FE00323100 /* Runner.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Runner.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		335B24F12FF7D7FE00323100 /* econo=me.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "econo=me.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		335B24FB2FF7D7FE00323100 /* MainFlutterWindow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainFlutterWindow.swift; sourceTree = "<group>"; };
 		335B24FD2FF7D7FE00323100 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		335B24FF2FF7D7FE00323100 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
@@ -64,7 +64,7 @@
 		335B24F22FF7D7FE00323100 /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				335B24F12FF7D7FE00323100 /* Runner.app */,
+				335B24F12FF7D7FE00323100 /* econo=me.app */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -142,7 +142,7 @@
 			);
 			name = Runner;
 			productName = Runner;
-			productReference = 335B24F12FF7D7FE00323100 /* Runner.app */;
+			productReference = 335B24F12FF7D7FE00323100 /* econo=me.app */;
 			productType = "com.apple.product-type.application";
 		};
 /* End PBXNativeTarget section */
@@ -246,7 +246,8 @@
 				INFOPLIST_FILE = platforms/macos/Runner/Info.plist;
 				MACOSX_DEPLOYMENT_TARGET = 12.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.appligamer.rentenreformGameJAG;
-				PRODUCT_NAME = "$(TARGET_NAME)";
+				PRODUCT_MODULE_NAME = Runner;
+				PRODUCT_NAME = "econo=me";
 				SDKROOT = macosx;
 				SUPPORTED_PLATFORMS = macosx;
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
@@ -277,7 +278,8 @@
 				INFOPLIST_FILE = platforms/macos/Runner/Info.plist;
 				MACOSX_DEPLOYMENT_TARGET = 12.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.appligamer.rentenreformGameJAG;
-				PRODUCT_NAME = "$(TARGET_NAME)";
+				PRODUCT_MODULE_NAME = Runner;
+				PRODUCT_NAME = "econo=me";
 				SDKROOT = macosx;
 				SUPPORTED_PLATFORMS = macosx;
 				SWIFT_COMPILATION_MODE = wholemodule;

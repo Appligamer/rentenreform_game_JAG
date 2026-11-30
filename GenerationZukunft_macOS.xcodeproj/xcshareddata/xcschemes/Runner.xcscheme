@@ -15,7 +15,7 @@
             <BuildableReference
                BuildableIdentifier = "primary"
                BlueprintIdentifier = "335B24F02FF7D7FE00323100"
-               BuildableName = "Runner.app"
+               BuildableName = "econo=me.app"
                BlueprintName = "Runner"
                ReferencedContainer = "container:GenerationZukunft_macOS.xcodeproj">
             </BuildableReference>
@@ -44,7 +44,7 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "335B24F02FF7D7FE00323100"
-            BuildableName = "Runner.app"
+            BuildableName = "econo=me.app"
             BlueprintName = "Runner"
             ReferencedContainer = "container:GenerationZukunft_macOS.xcodeproj">
          </BuildableReference>

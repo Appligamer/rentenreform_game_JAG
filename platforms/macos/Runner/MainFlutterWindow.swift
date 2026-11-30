@@ -83,6 +83,14 @@ final class MacGameViewController: NSViewController, WKNavigationDelegate, WKUID
     loadingContainer.wantsLayer = true
     loadingContainer.layer?.backgroundColor = NSColor.black.cgColor
 
+    let card = NSView()
+    card.translatesAutoresizingMaskIntoConstraints = false
+    card.wantsLayer = true
+    card.layer?.backgroundColor = NSColor(srgbRed: 0.086, green: 0.086, blue: 0.09, alpha: 1.0).cgColor
+    card.layer?.cornerRadius = 16
+    card.layer?.borderWidth = 1
+    card.layer?.borderColor = NSColor(white: 1.0, alpha: 0.12).cgColor
+
     let stack = NSStackView()
     stack.translatesAutoresizingMaskIntoConstraints = false
     stack.orientation = .vertical
@@ -100,10 +108,10 @@ final class MacGameViewController: NSViewController, WKNavigationDelegate, WKUID
     loadingTitleLabel.alignment = .center
 
     loadingStatusLabel.font = NSFont.systemFont(ofSize: 14, weight: .regular)
-    loadingStatusLabel.textColor = NSColor(srgbRed: 0.53, green: 0.53, blue: 0.55, alpha: 1.0)
+    loadingStatusLabel.textColor = NSColor(srgbRed: 0.63, green: 0.63, blue: 0.66, alpha: 1.0)
     loadingStatusLabel.alignment = .center
     loadingStatusLabel.maximumNumberOfLines = 4
-    loadingStatusLabel.preferredMaxLayoutWidth = 480
+    loadingStatusLabel.preferredMaxLayoutWidth = 440
 
     retryButton.bezelStyle = .rounded
     retryButton.controlSize = .large
@@ -118,7 +126,8 @@ final class MacGameViewController: NSViewController, WKNavigationDelegate, WKUID
     stack.addArrangedSubview(loadingStatusLabel)
     stack.addArrangedSubview(retryButton)
 
-    loadingContainer.addSubview(stack)
+    card.addSubview(stack)
+    loadingContainer.addSubview(card)
     view.addSubview(loadingContainer)
 
     NSLayoutConstraint.activate([
@@ -127,10 +136,16 @@ final class MacGameViewController: NSViewController, WKNavigationDelegate, WKUID
       loadingContainer.leadingAnchor.constraint(equalTo: view.leadingAnchor),
       loadingContainer.trailingAnchor.constraint(equalTo: view.trailingAnchor),
 
-      stack.centerXAnchor.constraint(equalTo: loadingContainer.centerXAnchor),
-      stack.centerYAnchor.constraint(equalTo: loadingContainer.centerYAnchor),
-      stack.leadingAnchor.constraint(greaterThanOrEqualTo: loadingContainer.leadingAnchor, constant: 32),
-      stack.trailingAnchor.constraint(lessThanOrEqualTo: loadingContainer.trailingAnchor, constant: -32),
+      card.centerXAnchor.constraint(equalTo: loadingContainer.centerXAnchor),
+      card.centerYAnchor.constraint(equalTo: loadingContainer.centerYAnchor),
+      card.widthAnchor.constraint(lessThanOrEqualToConstant: 520),
+      card.leadingAnchor.constraint(greaterThanOrEqualTo: loadingContainer.leadingAnchor, constant: 24),
+      card.trailingAnchor.constraint(lessThanOrEqualTo: loadingContainer.trailingAnchor, constant: -24),
+
+      stack.topAnchor.constraint(equalTo: card.topAnchor, constant: 28),
+      stack.bottomAnchor.constraint(equalTo: card.bottomAnchor, constant: -28),
+      stack.leadingAnchor.constraint(equalTo: card.leadingAnchor, constant: 32),
+      stack.trailingAnchor.constraint(equalTo: card.trailingAnchor, constant: -32),
     ])
   }
 

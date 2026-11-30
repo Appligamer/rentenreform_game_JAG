@@ -65,7 +65,7 @@ Plattformübergreifendes Simulations- und Strategiespiel zur deutschen Rentenver
 <details open>
 <summary><strong>Aktueller Stand (2026-11-30) — Vollständiges Protokoll öffnen: <a href="Protocoll.md">Protocoll.md</a></strong></summary>
 
-- **macOS Boot-Blackscreen-Fix:** `WKWebView`-Initialisierung und `LocalBundleHTTPServer`-Start aus `awakeFromNib()`/`viewDidLoad()` auf `viewDidAppear()` + Hintergrund-Queue verlagert; natives AppKit-Lade-/Retry-Overlay, `WebKit.framework`-Link, ATS-Ausnahmen (`127.0.0.1`/`localhost`) und JIT-Entitlements in Debug & Release ergänzt.
+- **macOS Boot-Fix, `econo=me`-Dock-Name & Icon:** `WKWebView`-Start auf `viewDidAppear()` + Hintergrund-Queue verlagert, sichtbare `#161617`-Lade-/Retry-Card, Offline-Inline-Fallback (`<script>` vor `</body>`), vollständige macOS-AppIcons (`16x16`–`512x512@2x`), Dock-/App-Name `econo=me`, `WebKit.framework`-Link, ATS/LocalNetwork und JIT-Entitlements ergänzt.
 - **Interaktives Live-Tutorial:** Geführte, mit `motion` animierte Spotlight-Tour direkt über die gesamte Spielseite (`CampaignHud`, 4 Vitalwert-Ringe, Dilemma, Reformkarten, Prognose-Chart) mit nahtlosem Ausblenden beim Start in Runde 1 (`2026`).
 - **Xcode-Projekte strikt getrennt:** `GenerationZukunft_macOS.xcodeproj` (macOS-only, Schema `Runner`) und `GenerationZukunft_iOS.xcodeproj` (iOS & iPadOS 15.0+, Schema `GenerationZukunft_iOS`).
 - **iPhone-11- & Watchdog-/SIGKILL-Fix:** `WKWebView`-Start und `LocalBundleHTTPServer` auf `viewDidAppear` + Hintergrund-GCD-Queue verlagert; natives Lade-/Retry-Overlay, ATS-Ausnahmen, `es2020`/`safari15`-Build-Target, gehärteter Socket-Server und Offline-Inline-Fallback integriert.
