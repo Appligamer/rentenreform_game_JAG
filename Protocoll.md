@@ -6,6 +6,21 @@
 
 ---
 
+## 2026-11-30
+
+### macOS Boot-Blackscreen-Prävention & WebKit-Härtung (`GenerationZukunft_macOS.xcodeproj`)
+- **`platforms/macos/Runner/MainFlutterWindow.swift`:**
+  - `MainFlutterWindow.awakeFromNib()` ruft nun zuerst `super.awakeFromNib()` auf und weist `MacGameViewController` sauber zu.
+  - `MacGameViewController` nutzt einen echten Backing-`NSView`-Container mit AutoLayout-Constraints statt `self.view = webView` direkt.
+  - Die Erstellung und das Laden von `WKWebView` wurden aus `awakeFromNib()`/`viewDidLoad()` auf **`viewDidAppear()` + `DispatchQueue.main.async`** (mit `startBootIfNeeded()`-Absicherung in `AppDelegate`) verlagert, sodass die WebView erst nach dem `makeKeyAndOrderFront` auf einer aktiven Fensterfläche initialisiert wird; `LocalBundleHTTPServer.restartIfNeeded()` startet nicht-blockierend auf `DispatchQueue.global(qos: .userInitiated)`.
+  - Natives AppKit-Lade-/Status- und Retry-Overlay (`NSProgressIndicator`, Status-Label, „Erneut laden“-Button) verhindert stumme schwarze Fenster beim Boot oder bei Fehlern; `0,35 s`-Post-`didFinish`-Mount-Check + Watchdog + Terminations-Limit (`webContentTerminationCount`) verhindern Endlos-Reload-Schleifen und schalten bei Bedarf automatisch auf `loadInlinedFallback` um.
+- **`platforms/macos/Runner/AppDelegate.swift`:** Aktivierung der App, `makeKeyAndOrderFront`, Fallback-Trigger für `startBootIfNeeded()` sowie `applicationShouldHandleReopen` für erneutes Öffnen über das Dock ergänzt.
+- **`platforms/macos/Runner/Info.plist`, `DebugProfile.entitlements` & `Release.entitlements`:** `NSAppTransportSecurity` um `NSAllowsArbitraryLoadsInWebContent` sowie explizite `NSExceptionDomains` (`127.0.0.1`, `localhost`) erweitert; `com.apple.security.cs.allow-jit` und `com.apple.security.cs.allow-unsigned-executable-memory` für Debug und Release (Standard-Konfiguration) ergänzt.
+- **`GenerationZukunft_macOS.xcodeproj/project.pbxproj`:** `WebKit.framework` explizit in die `Frameworks`-Build-Phase des Targets `Runner` verlinkt (`MainMenu.xib` mit `toolsVersion="25408"` beibehalten).
+- **Verifikation:** `npm run lint` (`tsc --noEmit`), Vite-Build (`web/dist/`), bitgleicher Abgleich (`diff -qr`) nach `platforms/macos/Runner/WebBundle` und `platforms/ios/Runner/WebBundle`, Swift-Syntax-/Klammerprüfung, XML-/Plist-/XIB-/Entitlements-Checks sowie `bash -n` geprüft.
+
+---
+
 ## 2026-11-29
 
 ### UI/UX-Erweiterung: Interaktives Live-Tutorial auf der echten Spielseite

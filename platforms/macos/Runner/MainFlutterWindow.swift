@@ -20,43 +20,201 @@ class MainFlutterWindow: NSWindow {
 }
 #else
 final class MacGameViewController: NSViewController, WKNavigationDelegate, WKUIDelegate {
-  private var webView: WKWebView!
+  private var webView: WKWebView?
   private let schemeHandler = BundleSchemeHandler()
   private var localServer: LocalBundleHTTPServer?
   private var watchdogWorkItem: DispatchWorkItem?
   private var didUseInlinedFallback = false
+  private var hasStartedInitialLoad = false
+  private var webContentTerminationCount = 0
+  private var activeObserver: NSObjectProtocol?
+
+  private let loadingContainer = NSView()
+  private let loadingSpinner = NSProgressIndicator()
+  private let loadingTitleLabel = NSTextField(labelWithString: "Generation Zukunft")
+  private let loadingStatusLabel = NSTextField(wrappingLabelWithString: "Simulation wird vorbereitet…")
+  private let retryButton = NSButton(title: "Erneut laden", target: nil, action: nil)
 
   deinit {
     watchdogWorkItem?.cancel()
+    if let observer = activeObserver {
+      NotificationCenter.default.removeObserver(observer)
+    }
     webView?.configuration.userContentController.removeScriptMessageHandler(forName: HapticBridge.handlerName)
     localServer?.stop()
   }
 
   override func loadView() {
-    let config = BundleSchemeHandler.makeConfiguration(schemeHandler: schemeHandler)
-    #if DEBUG
-    config.preferences.setValue(true, forKey: "developerExtrasEnabled")
-    #endif
-
-    let wv = WKWebView(frame: NSRect(x: 0, y: 0, width: 1280, height: 820), configuration: config)
-    wv.autoresizingMask = [.width, .height]
-    wv.navigationDelegate = self
-    wv.uiDelegate = self
-    if #available(macOS 12.0, *) {
-      wv.underPageBackgroundColor = NSColor.black
-    }
-    #if DEBUG
-    if #available(macOS 13.3, *) {
-      wv.isInspectable = true
-    }
-    #endif
-    self.webView = wv
-    self.view = wv
+    let rootView = NSView(frame: NSRect(x: 0, y: 0, width: 1280, height: 820))
+    rootView.wantsLayer = true
+    rootView.layer?.backgroundColor = NSColor.black.cgColor
+    rootView.autoresizingMask = [.width, .height]
+    self.view = rootView
   }
 
   override func viewDidLoad() {
     super.viewDidLoad()
+    setupNativeOverlayUI()
+
+    activeObserver = NotificationCenter.default.addObserver(
+      forName: NSApplication.didBecomeActiveNotification,
+      object: nil,
+      queue: .main
+    ) { [weak self] _ in
+      self?.handleDidBecomeActive()
+    }
+  }
+
+  override func viewDidAppear() {
+    super.viewDidAppear()
+    startBootIfNeeded()
+  }
+
+  func startBootIfNeeded() {
+    guard !hasStartedInitialLoad else { return }
+    hasStartedInitialLoad = true
+    DispatchQueue.main.async { [weak self] in
+      self?.initializeWebViewAndLoad()
+    }
+  }
+
+  private func setupNativeOverlayUI() {
+    loadingContainer.translatesAutoresizingMaskIntoConstraints = false
+    loadingContainer.wantsLayer = true
+    loadingContainer.layer?.backgroundColor = NSColor.black.cgColor
+
+    let stack = NSStackView()
+    stack.translatesAutoresizingMaskIntoConstraints = false
+    stack.orientation = .vertical
+    stack.alignment = .centerX
+    stack.spacing = 12
+
+    loadingSpinner.style = .spinning
+    loadingSpinner.controlSize = .regular
+    loadingSpinner.isDisplayedWhenStopped = false
+    loadingSpinner.appearance = NSAppearance(named: .darkAqua)
+    loadingSpinner.startAnimation(nil)
+
+    loadingTitleLabel.font = NSFont.systemFont(ofSize: 22, weight: .bold)
+    loadingTitleLabel.textColor = NSColor(srgbRed: 0.96, green: 0.96, blue: 0.97, alpha: 1.0)
+    loadingTitleLabel.alignment = .center
+
+    loadingStatusLabel.font = NSFont.systemFont(ofSize: 14, weight: .regular)
+    loadingStatusLabel.textColor = NSColor(srgbRed: 0.53, green: 0.53, blue: 0.55, alpha: 1.0)
+    loadingStatusLabel.alignment = .center
+    loadingStatusLabel.maximumNumberOfLines = 4
+    loadingStatusLabel.preferredMaxLayoutWidth = 480
+
+    retryButton.bezelStyle = .rounded
+    retryButton.controlSize = .large
+    retryButton.font = NSFont.systemFont(ofSize: 14, weight: .semibold)
+    retryButton.contentTintColor = NSColor(srgbRed: 0.96, green: 0.62, blue: 0.04, alpha: 1.0)
+    retryButton.target = self
+    retryButton.action = #selector(handleRetryTapped)
+    retryButton.isHidden = true
+
+    stack.addArrangedSubview(loadingSpinner)
+    stack.addArrangedSubview(loadingTitleLabel)
+    stack.addArrangedSubview(loadingStatusLabel)
+    stack.addArrangedSubview(retryButton)
+
+    loadingContainer.addSubview(stack)
+    view.addSubview(loadingContainer)
+
+    NSLayoutConstraint.activate([
+      loadingContainer.topAnchor.constraint(equalTo: view.topAnchor),
+      loadingContainer.bottomAnchor.constraint(equalTo: view.bottomAnchor),
+      loadingContainer.leadingAnchor.constraint(equalTo: view.leadingAnchor),
+      loadingContainer.trailingAnchor.constraint(equalTo: view.trailingAnchor),
+
+      stack.centerXAnchor.constraint(equalTo: loadingContainer.centerXAnchor),
+      stack.centerYAnchor.constraint(equalTo: loadingContainer.centerYAnchor),
+      stack.leadingAnchor.constraint(greaterThanOrEqualTo: loadingContainer.leadingAnchor, constant: 32),
+      stack.trailingAnchor.constraint(lessThanOrEqualTo: loadingContainer.trailingAnchor, constant: -32),
+    ])
+  }
+
+  private func showNativeStatus(message: String, showRetry: Bool) {
+    loadingSpinner.isHidden = showRetry
+    if showRetry {
+      loadingSpinner.stopAnimation(nil)
+    } else {
+      loadingSpinner.startAnimation(nil)
+    }
+    loadingStatusLabel.stringValue = message
+    retryButton.isHidden = !showRetry
+    loadingContainer.alphaValue = 1.0
+    loadingContainer.isHidden = false
+  }
+
+  private func hideNativeOverlay() {
+    guard !loadingContainer.isHidden else { return }
+    NSAnimationContext.runAnimationGroup({ context in
+      context.duration = 0.2
+      loadingContainer.animator().alphaValue = 0.0
+    }) { [weak self] in
+      self?.loadingContainer.isHidden = true
+      self?.loadingSpinner.stopAnimation(nil)
+    }
+  }
+
+  @objc private func handleRetryTapped() {
+    webContentTerminationCount = 0
+    showNativeStatus(message: "Simulation wird neu gestartet…", showRetry: false)
     loadApp()
+  }
+
+  private func initializeWebViewAndLoad() {
+    if webView == nil {
+      let config = BundleSchemeHandler.makeConfiguration(schemeHandler: schemeHandler)
+      #if DEBUG
+      config.preferences.setValue(true, forKey: "developerExtrasEnabled")
+      #endif
+
+      let wv = WKWebView(frame: view.bounds, configuration: config)
+      wv.translatesAutoresizingMaskIntoConstraints = false
+      wv.navigationDelegate = self
+      wv.uiDelegate = self
+      if #available(macOS 12.0, *) {
+        wv.underPageBackgroundColor = NSColor.black
+      }
+      #if DEBUG
+      if #available(macOS 13.3, *) {
+        wv.isInspectable = true
+      }
+      #endif
+
+      view.addSubview(wv, positioned: .below, relativeTo: loadingContainer)
+      NSLayoutConstraint.activate([
+        wv.topAnchor.constraint(equalTo: view.topAnchor),
+        wv.bottomAnchor.constraint(equalTo: view.bottomAnchor),
+        wv.leadingAnchor.constraint(equalTo: view.leadingAnchor),
+        wv.trailingAnchor.constraint(equalTo: view.trailingAnchor),
+      ])
+      self.webView = wv
+    }
+
+    loadApp()
+  }
+
+  private func handleDidBecomeActive() {
+    guard webView != nil, !didUseInlinedFallback, let server = localServer else { return }
+    if server.isHealthy {
+      return
+    }
+    let previousPort = server.port
+    DispatchQueue.global(qos: .userInitiated).async { [weak self] in
+      let url = server.restartIfNeeded()
+      DispatchQueue.main.async {
+        guard let self, let webView = self.webView else { return }
+        if let url, server.port != previousPort {
+          webView.load(URLRequest(url: url))
+          self.scheduleReadinessWatchdog(delaySeconds: 3.5)
+        } else {
+          self.verifyRootMounted(allowFallbackRetry: true)
+        }
+      }
+    }
   }
 
   private func loadApp() {
@@ -64,9 +222,9 @@ final class MacGameViewController: NSViewController, WKNavigationDelegate, WKUID
     watchdogWorkItem?.cancel()
 
     guard let webRoot = schemeHandler.webRootURL, schemeHandler.hasBundledApp else {
-      webView.loadHTMLString(
-        BundleSchemeHandler.fallbackHTML(reason: "Das lokale Spielpaket (WebBundle) wurde im macOS App-Bundle nicht gefunden."),
-        baseURL: nil
+      showNativeStatus(
+        message: "Das lokale Spielpaket (WebBundle) wurde im macOS App-Bundle nicht gefunden.",
+        showRetry: true
       )
       return
     }
@@ -75,30 +233,39 @@ final class MacGameViewController: NSViewController, WKNavigationDelegate, WKUID
       localServer = LocalBundleHTTPServer(rootURL: webRoot)
     }
 
-    if let url = localServer?.restartIfNeeded() {
-      webView.load(URLRequest(url: url))
-      scheduleReadinessWatchdog(delaySeconds: 4.5)
-    } else {
-      loadInlinedFallback()
+    let server = localServer
+    DispatchQueue.global(qos: .userInitiated).async { [weak self] in
+      let url = server?.restartIfNeeded()
+      DispatchQueue.main.async {
+        guard let self, let webView = self.webView else { return }
+        if let url {
+          webView.load(URLRequest(url: url))
+          self.scheduleReadinessWatchdog(delaySeconds: 3.5)
+        } else {
+          self.loadInlinedFallback(reasonPrefix: "Lokaler HTTP-Server konnte nicht gestartet werden")
+        }
+      }
     }
   }
 
   private func loadInlinedFallback(reasonPrefix: String? = nil) {
     watchdogWorkItem?.cancel()
+    guard let webView else { return }
     guard !didUseInlinedFallback else {
-      let msg = reasonPrefix ?? "Die Simulation konnte nicht initialisiert werden."
-      webView.loadHTMLString(BundleSchemeHandler.fallbackHTML(reason: msg), baseURL: nil)
+      let msg = reasonPrefix ?? "Die Simulation konnte auf diesem Mac nicht initialisiert werden."
+      showNativeStatus(message: msg, showRetry: true)
       return
     }
     didUseInlinedFallback = true
+    showNativeStatus(message: "Offline-Modus wird aktiviert…", showRetry: false)
 
     if let webRoot = schemeHandler.webRootURL,
        let inlinedHTML = BundleSchemeHandler.buildInlinedAppHTML(webRoot: webRoot) {
       webView.loadHTMLString(inlinedHTML, baseURL: BundleSchemeHandler.entryURL)
-      scheduleReadinessWatchdog(delaySeconds: 3.5)
+      scheduleReadinessWatchdog(delaySeconds: 3.0)
     } else {
       webView.load(URLRequest(url: BundleSchemeHandler.entryURL))
-      scheduleReadinessWatchdog(delaySeconds: 3.5)
+      scheduleReadinessWatchdog(delaySeconds: 3.0)
     }
   }
 
@@ -112,12 +279,13 @@ final class MacGameViewController: NSViewController, WKNavigationDelegate, WKUID
   }
 
   private func verifyRootMounted(allowFallbackRetry: Bool) {
+    guard let webView else { return }
     let probeJS = """
     (function() {
       var r = document.getElementById('root');
       var count = r ? r.childElementCount : -1;
       var logs = (window.__EARLY_LOGS__ || []).map(function(l) { return l.level + ': ' + l.message; }).join(' | ');
-      return count + '::' + logs;
+      return count + '::' + window.location.href + '::' + logs;
     })()
     """
     webView.evaluateJavaScript(probeJS) { [weak self] result, error in
@@ -127,9 +295,9 @@ final class MacGameViewController: NSViewController, WKNavigationDelegate, WKUID
         if allowFallbackRetry && !self.didUseInlinedFallback {
           self.loadInlinedFallback(reasonPrefix: "WebView-Prüfung fehlgeschlagen: \(error.localizedDescription)")
         } else {
-          self.webView.loadHTMLString(
-            BundleSchemeHandler.fallbackHTML(reason: "WebView-Initialisierung fehlgeschlagen: \(error.localizedDescription)"),
-            baseURL: nil
+          self.showNativeStatus(
+            message: "WebView-Initialisierung fehlgeschlagen: \(error.localizedDescription)",
+            showRetry: true
           )
         }
         return
@@ -144,16 +312,19 @@ final class MacGameViewController: NSViewController, WKNavigationDelegate, WKUID
 
       let parts = text.components(separatedBy: "::")
       let count = Int(parts.first ?? "-1") ?? -1
-      let details = parts.count >= 2 ? parts.dropFirst().joined(separator: "::") : ""
+      let details = parts.count >= 3 ? parts.dropFirst(2).joined(separator: "::") : ""
 
-      if count <= 0 {
+      if count > 0 {
+        self.watchdogWorkItem?.cancel()
+        self.hideNativeOverlay()
+      } else {
         if allowFallbackRetry && !self.didUseInlinedFallback {
           self.loadInlinedFallback(reasonPrefix: details)
         } else {
           let msg = details.isEmpty
             ? "Die Simulation konnte nicht initialisiert werden (leerer Root-Container)."
             : "Startfehler: \(details)"
-          self.webView.loadHTMLString(BundleSchemeHandler.fallbackHTML(reason: msg), baseURL: nil)
+          self.showNativeStatus(message: msg, showRetry: true)
         }
       }
     }
@@ -178,6 +349,9 @@ final class MacGameViewController: NSViewController, WKNavigationDelegate, WKUID
   }
 
   func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
+    DispatchQueue.main.asyncAfter(deadline: .now() + 0.35) { [weak self] in
+      self?.verifyRootMounted(allowFallbackRetry: false)
+    }
     scheduleReadinessWatchdog(delaySeconds: 2.2)
   }
 
@@ -190,7 +364,17 @@ final class MacGameViewController: NSViewController, WKNavigationDelegate, WKUID
   }
 
   func webViewWebContentProcessDidTerminate(_ webView: WKWebView) {
-    loadApp()
+    webContentTerminationCount += 1
+    if webContentTerminationCount == 1 {
+      loadInlinedFallback(reasonPrefix: "WebKit-Prozess wurde vom System neu gestartet")
+    } else if webContentTerminationCount == 2 {
+      webView.reload()
+    } else {
+      showNativeStatus(
+        message: "Der macOS WebKit-Prozess wurde wiederholt beendet. Klicke auf „Erneut laden“.",
+        showRetry: true
+      )
+    }
   }
 
   private func handleNavigationFailure(_ error: Error) {
@@ -201,16 +385,15 @@ final class MacGameViewController: NSViewController, WKNavigationDelegate, WKUID
     if !didUseInlinedFallback {
       loadInlinedFallback(reasonPrefix: "Ladefehler: \(error.localizedDescription)")
     } else {
-      webView.loadHTMLString(
-        BundleSchemeHandler.fallbackHTML(reason: "Ladefehler: \(error.localizedDescription)"),
-        baseURL: nil
-      )
+      showNativeStatus(message: "Ladefehler: \(error.localizedDescription)", showRetry: true)
     }
   }
 }
 
 class MainFlutterWindow: NSWindow {
   override func awakeFromNib() {
+    super.awakeFromNib()
+
     let windowFrame = (self.frame.width >= 400 && self.frame.height >= 300)
       ? self.frame
       : NSRect(x: 0, y: 0, width: 1280, height: 820)
@@ -227,8 +410,6 @@ class MainFlutterWindow: NSWindow {
     self.contentViewController = gameViewController
     self.setFrame(windowFrame, display: true)
     self.center()
-
-    super.awakeFromNib()
   }
 }
 #endif

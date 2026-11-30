@@ -22,7 +22,19 @@ class AppDelegate: NSObject, NSApplicationDelegate {
 
   func applicationDidFinishLaunching(_ notification: Notification) {
     NSApp.activate(ignoringOtherApps: true)
-    NSApp.windows.forEach { $0.makeKeyAndOrderFront(nil) }
+    NSApp.windows.forEach { window in
+      window.makeKeyAndOrderFront(nil)
+      if let vc = window.contentViewController as? MacGameViewController {
+        vc.startBootIfNeeded()
+      }
+    }
+  }
+
+  func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows flag: Bool) -> Bool {
+    if !flag {
+      NSApp.windows.forEach { $0.makeKeyAndOrderFront(nil) }
+    }
+    return true
   }
 
   func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool {

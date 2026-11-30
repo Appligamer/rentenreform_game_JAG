@@ -14,6 +14,7 @@
 		33A11A122FF8000200123456 /* GeneratedPluginRegistrant.swift in Sources */ = {isa = PBXBuildFile; fileRef = 33A11A112FF8000200123456 /* GeneratedPluginRegistrant.swift */; };
 		440000012FF8000100123456 /* BundleSchemeHandler.swift in Sources */ = {isa = PBXBuildFile; fileRef = 440000032FF8000100123456 /* BundleSchemeHandler.swift */; };
 		440000022FF8000100123456 /* WebBundle in Resources */ = {isa = PBXBuildFile; fileRef = 440000042FF8000100123456 /* WebBundle */; };
+		440000062FF8000100123456 /* WebKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 440000072FF8000100123456 /* WebKit.framework */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -34,6 +35,7 @@
 		33A11A142FF8000200123456 /* Flutter-Release.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = "Flutter-Release.xcconfig"; sourceTree = "<group>"; };
 		440000032FF8000100123456 /* BundleSchemeHandler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BundleSchemeHandler.swift; sourceTree = "<group>"; };
 		440000042FF8000100123456 /* WebBundle */ = {isa = PBXFileReference; lastKnownFileType = folder; path = WebBundle; sourceTree = "<group>"; };
+		440000072FF8000100123456 /* WebKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WebKit.framework; path = System/Library/Frameworks/WebKit.framework; sourceTree = SDKROOT; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -41,6 +43,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				440000062FF8000100123456 /* WebKit.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -53,6 +56,7 @@
 				335B24FA2FF7D7FE00323100 /* Runner */,
 				440000052FF8000100123456 /* Shared */,
 				33A11A102FF8000200123456 /* Flutter */,
+				440000082FF8000100123456 /* Frameworks */,
 				335B24F22FF7D7FE00323100 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -111,6 +115,14 @@
 			);
 			name = Shared;
 			path = platforms/shared;
+			sourceTree = "<group>";
+		};
+		440000082FF8000100123456 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				440000072FF8000100123456 /* WebKit.framework */,
+			);
+			name = Frameworks;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
