@@ -99,6 +99,20 @@ class ConsoleLoggerStore {
       'error',
       (event: Event) => {
         if (typeof ErrorEvent !== 'undefined' && event instanceof ErrorEvent) {
+          const isOpaqueExternalError =
+            event.message === 'Script error.' &&
+            !event.filename &&
+            event.lineno === 0 &&
+            event.colno === 0 &&
+            !event.error;
+          if (isOpaqueExternalError) {
+            this.pushEntry(
+              'warn',
+              'external-origin',
+              'Externes Cross-Origin-Skript hat ein allgemeines Fehlerereignis gemeldet (Script error.).'
+            );
+            return;
+          }
           const loc = event.filename ? ` (${event.filename}:${event.lineno}:${event.colno})` : '';
           const errDetail = event.error instanceof Error ? `\n${event.error.stack ?? event.error.message}` : '';
           this.pushEntry('error', 'window.onerror', `${event.message || 'Unbekannter Script-Fehler'}${loc}${errDetail}`);

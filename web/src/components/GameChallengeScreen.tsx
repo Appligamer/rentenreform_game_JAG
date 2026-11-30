@@ -132,7 +132,11 @@ export const GameChallengeScreen: React.FC<GameChallengeScreenProps> = ({
     if (tutorialActive && !prevTutorialActive.current) {
       setTutorialStep(0);
     } else if (!tutorialActive && prevTutorialActive.current) {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      try {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } catch {
+        window.scrollTo(0, 0);
+      }
     }
     prevTutorialActive.current = tutorialActive;
   }, [tutorialActive]);
@@ -145,7 +149,11 @@ export const GameChallengeScreen: React.FC<GameChallengeScreenProps> = ({
     if (!targetEl) return;
 
     const timer = window.setTimeout(() => {
-      targetEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      try {
+        targetEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      } catch {
+        targetEl.scrollIntoView();
+      }
     }, 60);
     return () => window.clearTimeout(timer);
   }, [tutorialActive, activeStep.zone]);
