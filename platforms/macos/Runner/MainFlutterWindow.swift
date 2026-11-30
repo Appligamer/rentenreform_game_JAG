@@ -153,8 +153,9 @@ final class MacGameViewController: NSViewController, WKNavigationDelegate, WKUID
       context.duration = 0.2
       loadingContainer.animator().alphaValue = 0.0
     }) { [weak self] in
-      self?.loadingContainer.isHidden = true
-      self?.loadingSpinner.stopAnimation(nil)
+      guard let self, self.loadingContainer.alphaValue == 0.0 else { return }
+      self.loadingContainer.isHidden = true
+      self.loadingSpinner.stopAnimation(nil)
     }
   }
 
@@ -211,7 +212,7 @@ final class MacGameViewController: NSViewController, WKNavigationDelegate, WKUID
           webView.load(URLRequest(url: url))
           self.scheduleReadinessWatchdog(delaySeconds: 3.5)
         } else {
-          self.verifyRootMounted(allowFallbackRetry: true)
+          self.verifyRootMounted(allowFallbackRetry: true, reportFailureIfEmpty: false)
         }
       }
     }
@@ -222,12 +223,14 @@ final class MacGameViewController: NSViewController, WKNavigationDelegate, WKUID
     watchdogWorkItem?.cancel()
 
     guard let webRoot = schemeHandler.webRootURL, schemeHandler.hasBundledApp else {
+      NSLog("[GenerationZukunft] macOS WebBundle fehlt im App-Bundle.")
       showNativeStatus(
         message: "Das lokale Spielpaket (WebBundle) wurde im macOS App-Bundle nicht gefunden.",
         showRetry: true
       )
       return
     }
+    NSLog("[GenerationZukunft] macOS WebRoot gefunden: %@", webRoot.path)
 
     if localServer == nil {
       localServer = LocalBundleHTTPServer(rootURL: webRoot)
@@ -239,9 +242,11 @@ final class MacGameViewController: NSViewController, WKNavigationDelegate, WKUID
       DispatchQueue.main.async {
         guard let self, let webView = self.webView else { return }
         if let url {
+          NSLog("[GenerationZukunft] Lade URL über lokalen Server: %@", url.absoluteString)
           webView.load(URLRequest(url: url))
           self.scheduleReadinessWatchdog(delaySeconds: 3.5)
         } else {
+          NSLog("[GenerationZukunft] Lokaler HTTP-Server konnte nicht gestartet werden -> Inline-Fallback.")
           self.loadInlinedFallback(reasonPrefix: "Lokaler HTTP-Server konnte nicht gestartet werden")
         }
       }
@@ -272,13 +277,13 @@ final class MacGameViewController: NSViewController, WKNavigationDelegate, WKUID
   private func scheduleReadinessWatchdog(delaySeconds: TimeInterval) {
     watchdogWorkItem?.cancel()
     let item = DispatchWorkItem { [weak self] in
-      self?.verifyRootMounted(allowFallbackRetry: true)
+      self?.verifyRootMounted(allowFallbackRetry: true, reportFailureIfEmpty: true)
     }
     watchdogWorkItem = item
     DispatchQueue.main.asyncAfter(deadline: .now() + delaySeconds, execute: item)
   }
 
-  private func verifyRootMounted(allowFallbackRetry: Bool) {
+  private func verifyRootMounted(allowFallbackRetry: Bool, reportFailureIfEmpty: Bool) {
     guard let webView else { return }
     let probeJS = """
     (function() {
@@ -294,7 +299,7 @@ final class MacGameViewController: NSViewController, WKNavigationDelegate, WKUID
       if let error {
         if allowFallbackRetry && !self.didUseInlinedFallback {
           self.loadInlinedFallback(reasonPrefix: "WebView-Prüfung fehlgeschlagen: \(error.localizedDescription)")
-        } else {
+        } else if reportFailureIfEmpty {
           self.showNativeStatus(
             message: "WebView-Initialisierung fehlgeschlagen: \(error.localizedDescription)",
             showRetry: true
@@ -315,15 +320,17 @@ final class MacGameViewController: NSViewController, WKNavigationDelegate, WKUID
       let details = parts.count >= 3 ? parts.dropFirst(2).joined(separator: "::") : ""
 
       if count > 0 {
+        NSLog("[GenerationZukunft] macOS Root gemountet (childElementCount=%d).", count)
         self.watchdogWorkItem?.cancel()
         self.hideNativeOverlay()
       } else {
         if allowFallbackRetry && !self.didUseInlinedFallback {
           self.loadInlinedFallback(reasonPrefix: details)
-        } else {
+        } else if reportFailureIfEmpty {
           let msg = details.isEmpty
             ? "Die Simulation konnte nicht initialisiert werden (leerer Root-Container)."
             : "Startfehler: \(details)"
+          NSLog("[GenerationZukunft] macOS Root leer: %@", msg)
           self.showNativeStatus(message: msg, showRetry: true)
         }
       }
@@ -350,9 +357,9 @@ final class MacGameViewController: NSViewController, WKNavigationDelegate, WKUID
 
   func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
     DispatchQueue.main.asyncAfter(deadline: .now() + 0.35) { [weak self] in
-      self?.verifyRootMounted(allowFallbackRetry: false)
+      self?.verifyRootMounted(allowFallbackRetry: false, reportFailureIfEmpty: false)
     }
-    scheduleReadinessWatchdog(delaySeconds: 2.2)
+    scheduleReadinessWatchdog(delaySeconds: 2.5)
   }
 
   func webView(_ webView: WKWebView, didFail navigation: WKNavigation!, withError error: Error) {
@@ -382,6 +389,7 @@ final class MacGameViewController: NSViewController, WKNavigationDelegate, WKUID
     if nsError.domain == NSURLErrorDomain && nsError.code == NSURLErrorCancelled {
       return
     }
+    NSLog("[GenerationZukunft] macOS Navigationsfehler (%@ %ld): %@", nsError.domain, nsError.code, error.localizedDescription)
     if !didUseInlinedFallback {
       loadInlinedFallback(reasonPrefix: "Ladefehler: \(error.localizedDescription)")
     } else {

@@ -397,7 +397,9 @@ final class BundleSchemeHandler: NSObject, WKURLSchemeHandler {
       }
     }
 
-    // Lokales ES-Modul (<script type="module" ... src="./assets/...">) direkt einbetten
+    // Lokales Skript (<script ... src="./assets/...">) aus <head> entfernen und sauber vor </body> einbetten,
+    // damit #root garantiert im DOM existiert und WKWebView keine ES-Modul-/CORS-Sperre unter app:// auslöst.
+    var inlinedScripts: [String] = []
     if let jsRegex = try? NSRegularExpression(
       pattern: #"<script[^>]*src=["']([^"']+)["'][^>]*>\s*</script>"#,
       options: [.caseInsensitive]
@@ -414,8 +416,23 @@ final class BundleSchemeHandler: NSObject, WKURLSchemeHandler {
         let jsURL = webRoot.appendingPathComponent(rel).standardizedFileURL
         if let jsText = try? String(contentsOf: jsURL, encoding: .utf8) {
           let safeJS = jsText.replacingOccurrences(of: "</script", with: "<\\/script", options: .caseInsensitive)
-          html.replaceSubrange(fullRange, with: "<script type=\"module\">\n\(safeJS)\n</script>")
+          let needsModule = safeJS.contains("import.meta")
+            || safeJS.range(of: #"(?:^|[\n;])\s*(?:import|export)\s"#, options: .regularExpression) != nil
+          let tag = needsModule
+            ? "<script type=\"module\">\n\(safeJS)\n</script>"
+            : "<script>\n\(safeJS)\n</script>"
+          inlinedScripts.insert(tag, at: 0)
+          html.removeSubrange(fullRange)
         }
+      }
+    }
+
+    if !inlinedScripts.isEmpty {
+      let scriptsBlock = inlinedScripts.joined(separator: "\n")
+      if let bodyEnd = html.range(of: "</body>", options: .caseInsensitive) {
+        html.insert(contentsOf: "\n\(scriptsBlock)\n", at: bodyEnd.lowerBound)
+      } else {
+        html.append("\n\(scriptsBlock)\n")
       }
     }
 
