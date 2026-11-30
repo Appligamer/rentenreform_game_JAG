@@ -1,7 +1,7 @@
 @echo off
 setlocal enabledelayedexpansion
 cd /d "%~dp0"
-title Generation Zukunft - Renten-Simulation (econo=me)
+title econo=me - Generation Zukunft (Renten-Simulation)
 
 :: 1. Falls bereits nativ kompilierte Release-EXE existiert -> direkt starten
 if exist "GenerationZukunft.exe" (
@@ -10,6 +10,10 @@ if exist "GenerationZukunft.exe" (
 )
 if exist "dist_windows\GenerationZukunft.exe" (
     start "" "dist_windows\GenerationZukunft.exe"
+    exit /b 0
+)
+if exist "dist_windows\GenerationZukunft_Windows\GenerationZukunft.exe" (
+    start "" "dist_windows\GenerationZukunft_Windows\GenerationZukunft.exe"
     exit /b 0
 )
 if exist "platforms\flutter\build\windows\x64\runner\Release\pension_game_simulation.exe" (
@@ -29,11 +33,12 @@ if not defined WEB_DIR goto :try_dev
 echo [OK] Offline-WebBundle gefunden: %WEB_DIR%
 echo Starte lokales Desktop-Fenster...
 
-set "PS_SCRIPT=%TEMP%\gz_launcher_%RANDOM%.ps1"
-> "%PS_SCRIPT%" echo $root = $env:GZ_WEB_DIR
+set "PS_SCRIPT=%TEMP%\gz_launcher_%RANDOM%_%RANDOM%.ps1"
+> "%PS_SCRIPT%" echo $ErrorActionPreference = 'SilentlyContinue'
+>> "%PS_SCRIPT%" echo $root = [System.IO.Path]::GetFullPath($env:GZ_WEB_DIR)
 >> "%PS_SCRIPT%" echo $listener = $null
 >> "%PS_SCRIPT%" echo $port = 41735
->> "%PS_SCRIPT%" echo foreach ($p in 41735..41750) {
+>> "%PS_SCRIPT%" echo foreach ($p in 41735..41760) {
 >> "%PS_SCRIPT%" echo   try {
 >> "%PS_SCRIPT%" echo     $l = New-Object System.Net.HttpListener
 >> "%PS_SCRIPT%" echo     $l.Prefixes.Add("http://127.0.0.1:$p/")
@@ -55,7 +60,8 @@ set "PS_SCRIPT=%TEMP%\gz_launcher_%RANDOM%.ps1"
 >> "%PS_SCRIPT%" echo   (Join-Path $pf 'Microsoft\Edge\Application\msedge.exe'),
 >> "%PS_SCRIPT%" echo   (Join-Path $localApp 'Microsoft\Edge\Application\msedge.exe'),
 >> "%PS_SCRIPT%" echo   (Join-Path $pf 'Google\Chrome\Application\chrome.exe'),
->> "%PS_SCRIPT%" echo   (Join-Path $pf86 'Google\Chrome\Application\chrome.exe')
+>> "%PS_SCRIPT%" echo   (Join-Path $pf86 'Google\Chrome\Application\chrome.exe'),
+>> "%PS_SCRIPT%" echo   (Join-Path $localApp 'Google\Chrome\Application\chrome.exe')
 >> "%PS_SCRIPT%" echo )
 >> "%PS_SCRIPT%" echo $browser = $browserCandidates ^| Where-Object { Test-Path $_ } ^| Select-Object -First 1
 >> "%PS_SCRIPT%" echo $proc = $null
@@ -64,30 +70,35 @@ set "PS_SCRIPT=%TEMP%\gz_launcher_%RANDOM%.ps1"
 >> "%PS_SCRIPT%" echo } else {
 >> "%PS_SCRIPT%" echo   Start-Process $url
 >> "%PS_SCRIPT%" echo }
->> "%PS_SCRIPT%" echo $mime = @{'.html'='text/html; charset=utf-8';'.js'='application/javascript; charset=utf-8';'.mjs'='application/javascript; charset=utf-8';'.css'='text/css; charset=utf-8';'.png'='image/png';'.jpg'='image/jpeg';'.webp'='image/webp';'.svg'='image/svg+xml';'.json'='application/json; charset=utf-8';'.woff2'='font/woff2';'.ico'='image/x-icon'}
+>> "%PS_SCRIPT%" echo $mime = @{'.html'='text/html; charset=utf-8';'.js'='application/javascript; charset=utf-8';'.mjs'='application/javascript; charset=utf-8';'.css'='text/css; charset=utf-8';'.png'='image/png';'.jpg'='image/jpeg';'.jpeg'='image/jpeg';'.webp'='image/webp';'.svg'='image/svg+xml';'.json'='application/json; charset=utf-8';'.woff'='font/woff';'.woff2'='font/woff2';'.ico'='image/x-icon'}
 >> "%PS_SCRIPT%" echo $idleDeadline = (Get-Date).AddMinutes(180)
 >> "%PS_SCRIPT%" echo $pending = $listener.GetContextAsync()
 >> "%PS_SCRIPT%" echo while ($listener.IsListening -and (Get-Date) -lt $idleDeadline) {
 >> "%PS_SCRIPT%" echo   if ($proc -and $proc.HasExited) { break }
 >> "%PS_SCRIPT%" echo   if ($pending.Wait(500)) {
->> "%PS_SCRIPT%" echo     $ctx = $pending.Result
->> "%PS_SCRIPT%" echo     $pending = $listener.GetContextAsync()
->> "%PS_SCRIPT%" echo     $reqPath = $ctx.Request.Url.AbsolutePath.TrimStart('/')
->> "%PS_SCRIPT%" echo     if ([string]::IsNullOrEmpty($reqPath)) { $reqPath = 'index.html' }
->> "%PS_SCRIPT%" echo     $file = Join-Path $root ($reqPath -replace '/', '\')
->> "%PS_SCRIPT%" echo     if (-not (Test-Path $file -PathType Leaf)) {
->> "%PS_SCRIPT%" echo       if ($reqPath -like 'artworks/*') { $ctx.Response.StatusCode = 404; $ctx.Response.Close(); continue }
->> "%PS_SCRIPT%" echo       $file = Join-Path $root 'index.html'
+>> "%PS_SCRIPT%" echo     try {
+>> "%PS_SCRIPT%" echo       $ctx = $pending.Result
+>> "%PS_SCRIPT%" echo       $pending = $listener.GetContextAsync()
+>> "%PS_SCRIPT%" echo       $rawPath = [Uri]::UnescapeDataString($ctx.Request.Url.AbsolutePath).TrimStart('/')
+>> "%PS_SCRIPT%" echo       if ([string]::IsNullOrEmpty($rawPath)) { $rawPath = 'index.html' }
+>> "%PS_SCRIPT%" echo       $candidate = [System.IO.Path]::GetFullPath((Join-Path $root ($rawPath -replace '/', '\')))
+>> "%PS_SCRIPT%" echo       if (-not $candidate.StartsWith($root, [System.StringComparison]::OrdinalIgnoreCase) -or -not (Test-Path $candidate -PathType Leaf)) {
+>> "%PS_SCRIPT%" echo         if ($rawPath -like 'artworks/*' -or $rawPath -like 'assets/*') { $ctx.Response.StatusCode = 404; $ctx.Response.Close(); continue }
+>> "%PS_SCRIPT%" echo         $candidate = Join-Path $root 'index.html'
+>> "%PS_SCRIPT%" echo       }
+>> "%PS_SCRIPT%" echo       $ext = [System.IO.Path]::GetExtension($candidate).ToLower()
+>> "%PS_SCRIPT%" echo       $ctx.Response.ContentType = if ($mime.ContainsKey($ext)) { $mime[$ext] } else { 'application/octet-stream' }
+>> "%PS_SCRIPT%" echo       $ctx.Response.Headers['Cache-Control'] = 'no-cache'
+>> "%PS_SCRIPT%" echo       $bytes = [System.IO.File]::ReadAllBytes($candidate)
+>> "%PS_SCRIPT%" echo       $ctx.Response.ContentLength64 = $bytes.Length
+>> "%PS_SCRIPT%" echo       $ctx.Response.OutputStream.Write($bytes, 0, $bytes.Length)
+>> "%PS_SCRIPT%" echo       $ctx.Response.Close()
+>> "%PS_SCRIPT%" echo     } catch {
+>> "%PS_SCRIPT%" echo       try { if ($ctx) { $ctx.Response.Abort() } } catch {}
 >> "%PS_SCRIPT%" echo     }
->> "%PS_SCRIPT%" echo     $ext = [System.IO.Path]::GetExtension($file).ToLower()
->> "%PS_SCRIPT%" echo     $ctx.Response.ContentType = if ($mime.ContainsKey($ext)) { $mime[$ext] } else { 'application/octet-stream' }
->> "%PS_SCRIPT%" echo     $bytes = [System.IO.File]::ReadAllBytes($file)
->> "%PS_SCRIPT%" echo     $ctx.Response.ContentLength64 = $bytes.Length
->> "%PS_SCRIPT%" echo     $ctx.Response.OutputStream.Write($bytes, 0, $bytes.Length)
->> "%PS_SCRIPT%" echo     $ctx.Response.Close()
 >> "%PS_SCRIPT%" echo   }
 >> "%PS_SCRIPT%" echo }
->> "%PS_SCRIPT%" echo $listener.Stop()
+>> "%PS_SCRIPT%" echo try { $listener.Stop() } catch {}
 >> "%PS_SCRIPT%" echo Remove-Item -Path $MyInvocation.MyCommand.Path -Force -ErrorAction SilentlyContinue
 
 set "GZ_WEB_DIR=%WEB_DIR%"
@@ -105,8 +116,12 @@ if %errorlevel% equ 0 if exist "platforms\flutter\pubspec.yaml" (
 )
 
 where npm >nul 2>nul
-if %errorlevel% equ 0 (
-    start "" npm run dev
+if %errorlevel% equ 0 if exist "package.json" (
+    if not exist "node_modules\.bin\vite.cmd" (
+        echo [INFO] Installiere lokale Web-Pakete ^(npm install^)...
+        call npm install --no-audit --no-fund
+    )
+    start "econo=me Dev Server" cmd /k "npm run dev"
     timeout /t 3 /nobreak >nul
     start "" http://localhost:3000
     exit /b 0
@@ -115,3 +130,4 @@ if %errorlevel% equ 0 (
 echo [FEHLER] Weder Release-EXE, WebBundle noch Flutter/Node gefunden.
 echo Tipp: Fuehre auf Windows .\scripts\build_windows_portable.ps1 aus, um GenerationZukunft.exe zu erzeugen.
 pause
+exit /b 1

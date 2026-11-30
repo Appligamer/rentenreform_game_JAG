@@ -21,7 +21,10 @@
 - **`platforms/macos/Runner/AppDelegate.swift`:** Aktivierung der App, `makeKeyAndOrderFront`, Fallback-Trigger für `startBootIfNeeded()` sowie `applicationShouldHandleReopen` für erneutes Öffnen über das Dock ergänzt.
 - **`platforms/macos/Runner/Info.plist`, `DebugProfile.entitlements` & `Release.entitlements`:** `NSAppTransportSecurity` um `NSAllowsArbitraryLoadsInWebContent` sowie explizite `NSExceptionDomains` (`127.0.0.1`, `localhost`) und `NSLocalNetworkUsageDescription` erweitert; `com.apple.security.cs.allow-jit` und `com.apple.security.cs.allow-unsigned-executable-memory` für Debug und Release (Standard-Konfiguration) ergänzt.
 - **`GenerationZukunft_macOS.xcodeproj/project.pbxproj`:** `WebKit.framework` explizit in die `Frameworks`-Build-Phase des Targets `Runner` verlinkt (`MainMenu.xib` mit `toolsVersion="25408"` beibehalten).
-- **Verifikation:** `npm run lint` (`tsc --noEmit`), Vite-Build (`web/dist/`), bitgleicher Abgleich (`diff -qr`) nach `platforms/macos/Runner/WebBundle` und `platforms/ios/Runner/WebBundle`, Swift-Syntax-/Klammerprüfung, XML-/Plist-/XIB-/JSON-/Entitlements-Checks sowie `bash -n` geprüft.
+- **Alle ausführbaren Starter im Haupt- & `launchers/`-Verzeichnis geprüft & gehärtet:**
+  - `GenerationZukunft_Windows.bat`: PowerShell-HttpListener um `try/catch`, URL-Decoding, Path-Traversal-Prüfung, `Cache-Control: no-cache`, zusätzlichen `.exe`-Suchpfad (`dist_windows\GenerationZukunft_Windows\GenerationZukunft.exe`), automatisches `npm install` im `:try_dev`-Fallback sowie reine Windows-`CRLF`-Zeilenenden erweitert.
+  - `launchers/START_GAME_MAC.command`, `launchers/START_GAME_IOS.command`, `launchers/run_game_mac.sh` & `launchers/GenerationZukunft.app/Contents/MacOS/GenerationZukunft`: Ausführungsrechte (`chmod 755` / `0o755`) und reine Unix-`LF`-Zeilenenden wiederhergestellt und Pfadauflösung (`ROOT_DIR`) geprüft.
+- **Verifikation:** `npm run lint` (`tsc --noEmit`), Vite-Build (`web/dist/`), bitgleicher Abgleich (`diff -qr`) nach `platforms/macos/Runner/WebBundle` und `platforms/ios/Runner/WebBundle`, Mehrfachtest des HTTP-Bundles (3 Durchläufe) + Vite-Preview-Test, PowerShell-Extraktionscheck, Swift-Syntax-/Klammerprüfung, XML-/Plist-/XIB-/JSON-/Entitlements-Checks sowie `bash -n` geprüft.
 
 ---
 
