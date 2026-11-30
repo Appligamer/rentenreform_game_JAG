@@ -6,6 +6,8 @@
 	<string>de</string>
 	<key>CFBundleExecutable</key>
 	<string>GenerationZukunft</string>
+	<key>CFBundleIconFile</key>
+	<string>AppIcon</string>
 	<key>CFBundleIdentifier</key>
 	<string>com.appligamer.generationzukunft</string>
 	<key>CFBundleInfoDictionaryVersion</key>
