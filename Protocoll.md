@@ -6,6 +6,16 @@
 
 ---
 
+## 2026-12-01
+
+### Minimalistisches App-Icon für macOS, iOS/iPadOS & Web (Obsidian + Amber-Orange-Ring)
+- **`platforms/macos/Runner/Assets.xcassets/AppIcon.appiconset/` & `launchers/GenerationZukunft.app/Contents/Resources/AppIcon.icns`:** Auf Nutzerwunsch zum minimalistischen Kreis-Ring in der Sekundärfarbe Amber-Orange auf dunklem Apple-Dark-Mode-Obsidian-Tiefenverlauf zurückgeführt, ohne Säulen oder Liniengrafiken. Alle 10 macOS-Größen (`16x16` bis `512x512@2x` inkl. `icon_1024.png`) sowie `AppIcon.icns` (`ic07`–`ic10`) besitzen ein echtes Apple-HIG-Squircle (`824×824` auf `1024×1024` transparentem RGBA-Canvas) mit feinem Specular-Rim und Dock-Schatten.
+- **`platforms/ios/Runner/Assets.xcassets/AppIcon.appiconset/icon_1024.png`:** Vollflächiges, opakes `1024×1024`-RGB-PNG (`PNG24`, ohne Alphakanal) mit identischem Obsidian-Verlauf und zentriertem Amber-Orange-Ring für volle Xcode-/iOS-Kompatibilität.
+- **`index.html`:** Inline-SVG-Favicon synchron auf das minimalistische Obsidian- & Amber-Orange-Ring-Motiv umgestellt.
+- **Verifikation:** `npm run lint` (`tsc --noEmit`), Vite-Build (`web/dist/`), bitgleicher `WebBundle`-Abgleich (`diff -qr`) nach `platforms/macos/Runner/WebBundle` und `platforms/ios/Runner/WebBundle`, Asset-/`Contents.json`-/`Info.plist`-/XIB-Validierung sowie HTTP-200-Prüfung auf Port 3000 durchgeführt.
+
+---
+
 ## 2026-11-30
 
 ### macOS Boot-Blackscreen-Prävention, `econo=me`-Dock-Name & AppIcon (`GenerationZukunft_macOS.xcodeproj`)
