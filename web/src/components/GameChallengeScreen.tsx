@@ -74,10 +74,9 @@ const TutorialSectionFrame: React.FC<TutorialSectionFrameProps> = ({
     <motion.div
       ref={sectionRef}
       animate={{
-        opacity: isDimmed ? 0.3 : 1,
-        scale: isDimmed ? 0.992 : 1,
+        opacity: isDimmed ? 0.35 : 1,
       }}
-      transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+      transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
       className={`relative rounded-2xl ${tutorialActive ? 'pointer-events-none select-none' : ''}`}
     >
       {children}
@@ -87,11 +86,11 @@ const TutorialSectionFrame: React.FC<TutorialSectionFrameProps> = ({
           <motion.div
             key={`spotlight-${zoneId}`}
             aria-hidden="true"
-            initial={{ opacity: 0, scale: 0.995 }}
-            animate={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0, scale: 0.995 }}
-            transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
-            className="pointer-events-none absolute -inset-1.5 rounded-[20px] border border-amber-400/70 shadow-[0_0_38px_-8px_rgba(245,158,11,0.38)]"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.16, ease: [0.16, 1, 0.3, 1] }}
+            className="pointer-events-none absolute -inset-1.5 rounded-[20px] border border-amber-400/75 ring-1 ring-amber-400/20"
           />
         )}
       </AnimatePresence>

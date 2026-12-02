@@ -6,6 +6,25 @@
 
 ---
 
+## 2026-12-02
+
+### Gezielte Bereinigung von KI-Mustern, Copywriting, A11y & Code-Qualität (ohne Redesign)
+- **Visuelle Verfeinerung & Animationen (`web/src/index.css`, `GameChallengeScreen.tsx`, `InteractiveTutorialDock.tsx`, `PlatformExportHub.tsx`, `HandDrawnFrame.tsx`, `CitizenSimulation.tsx`, `WelcomeScreen.tsx`):**
+  - Übertriebenen Amber-Outer-Glow am Tutorial-Spotlight durch präzisen Border-/Ring-Kontrast ersetzt; Verläufe auf Info-/Blueprint-Karten (`PlatformExportHub`, `HandDrawnFrame`) durch ruhige Obsidian-Flächen (`#161617`/`#121215`) vereinheitlicht und gemischte Kartenradien (`rounded-3xl` -> `rounded-2xl`) sowie `Bester Score`-Gewichtung abgestimmt.
+  - Übergänge in Tutorial-Dock, Spotlight und Buttons auf `150–180 ms` (`ease-out`) gestrafft, Layout-Skalierungsjitter entfernt und globale `@media (prefers-reduced-motion: reduce)`-Regel in `index.css` ergänzt.
+  - Emojis in der Projektstruktur-Übersicht (`PlatformExportHub.tsx`) entfernt und All-Caps-Zwischenüberschriften/`tabular-nums` in `CitizenSimulation.tsx` und `ConsoleLogOverlayTab.tsx` bereinigt.
+- **Copywriting & Zeichenbereinigung (`WelcomeScreen.tsx`, `InteractiveTutorialDock.tsx`, `CampaignHud.tsx`, `DesignerAssetExplorer.tsx`, `dilemmasData.ts`):**
+  - Floskeln („nahtlos“) sowie Gedankenstriche (`—`) im UI-Fließtext durch präzise, knappe Aussagen ersetzt; fehlende Übersetzung der Schwierigkeitsstufe in `GameResultModal.tsx` (`getDifficultyConfig(difficulty).label`) behoben.
+- **UX-, Barrierefreiheits- & Code-Bereinigung (`Navbar.tsx`, `DilemmaPanel.tsx`, `ReformCardDeck.tsx`, `TrajectoryChart.tsx`, `DevSandboxDrawer.tsx`, `ToastBanner.tsx`, `ErrorBoundary.tsx`):**
+  - Unbenutzte Imports (`User`, `ArrowRight`, `Palette`, `Download`, `Play`, `Sparkles`) entfernt, toten `<a href="#briefing">`-Copy-Link in `DesignerAssetExplorer.tsx` durch `<button type="button">` ersetzt, Empty States in `ReformCardDeck.tsx` und `DesignerAssetExplorer.tsx` ergänzt sowie echte Zwischenablage-Fehlerbehandlung und Timer-Cleanups eingebaut.
+  - Durchgängige `type="button"`, `focus-visible`-Ringe, `aria-pressed`/`aria-expanded`/`role="dialog"`-Attribute, `Escape`/Backdrop-Schließen im Dev-Modal und `<label htmlFor>`-Verknüpfungen an allen Range-Slidern ergänzt.
+- **Gezielte Unicode-, Zeichen- & Symbolbereinigung (Codebasis, Swift, Flutter, Launcher & Doku):**
+  - **Mittelpunkte & Inline-Bullets (`·`, `•`):** UI-Trennzeichen in `App.tsx`, `WelcomeScreen.tsx`, `CampaignHud.tsx`, `CitizenSimulation.tsx`, `DesignerAssetExplorer.tsx`, `PlatformExportHub.tsx`, `RulesMissionView.tsx`, `InteractiveTutorialDock.tsx`, `DilemmaPanel.tsx`, `GameResultModal.tsx`, `TrajectoryChart.tsx`, `ConsoleLogOverlayTab.tsx`, `HandDrawnFrame.tsx` sowie Flutter-Screens (`welcome_screen.dart`, `game_board_screen.dart`) durch strukturelle Trennelemente (1px Hairline-Divider, `flex`-Abstände, semantische `<ul>`/`<li>`-Listen in `PlatformExportHub.tsx`, `|` bzw. `:`) ersetzt.
+  - **Gedankenstriche, Ellipsen, Anführungszeichen, Dimensionen & ASCII-Bäume:** Geviert-/Halbgeviertstriche (`—`, `–`), Einzelzeichen-Ellipsen (`…` -> `...`), typografische Anführungszeichen (`„`/`“`), Pfeile (`→`) und Multiplikationszeichen (`×` -> `x` in Pixel-Angaben) in Web-UI, Simulation, `BundleSchemeHandler.swift`, `MainFlutterWindow.swift`, `GameViewController.swift`, `START_GAME_MAC.command`, `START_GAME_IOS.command`, `README.md`, `artworks/README.md` und `docs/graphic_designer_briefing.md` bereinigt sowie Kommentar-Trennleisten (`# ====`) und Box-Drawing-Zeichen im `<pre>`-Strukturbaum auf reines ASCII umgestellt.
+- **Verifikation:** Regex-Komplettscan auf Unicode-/Symbol-Muster (`0` Restfunde), `npm run lint` (`tsc --noEmit`), Vite-Build (`web/dist/`), bitgleicher Abgleich (`diff -qr`) in `platforms/macos/Runner/WebBundle` und `platforms/ios/Runner/WebBundle`, XML-/Plist-/XIB-Validierung, `bash -n` und Dev-Server-Prüfung (`HTTP 200`) durchgeführt.
+
+---
+
 ## 2026-12-01
 
 ### Minimalistisches App-Icon für macOS, iOS/iPadOS & Web (Obsidian + Amber-Orange-Ring)

@@ -83,7 +83,7 @@ export function usePensionGame() {
       resetWithDifficulty(newDiff);
       const label =
         newDiff === 'hardcore' ? 'Hardcore' : newDiff === 'hard' ? 'Schwer' : 'Normal';
-      pushToast(`Schwierigkeitsgrad auf „${label}“ umgestellt.`, 'info');
+      pushToast(`Schwierigkeitsgrad auf '${label}' umgestellt.`, 'info');
     },
     [difficulty, pushToast, resetWithDifficulty]
   );
@@ -149,7 +149,7 @@ export function usePensionGame() {
         soundEngine.playAlert();
         hapticEngine.warning();
         pushToast(
-          `Für „${card.title}“ werden ${card.politicalCapitalCost} Kapitalpunkte benötigt (verfügbar: ${metrics.politicalCapital}).`,
+          `Für '${card.title}' werden ${card.politicalCapitalCost} Kapitalpunkte benötigt (verfügbar: ${metrics.politicalCapital}).`,
           'warning'
         );
         return;
@@ -166,7 +166,7 @@ export function usePensionGame() {
       setPlayedCardIds((prev) => [...prev, card.id]);
       setModifiers(nextModifiers);
       setMetrics(nextMetrics);
-      pushToast(`Reformkarte „${card.title}“ im Gesetzblatt verankert.`, 'success');
+      pushToast(`Reformkarte '${card.title}' im Gesetzblatt verankert.`, 'success');
     },
     [gameStatus, metrics, modifiers, playedCardIds, pushToast]
   );

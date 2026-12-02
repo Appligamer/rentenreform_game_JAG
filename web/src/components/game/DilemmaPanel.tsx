@@ -49,8 +49,9 @@ export const DilemmaPanel: React.FC<DilemmaPanelProps> = ({
           </p>
         </div>
         <button
+          type="button"
           onClick={() => onSelectOption(undefined)}
-          className="px-5 py-2.5 rounded-xl font-semibold text-xs bg-amber-400 text-black hover:bg-amber-300 transition-colors flex items-center gap-2 shrink-0 cursor-pointer whitespace-nowrap"
+          className="px-5 py-2.5 rounded-xl font-semibold text-xs bg-amber-400 text-black hover:bg-amber-300 transition-colors duration-150 flex items-center gap-2 shrink-0 cursor-pointer whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
         >
           <span>Jahr {year + 1} beginnen</span>
           <ArrowRight className="w-4 h-4" />
@@ -95,9 +96,10 @@ export const DilemmaPanel: React.FC<DilemmaPanelProps> = ({
           return (
             <button
               key={opt.id}
+              type="button"
               disabled={!canAfford}
               onClick={() => onSelectOption(opt)}
-              className={`p-5 rounded-xl apple-glass-card border transition-all text-left flex flex-col justify-between group ${
+              className={`p-5 rounded-xl apple-glass-card border transition-colors duration-150 text-left flex flex-col justify-between group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 ${
                 canAfford
                   ? 'border-white/10 hover:border-amber-400/70 cursor-pointer'
                   : 'border-white/5 opacity-50 cursor-not-allowed'
@@ -105,7 +107,7 @@ export const DilemmaPanel: React.FC<DilemmaPanelProps> = ({
             >
               <div className="space-y-2.5">
                 <div className="flex items-start justify-between gap-2">
-                  <span className="text-xs font-bold text-white group-hover:text-amber-400 transition-colors leading-snug">
+                  <span className="text-xs font-bold text-white group-hover:text-amber-400 transition-colors duration-150 leading-snug">
                     {opt.label}
                   </span>
                   <span
@@ -124,9 +126,11 @@ export const DilemmaPanel: React.FC<DilemmaPanelProps> = ({
                 <p className="text-xs text-[#86868b] leading-relaxed">{opt.summary}</p>
 
                 {impactTags.length > 0 && (
-                  <p className="text-[11px] font-mono text-[#a1a1a6] tabular-nums pt-1">
-                    {impactTags.join(' · ')}
-                  </p>
+                  <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[11px] font-mono text-[#a1a1a6] tabular-nums pt-1">
+                    {impactTags.map((tag) => (
+                      <span key={tag}>{tag}</span>
+                    ))}
+                  </div>
                 )}
               </div>
 
@@ -134,7 +138,7 @@ export const DilemmaPanel: React.FC<DilemmaPanelProps> = ({
                 <span className={canAfford ? 'text-amber-400 font-medium' : 'text-red-400'}>
                   {canAfford ? 'Beschließen' : 'Zu wenig Kapital'}
                 </span>
-                <ArrowRight className="w-3.5 h-3.5 text-white/40 group-hover:text-amber-400 group-hover:translate-x-0.5 transition-transform" />
+                <ArrowRight className="w-3.5 h-3.5 text-white/40 group-hover:text-amber-400 group-hover:translate-x-0.5 transition-transform duration-150" />
               </div>
             </button>
           );

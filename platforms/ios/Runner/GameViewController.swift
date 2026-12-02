@@ -83,7 +83,7 @@ final class GameViewController: UIViewController, WKNavigationDelegate, WKUIDele
     loadingTitleLabel.font = UIFont.systemFont(ofSize: 20, weight: .bold)
     loadingTitleLabel.textAlignment = .center
 
-    loadingStatusLabel.text = "Simulation wird vorbereitet…"
+    loadingStatusLabel.text = "Simulation wird vorbereitet..."
     loadingStatusLabel.textColor = UIColor(red: 0.53, green: 0.53, blue: 0.55, alpha: 1.0)
     loadingStatusLabel.font = UIFont.systemFont(ofSize: 14, weight: .regular)
     loadingStatusLabel.textAlignment = .center
@@ -146,7 +146,7 @@ final class GameViewController: UIViewController, WKNavigationDelegate, WKUIDele
 
   @objc private func handleRetryTapped() {
     webContentTerminationCount = 0
-    showNativeStatus(message: "Simulation wird neu gestartet…", showRetry: false)
+    showNativeStatus(message: "Simulation wird neu gestartet...", showRetry: false)
     loadGame()
   }
 
@@ -246,7 +246,7 @@ final class GameViewController: UIViewController, WKNavigationDelegate, WKUIDele
       return
     }
     didUseInlinedFallback = true
-    showNativeStatus(message: "Offline-Modus wird aktiviert…", showRetry: false)
+    showNativeStatus(message: "Offline-Modus wird aktiviert...", showRetry: false)
 
     if let webRoot = schemeHandler.webRootURL,
        let inlinedHTML = BundleSchemeHandler.buildInlinedAppHTML(webRoot: webRoot) {
@@ -360,7 +360,7 @@ final class GameViewController: UIViewController, WKNavigationDelegate, WKUIDele
       webView.reload()
     } else {
       showNativeStatus(
-        message: "Der iOS WebKit-Prozess wurde wiederholt beendet (Speicher/Systemlimit). Tippe auf „Erneut laden“.",
+        message: "Der iOS WebKit-Prozess wurde wiederholt beendet (Speicher/Systemlimit). Tippe auf 'Erneut laden'.",
         showRetry: true
       )
     }

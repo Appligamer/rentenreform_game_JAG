@@ -458,7 +458,7 @@ class _GameBoardScreenState extends State<GameBoardScreen> {
                     ),
                   ),
                   Text(
-                    'Kapital: $_politicalCapital Pkt · Rücklage: ${_reserveMonths.toStringAsFixed(2)} Mon.',
+                    'Kapital: $_politicalCapital Pkt | Rücklage: ${_reserveMonths.toStringAsFixed(2)} Mon.',
                     style: const TextStyle(
                         fontSize: 11, color: AppTheme.textSecondary),
                   ),
@@ -546,7 +546,7 @@ class _GameBoardScreenState extends State<GameBoardScreen> {
             label: 'Altenquotient & Zufriedenheit',
             value: '${_state.dependencyRatio.toStringAsFixed(2)} : 1',
             subtext:
-                'Jugend: $_youthSatisfaction% · Rentner: $_retireeSatisfaction%',
+                'Jugend: $_youthSatisfaction% | Rentner: $_retireeSatisfaction%',
             accentColor: _state.dependencyRatio < 1.6
                 ? AppTheme.redAccent
                 : AppTheme.greenAccent,
@@ -632,7 +632,7 @@ class _GameBoardScreenState extends State<GameBoardScreen> {
         children: [
           const HandDrawnSlot(
             assetPath: 'assets/images/backgrounds/bg_berlin_future_skyline.png',
-            title: 'Szenario-Hintergrund: Berlin 2026–2060',
+            title: 'Szenario-Hintergrund: Berlin 2026-2060',
             designerInstruction:
                 'Reichstag & Zukunftsskyline mit Solar und Finanzviertel. Stil: Hand-Drawn Ink & Wash, Dark Mode tauglich.',
             width: double.infinity,
@@ -651,7 +651,7 @@ class _GameBoardScreenState extends State<GameBoardScreen> {
                 ),
               ),
               Text(
-                '${_playedCardIds.length}/${_availableCards.length} aktiv · $_politicalCapital Pkt',
+                '${_playedCardIds.length}/${_availableCards.length} aktiv | $_politicalCapital Pkt',
                 style:
                     const TextStyle(fontSize: 12, color: AppTheme.textSecondary),
               ),

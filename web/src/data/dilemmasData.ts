@@ -388,7 +388,7 @@ export const ANNUAL_DILEMMAS: Record<number, AnnualDilemma> = {
     year: 2036,
     title: 'KI & Automatisierung im Arbeitsmarkt',
     context:
-      'Produktivitätsschübe durch Automatisierung gleichen einen Teil des Fachkräftemangels aus — doch weniger klassische Arbeitsstunden zahlen Beiträge.',
+      'Produktivitätsschübe durch Automatisierung gleichen einen Teil des Fachkräftemangels aus, doch weniger klassische Arbeitsstunden zahlen Beiträge.',
     historicalContext:
       'Ökonomen diskutieren eine breitere Finanzierungsbasis für Sozialsysteme im digitalen Zeitalter.',
     options: [
@@ -454,7 +454,7 @@ export const ANNUAL_DILEMMAS: Record<number, AnnualDilemma> = {
     context:
       'Der Höhepunkt der demografischen Transformation ist erreicht: So wenige Erwerbstätige pro Rentner wie noch nie in der Bundesrepublik.',
     historicalContext:
-      'Die Jahre 2037–2039 gelten in Prognosen als der engste Flaschenhals des Generationenvertrags.',
+      'Die Jahre 2037 bis 2039 gelten in Prognosen als der engste Flaschenhals des Generationenvertrags.',
     options: [
       {
         id: 'opt_peak_emergency',

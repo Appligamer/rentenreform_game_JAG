@@ -32,7 +32,7 @@ final class MacGameViewController: NSViewController, WKNavigationDelegate, WKUID
   private let loadingContainer = NSView()
   private let loadingSpinner = NSProgressIndicator()
   private let loadingTitleLabel = NSTextField(labelWithString: "Generation Zukunft")
-  private let loadingStatusLabel = NSTextField(wrappingLabelWithString: "Simulation wird vorbereitet…")
+  private let loadingStatusLabel = NSTextField(wrappingLabelWithString: "Simulation wird vorbereitet...")
   private let retryButton = NSButton(title: "Erneut laden", target: nil, action: nil)
 
   deinit {
@@ -176,7 +176,7 @@ final class MacGameViewController: NSViewController, WKNavigationDelegate, WKUID
 
   @objc private func handleRetryTapped() {
     webContentTerminationCount = 0
-    showNativeStatus(message: "Simulation wird neu gestartet…", showRetry: false)
+    showNativeStatus(message: "Simulation wird neu gestartet...", showRetry: false)
     loadApp()
   }
 
@@ -277,7 +277,7 @@ final class MacGameViewController: NSViewController, WKNavigationDelegate, WKUID
       return
     }
     didUseInlinedFallback = true
-    showNativeStatus(message: "Offline-Modus wird aktiviert…", showRetry: false)
+    showNativeStatus(message: "Offline-Modus wird aktiviert...", showRetry: false)
 
     if let webRoot = schemeHandler.webRootURL,
        let inlinedHTML = BundleSchemeHandler.buildInlinedAppHTML(webRoot: webRoot) {
@@ -393,7 +393,7 @@ final class MacGameViewController: NSViewController, WKNavigationDelegate, WKUID
       webView.reload()
     } else {
       showNativeStatus(
-        message: "Der macOS WebKit-Prozess wurde wiederholt beendet. Klicke auf „Erneut laden“.",
+        message: "Der macOS WebKit-Prozess wurde wiederholt beendet. Klicke auf 'Erneut laden'.",
         showRetry: true
       )
     }
@@ -421,7 +421,7 @@ class MainFlutterWindow: NSWindow {
       ? self.frame
       : NSRect(x: 0, y: 0, width: 1280, height: 820)
 
-    self.title = "Generation Zukunft — Renten-Simulation (econo=me)"
+    self.title = "Generation Zukunft - Renten-Simulation (econo=me)"
     self.styleMask.insert([.titled, .closable, .miniaturizable, .resizable])
     self.titlebarAppearsTransparent = true
     self.appearance = NSAppearance(named: .darkAqua)

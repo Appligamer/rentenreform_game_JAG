@@ -16,7 +16,7 @@ export class DemographyModel {
       };
     }
 
-    // S-förmiger Ruhestandsübergang der geburtenstarken Jahrgänge (1955–1969) bis ~2039,
+    // S-förmiger Ruhestandsübergang der geburtenstarken Jahrgänge (1955-1969) bis ~2039,
     // gefolgt von einer leichten Stabilisierung ab 2041.
     const progress = Math.min(1.0, Math.max(0.0, (year - 2026) / 14.0));
     const sigmoid = 1 / (1 + Math.exp(-6 * (progress - 0.5)));

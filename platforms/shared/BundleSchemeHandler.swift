@@ -8,7 +8,7 @@ import AppKit
 #endif
 
 /// Synchron bindender Loopback-HTTP-Server (`http://127.0.0.1:<port>/`) auf Basis von
-/// POSIX BSD-Sockets (`127.0.0.1` only — keine Firewall-Abfrage, kein Async-Timeout).
+/// POSIX BSD-Sockets (`127.0.0.1` only, keine Firewall-Abfrage, kein Async-Timeout).
 /// Ermöglicht in WKWebView unter macOS und iOS natives Laden von ES-Modulen
 /// (`<script type="module" crossorigin>`), CSS und persistentem `localStorage`.
 final class LocalBundleHTTPServer {

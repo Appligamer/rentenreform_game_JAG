@@ -11,7 +11,7 @@ export const DECISION_CARDS: DecisionCard[] = [
     artworkAssetPath: 'artworks/cards/card_generationenkapital_boost.png',
     designerNotes:
       'Handzeichnung: Golden schimmernder Setzling, der aus einem Tresor mit Bundesadler wächst und Kurscharts trägt.',
-    dimensions: '600 × 900 px (2:3 Ratio)',
+    dimensions: '600 x 900 px (2:3 Ratio)',
     politicalCapitalCost: 24,
     deltaContributionRate: -0.25,
     deltaPensionLevel: 0.0,
@@ -31,7 +31,7 @@ export const DECISION_CARDS: DecisionCard[] = [
     artworkAssetPath: 'artworks/cards/card_haltelinie_48.png',
     designerNotes:
       'Handzeichnung: Robuster antiker Leuchtturm mit "48%" Gravur, der tosenden Meereswellen standhält.',
-    dimensions: '600 × 900 px (2:3 Ratio)',
+    dimensions: '600 x 900 px (2:3 Ratio)',
     politicalCapitalCost: 22,
     deltaContributionRate: 0.1,
     deltaPensionLevel: 0.6,
@@ -51,7 +51,7 @@ export const DECISION_CARDS: DecisionCard[] = [
     artworkAssetPath: 'artworks/cards/card_retirement_age_68.png',
     designerNotes:
       'Handzeichnung: Kalenderblatt, das nach vorne geblättert wird, daneben Wanderstock und Wegweiser in die Zukunft.',
-    dimensions: '600 × 900 px (2:3 Ratio)',
+    dimensions: '600 x 900 px (2:3 Ratio)',
     politicalCapitalCost: 30,
     deltaContributionRate: -0.55,
     deltaPensionLevel: 0.0,
@@ -71,7 +71,7 @@ export const DECISION_CARDS: DecisionCard[] = [
     artworkAssetPath: 'artworks/cards/card_bav_matching.png',
     designerNotes:
       'Handzeichnung: Vertrauensvoller Handschlag zwischen Arbeitnehmer und Werksleiter vor Fabriksilhouette mit Sparschwein.',
-    dimensions: '600 × 900 px (2:3 Ratio)',
+    dimensions: '600 x 900 px (2:3 Ratio)',
     politicalCapitalCost: 18,
     deltaContributionRate: -0.2,
     deltaPensionLevel: 0.2,
@@ -91,7 +91,7 @@ export const DECISION_CARDS: DecisionCard[] = [
     artworkAssetPath: 'artworks/cards/card_market_bull.png',
     designerNotes:
       'Handzeichnung: Dynamischer, eleganter Bulle aus Licht- und Chartlinien, der nach oben stürmt.',
-    dimensions: '600 × 900 px (2:3 Ratio)',
+    dimensions: '600 x 900 px (2:3 Ratio)',
     politicalCapitalCost: 20,
     deltaContributionRate: -0.15,
     deltaPensionLevel: 0.0,
@@ -112,8 +112,8 @@ export const DECISION_CARDS: DecisionCard[] = [
     category: 'macro',
     artworkAssetPath: 'artworks/cards/card_boomer_wave.png',
     designerNotes:
-      'Handzeichnung: Gewaltige Meereswelle aus Jahreszahlen (1960–1965), die durch eine stabile Brücke abgefangen wird.',
-    dimensions: '600 × 900 px (2:3 Ratio)',
+      'Handzeichnung: Gewaltige Meereswelle aus Jahreszahlen (1960-1965), die durch eine stabile Brücke abgefangen wird.',
+    dimensions: '600 x 900 px (2:3 Ratio)',
     politicalCapitalCost: 24,
     deltaContributionRate: -0.45,
     deltaPensionLevel: 0.0,

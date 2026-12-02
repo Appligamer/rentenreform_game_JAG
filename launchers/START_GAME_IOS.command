@@ -1,8 +1,6 @@
 #!/bin/bash
-# ==============================================================================
-# GENERATION ZUKUNFT — APPLE iOS / iPadOS STARTER (.command)
+# GENERATION ZUKUNFT - APPLE iOS / iPadOS STARTER (.command)
 # Startet die App automatisch im iOS/iPadOS Simulator oder öffnet GenerationZukunft_iOS.xcodeproj.
-# ==============================================================================
 
 set -u
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
@@ -12,7 +10,7 @@ cd "$ROOT_DIR" || exit 1
 export PATH="/opt/homebrew/bin:/opt/homebrew/sbin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin:$PATH"
 
 echo "====================================================================="
-echo "   GENERATION ZUKUNFT — iOS & iPadOS (econo=me)"
+echo "   GENERATION ZUKUNFT - iOS & iPadOS (econo=me)"
 echo "   Apple iOS / iPadOS Simulator Launcher"
 echo "====================================================================="
 echo ""
@@ -71,7 +69,7 @@ if command -v xcrun >/dev/null 2>&1 && command -v xcodebuild >/dev/null 2>&1; th
                 exit 0
             fi
         fi
-        echo "  [INFO] Simulator-Build übersprungen — starte in Xcode mit Cmd+R."
+        echo "  [INFO] Simulator-Build übersprungen - starte in Xcode mit Cmd+R."
     else
         echo "[INFO] Kein iPhone/iPad-Simulator gefunden. Bitte iOS Simulator in Xcode installieren."
     fi

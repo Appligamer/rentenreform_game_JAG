@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Volume2, VolumeX, Shield, Lock, Terminal } from 'lucide-react';
 import { soundEngine } from '../utils/soundEffects';
 import { hapticEngine } from '../utils/haptics';
@@ -16,6 +16,9 @@ interface NavbarProps {
   errorCount?: number;
 }
 
+const FOCUS_RING =
+  'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400/70 rounded-lg';
+
 export const Navbar: React.FC<NavbarProps> = ({
   currentTab,
   onSelectTab,
@@ -31,10 +34,22 @@ export const Navbar: React.FC<NavbarProps> = ({
   const [showSecretModal, setShowSecretModal] = useState(false);
   const [passcodeInput, setPasscodeInput] = useState('');
   const [passcodeError, setPasscodeError] = useState(false);
+  const logoResetTimerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (logoResetTimerRef.current !== null) {
+        window.clearTimeout(logoResetTimerRef.current);
+      }
+    };
+  }, []);
 
   const handleLogoClick = () => {
     soundEngine.playClick();
     hapticEngine.light();
+    if (logoResetTimerRef.current !== null) {
+      window.clearTimeout(logoResetTimerRef.current);
+    }
     const next = logoClicks + 1;
     if (next >= 5) {
       soundEngine.playVictory();
@@ -43,12 +58,16 @@ export const Navbar: React.FC<NavbarProps> = ({
       setLogoClicks(0);
     } else {
       setLogoClicks(next);
-      window.setTimeout(() => setLogoClicks(0), 3000);
+      logoResetTimerRef.current = window.setTimeout(() => setLogoClicks(0), 3000);
     }
   };
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape' && showSecretModal) {
+        setShowSecretModal(false);
+        return;
+      }
       if ((e.metaKey || e.ctrlKey) && e.shiftKey && e.key.toLowerCase() === 'd') {
         e.preventDefault();
         soundEngine.playVictory();
@@ -58,7 +77,7 @@ export const Navbar: React.FC<NavbarProps> = ({
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [onToggleDevMode]);
+  }, [onToggleDevMode, showSecretModal]);
 
   const toggleSound = () => {
     hapticEngine.selection();
@@ -92,15 +111,15 @@ export const Navbar: React.FC<NavbarProps> = ({
     <>
       <header className="sticky top-0 z-40 border-b border-white/10 apple-glass">
         <div className="max-w-6xl mx-auto flex items-center justify-between gap-8 px-4 sm:px-6 py-3.5">
-          {/* Zone 1: Wortmarke (einzelnes Markenelement) */}
           <button
+            type="button"
             onClick={handleLogoClick}
             title={
               devMode
                 ? 'Entwickler-Modus aktiv (Klick zum Beenden)'
                 : 'Generation Zukunft'
             }
-            className="flex items-center gap-2.5 text-left cursor-pointer select-none whitespace-nowrap shrink-0"
+            className={`flex items-center gap-2.5 text-left cursor-pointer select-none whitespace-nowrap shrink-0 ${FOCUS_RING}`}
           >
             <div className="w-7 h-7 rounded-lg bg-amber-400 flex items-center justify-center text-black font-extrabold text-xs">
               GZ
@@ -110,23 +129,25 @@ export const Navbar: React.FC<NavbarProps> = ({
             </span>
           </button>
 
-          {/* Zone 2: Navigationslinks */}
-          <nav className="flex items-center gap-6 text-xs font-medium text-[#86868b] overflow-x-auto">
+          <nav aria-label="Hauptnavigation" className="flex items-center gap-6 text-xs font-medium text-[#86868b] overflow-x-auto">
             {onOpenWelcome && (
               <button
+                type="button"
                 onClick={() => {
                   hapticEngine.selection();
                   onOpenWelcome();
                 }}
-                className="hover:text-white transition-colors whitespace-nowrap shrink-0 pb-1 cursor-pointer"
+                className={`hover:text-white transition-colors duration-150 whitespace-nowrap shrink-0 pb-1 cursor-pointer ${FOCUS_RING}`}
               >
                 Start
               </button>
             )}
 
             <button
+              type="button"
               onClick={() => handleNavTab('game')}
-              className={`hover:text-white transition-colors whitespace-nowrap shrink-0 pb-1 cursor-pointer ${
+              aria-current={currentTab === 'game' ? 'page' : undefined}
+              className={`hover:text-white transition-colors duration-150 whitespace-nowrap shrink-0 pb-1 cursor-pointer ${FOCUS_RING} ${
                 currentTab === 'game'
                   ? 'text-white border-b border-amber-400 font-semibold'
                   : ''
@@ -136,8 +157,10 @@ export const Navbar: React.FC<NavbarProps> = ({
             </button>
 
             <button
+              type="button"
               onClick={() => handleNavTab('citizen')}
-              className={`hover:text-white transition-colors whitespace-nowrap shrink-0 pb-1 cursor-pointer ${
+              aria-current={currentTab === 'citizen' ? 'page' : undefined}
+              className={`hover:text-white transition-colors duration-150 whitespace-nowrap shrink-0 pb-1 cursor-pointer ${FOCUS_RING} ${
                 currentTab === 'citizen'
                   ? 'text-white border-b border-amber-400 font-semibold'
                   : ''
@@ -147,8 +170,10 @@ export const Navbar: React.FC<NavbarProps> = ({
             </button>
 
             <button
+              type="button"
               onClick={() => handleNavTab('rules')}
-              className={`hover:text-white transition-colors whitespace-nowrap shrink-0 pb-1 cursor-pointer ${
+              aria-current={currentTab === 'rules' ? 'page' : undefined}
+              className={`hover:text-white transition-colors duration-150 whitespace-nowrap shrink-0 pb-1 cursor-pointer ${FOCUS_RING} ${
                 currentTab === 'rules'
                   ? 'text-white border-b border-amber-400 font-semibold'
                   : ''
@@ -160,8 +185,10 @@ export const Navbar: React.FC<NavbarProps> = ({
             {devMode && (
               <>
                 <button
+                  type="button"
                   onClick={() => handleNavTab('briefing')}
-                  className={`hover:text-amber-400 transition-colors whitespace-nowrap shrink-0 pb-1 cursor-pointer ${
+                  aria-current={currentTab === 'briefing' ? 'page' : undefined}
+                  className={`hover:text-amber-400 transition-colors duration-150 whitespace-nowrap shrink-0 pb-1 cursor-pointer ${FOCUS_RING} ${
                     currentTab === 'briefing'
                       ? 'text-amber-400 border-b border-amber-400 font-semibold'
                       : 'text-amber-400/80'
@@ -170,8 +197,10 @@ export const Navbar: React.FC<NavbarProps> = ({
                   Grafik-Briefing
                 </button>
                 <button
+                  type="button"
                   onClick={() => handleNavTab('export')}
-                  className={`hover:text-amber-400 transition-colors whitespace-nowrap shrink-0 pb-1 cursor-pointer ${
+                  aria-current={currentTab === 'export' ? 'page' : undefined}
+                  className={`hover:text-amber-400 transition-colors duration-150 whitespace-nowrap shrink-0 pb-1 cursor-pointer ${FOCUS_RING} ${
                     currentTab === 'export'
                       ? 'text-amber-400 border-b border-amber-400 font-semibold'
                       : 'text-amber-400/80'
@@ -180,14 +209,16 @@ export const Navbar: React.FC<NavbarProps> = ({
                   Multiplattform
                 </button>
                 <button
+                  type="button"
                   onClick={() => handleNavTab('console')}
-                  className={`hover:text-amber-400 transition-colors whitespace-nowrap shrink-0 pb-1 cursor-pointer inline-flex items-center gap-1.5 ${
+                  aria-current={currentTab === 'console' ? 'page' : undefined}
+                  className={`hover:text-amber-400 transition-colors duration-150 whitespace-nowrap shrink-0 pb-1 cursor-pointer inline-flex items-center gap-1.5 ${FOCUS_RING} ${
                     currentTab === 'console'
                       ? 'text-amber-400 border-b border-amber-400 font-semibold'
                       : 'text-amber-400/80'
                   }`}
                 >
-                  <span>Console Log Overlay</span>
+                  <span>Console Log</span>
                   {errorCount > 0 && (
                     <span className="px-1.5 py-0.2 rounded bg-red-500/20 text-red-400 border border-red-500/30 font-mono text-[10px] tabular-nums">
                       {errorCount}
@@ -198,16 +229,16 @@ export const Navbar: React.FC<NavbarProps> = ({
             )}
           </nav>
 
-          {/* Zone 3: Kompakte Aktionsleiste */}
           <div className="flex items-center gap-2.5 shrink-0">
             <span className="hidden sm:inline text-xs font-mono tabular-nums text-[#86868b]">
               Score <strong className="text-amber-400">{score}</strong>
             </span>
 
             <button
+              type="button"
               onClick={toggleSound}
               aria-label={muted ? 'Ton aktivieren' : 'Ton stummschalten'}
-              className="p-2 text-[#86868b] hover:text-white rounded-lg hover:bg-white/5 transition-colors cursor-pointer"
+              className={`p-2 text-[#86868b] hover:text-white hover:bg-white/5 transition-colors duration-150 cursor-pointer ${FOCUS_RING}`}
             >
               {muted ? (
                 <VolumeX className="w-4 h-4 text-red-400" />
@@ -218,20 +249,22 @@ export const Navbar: React.FC<NavbarProps> = ({
 
             {devMode ? (
               <button
+                type="button"
                 onClick={onToggleDevMode}
-                className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-amber-400 bg-amber-400/10 border border-amber-400/20 rounded-lg hover:bg-amber-400/20 whitespace-nowrap shrink-0 cursor-pointer"
+                className={`flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-amber-400 bg-amber-400/10 border border-amber-400/20 hover:bg-amber-400/20 transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer ${FOCUS_RING}`}
               >
                 <Lock className="w-3 h-3" />
                 <span>Dev beenden</span>
               </button>
             ) : (
               <button
+                type="button"
                 onClick={() => {
                   setPasscodeError(false);
                   setShowSecretModal(true);
                 }}
                 aria-label="Entwickler-Zugang"
-                className="p-2 text-white/20 hover:text-white/60 transition-colors rounded-lg cursor-pointer"
+                className={`p-2 text-white/30 hover:text-white/70 transition-colors duration-150 cursor-pointer ${FOCUS_RING}`}
               >
                 <Terminal className="w-3.5 h-3.5" />
               </button>
@@ -241,18 +274,33 @@ export const Navbar: React.FC<NavbarProps> = ({
       </header>
 
       {showSecretModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4">
-          <div className="w-full max-w-sm p-6 rounded-2xl bg-[#161617] border border-white/10 text-left shadow-2xl">
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="dev-modal-title"
+          onClick={() => setShowSecretModal(false)}
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="w-full max-w-sm p-6 rounded-2xl bg-[#161617] border border-white/10 text-left shadow-2xl"
+          >
             <div className="flex items-center gap-2 text-amber-400 mb-2">
               <Shield className="w-4 h-4" />
-              <h3 className="text-sm font-bold text-white">Entwickler-Zugang</h3>
+              <h3 id="dev-modal-title" className="text-sm font-bold text-white">
+                Entwickler-Zugang
+              </h3>
             </div>
             <p className="text-xs text-[#86868b] mb-4">
-              Gib den Team-Code ein oder nutze Cmd/Ctrl+Shift+D.
+              Team-Code eingeben oder Cmd/Ctrl+Shift+D drücken.
             </p>
 
             <form onSubmit={handlePasscodeSubmit}>
+              <label htmlFor="dev-passcode-input" className="sr-only">
+                Entwickler-Code
+              </label>
               <input
+                id="dev-passcode-input"
                 type="password"
                 placeholder="Code eingeben (ECONOME2026)..."
                 value={passcodeInput}
@@ -264,7 +312,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 className="w-full px-3 py-2 text-xs font-mono bg-black rounded-lg border border-white/20 text-white placeholder-white/30 focus:outline-none focus:border-amber-400 mb-2"
               />
               {passcodeError && (
-                <p className="text-[11px] text-red-400 mb-3">
+                <p role="alert" className="text-[11px] text-red-400 mb-3">
                   Ungültiger Entwickler-Code.
                 </p>
               )}
@@ -272,13 +320,14 @@ export const Navbar: React.FC<NavbarProps> = ({
                 <button
                   type="button"
                   onClick={() => setShowSecretModal(false)}
-                  className="px-3 py-1.5 text-xs text-[#86868b] hover:text-white cursor-pointer"
+                  className={`px-3 py-1.5 text-xs text-[#86868b] hover:text-white cursor-pointer ${FOCUS_RING}`}
                 >
                   Abbrechen
                 </button>
                 <button
                   type="submit"
-                  className="px-4 py-1.5 text-xs font-semibold bg-amber-400 text-black rounded-lg hover:bg-amber-300 cursor-pointer"
+                  disabled={!passcodeInput.trim()}
+                  className="px-4 py-1.5 text-xs font-semibold bg-amber-400 text-black rounded-lg hover:bg-amber-300 disabled:opacity-45 disabled:cursor-not-allowed transition-colors duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
                 >
                   Entsperren
                 </button>

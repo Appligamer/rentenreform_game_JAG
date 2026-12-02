@@ -7,6 +7,7 @@ import {
   MacroState,
 } from '../../types';
 import { calculateAwardTier } from '../../simulation/gameBalanceEngine';
+import { getDifficultyConfig } from '../../simulation/difficultyConfig';
 import { HandDrawnFrame } from '../HandDrawnFrame';
 import { AlertTriangle, RotateCcw, Skull, Trophy } from 'lucide-react';
 
@@ -29,19 +30,30 @@ export const GameResultModal: React.FC<GameResultModalProps> = ({
 }) => {
   if (gameStatus === 'playing') return null;
 
+  const difficultyLabel = getDifficultyConfig(difficulty).label;
+
   if (gameStatus === 'game_over') {
     return (
-      <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 backdrop-blur-xl p-4">
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="result-gameover-title"
+        className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 backdrop-blur-xl p-4"
+      >
         <div className="w-full max-w-xl p-8 rounded-2xl apple-glass border-red-500/40 text-center shadow-2xl space-y-5">
           <div className="w-14 h-14 mx-auto rounded-2xl bg-red-500/10 border border-red-500/30 flex items-center justify-center text-red-400">
             <Skull className="w-7 h-7" />
           </div>
 
           <div>
-            <div className="text-xs font-mono font-semibold text-red-400">
-              Simulation gescheitert · Jahr {macro.year} · Modus {difficulty}
+            <div className="flex flex-wrap items-center justify-center gap-2 text-xs font-mono font-semibold text-red-400">
+              <span>Simulation gescheitert</span>
+              <span aria-hidden="true" className="h-3 w-px bg-red-400/35" />
+              <span>Jahr {macro.year}</span>
+              <span aria-hidden="true" className="h-3 w-px bg-red-400/35" />
+              <span>Modus {difficultyLabel}</span>
             </div>
-            <h2 className="text-2xl font-extrabold text-white mt-1 text-balance">
+            <h2 id="result-gameover-title" className="text-2xl font-extrabold text-white mt-1 text-balance">
               {gameOverReason === 'youth_revolt' && 'Generalstreik & Abwanderung der Jugend'}
               {gameOverReason === 'pensioner_poverty' && 'Massenproteste wegen Altersarmut'}
               {gameOverReason === 'state_insolvency' && 'Zahlungsunfähigkeit der Rentenkasse'}
@@ -73,8 +85,9 @@ export const GameResultModal: React.FC<GameResultModalProps> = ({
           </div>
 
           <button
+            type="button"
             onClick={onRestartGame}
-            className="w-full py-3 px-6 rounded-xl font-bold text-xs bg-white text-black hover:bg-neutral-200 transition-colors flex items-center justify-center gap-2 cursor-pointer"
+            className="w-full py-3 px-6 rounded-xl font-bold text-xs bg-white text-black hover:bg-neutral-200 transition-colors duration-150 flex items-center justify-center gap-2 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
           >
             <RotateCcw className="w-4 h-4" />
             <span>Kampagne 2026 neu starten</span>
@@ -89,17 +102,26 @@ export const GameResultModal: React.FC<GameResultModalProps> = ({
     tier === 'gold' ? 'Gold-Auszeichnung' : tier === 'silver' ? 'Silber-Auszeichnung' : 'Bronze-Auszeichnung';
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 backdrop-blur-xl p-4">
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="result-victory-title"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 backdrop-blur-xl p-4"
+    >
       <div className="w-full max-w-xl p-8 rounded-2xl apple-glass border-amber-400/40 text-center shadow-2xl space-y-5">
         <div className="w-14 h-14 mx-auto rounded-2xl bg-amber-400/10 border border-amber-400/30 flex items-center justify-center text-amber-400">
           <Trophy className="w-7 h-7" />
         </div>
 
         <div>
-          <div className="text-xs font-mono font-semibold text-amber-400">
-            econo=me Kampagne abgeschlossen · {tierLabel} · Modus {difficulty}
+          <div className="flex flex-wrap items-center justify-center gap-2 text-xs font-mono font-semibold text-amber-400">
+            <span>econo=me Kampagne abgeschlossen</span>
+            <span aria-hidden="true" className="h-3 w-px bg-amber-400/35" />
+            <span>{tierLabel}</span>
+            <span aria-hidden="true" className="h-3 w-px bg-amber-400/35" />
+            <span>Modus {difficultyLabel}</span>
           </div>
-          <h2 className="text-2xl font-extrabold text-white mt-1 text-balance">
+          <h2 id="result-victory-title" className="text-2xl font-extrabold text-white mt-1 text-balance">
             Generationenvertrag erfolgreich durch den Peak geführt
           </h2>
           <p className="text-xs text-[#86868b] mt-1">
@@ -112,7 +134,7 @@ export const GameResultModal: React.FC<GameResultModalProps> = ({
             assetPath="artworks/awards/trophy_generation_justice.png"
             title={tierLabel}
             designerInstruction="Goldmedaille mit zwei ineinandergreifenden Händen."
-            dimensions="512 × 512 px"
+            dimensions="512 x 512 px"
             heightClass="h-28 w-28"
           />
         </div>
@@ -137,8 +159,9 @@ export const GameResultModal: React.FC<GameResultModalProps> = ({
         </div>
 
         <button
+          type="button"
           onClick={onRestartGame}
-          className="w-full py-3 px-6 rounded-xl font-bold text-xs bg-amber-400 text-black hover:bg-amber-300 transition-colors flex items-center justify-center gap-2 cursor-pointer"
+          className="w-full py-3 px-6 rounded-xl font-bold text-xs bg-amber-400 text-black hover:bg-amber-300 transition-colors duration-150 flex items-center justify-center gap-2 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
         >
           <RotateCcw className="w-4 h-4" />
           <span>Neuen Durchgang starten</span>

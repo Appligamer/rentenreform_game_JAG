@@ -54,7 +54,7 @@ class DifficultyConfig {
   });
 }
 
-/// Modulare Schwierigkeitsgrade für die econo=me Kampagne (2026–2045).
+/// Modulare Schwierigkeitsgrade für die econo=me Kampagne (2026-2045).
 class DifficultyConfigs {
   static const Map<DifficultyLevel, DifficultyConfig> all = {
     DifficultyLevel.normal: DifficultyConfig(

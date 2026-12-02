@@ -49,8 +49,9 @@ export class ErrorBoundary extends React.Component<
               ohne Neuladen der Seite zurückgesetzt werden.
             </p>
             <button
+              type="button"
               onClick={this.handleReset}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-amber-400 text-black text-xs font-semibold hover:bg-amber-300 transition-colors cursor-pointer"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-amber-400 text-black text-xs font-semibold hover:bg-amber-300 transition-colors duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
             >
               <RotateCcw className="w-3.5 h-3.5" />
               <span>Ansicht wiederherstellen</span>

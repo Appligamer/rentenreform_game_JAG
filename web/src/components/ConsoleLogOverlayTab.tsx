@@ -66,7 +66,7 @@ export const ConsoleLogOverlayTab: React.FC = () => {
     return {
       url: window.location.href,
       ua: navigator.userAgent,
-      viewport: `${window.innerWidth}×${window.innerHeight} @${window.devicePixelRatio || 1}x`,
+      viewport: `${window.innerWidth}x${window.innerHeight} @${window.devicePixelRatio || 1}x`,
       rootChildren: document.getElementById('root')?.childElementCount ?? 0,
       storageOk,
     };
@@ -77,20 +77,22 @@ export const ConsoleLogOverlayTab: React.FC = () => {
       .map((e) => `[${e.timestamp}] [${e.level.toUpperCase()}] [${e.source}] ${e.message}`)
       .join('\n');
     try {
-      await navigator.clipboard.writeText(text);
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(text);
+      } else {
+        const textarea = document.createElement('textarea');
+        textarea.value = text;
+        textarea.style.position = 'fixed';
+        textarea.style.opacity = '0';
+        document.body.appendChild(textarea);
+        textarea.select();
+        document.execCommand('copy');
+        document.body.removeChild(textarea);
+      }
       setCopied(true);
       window.setTimeout(() => setCopied(false), 2000);
     } catch {
-      const textarea = document.createElement('textarea');
-      textarea.value = text;
-      textarea.style.position = 'fixed';
-      textarea.style.opacity = '0';
-      document.body.appendChild(textarea);
-      textarea.select();
-      document.execCommand('copy');
-      document.body.removeChild(textarea);
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 2000);
+      setCopied(false);
     }
   };
 
@@ -103,28 +105,28 @@ export const ConsoleLogOverlayTab: React.FC = () => {
     switch (level) {
       case 'error':
         return (
-          <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-red-500/15 text-red-400 border border-red-500/30 font-mono text-[10px] uppercase">
+          <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-red-500/15 text-red-400 border border-red-500/30 font-mono text-[10px]">
             <AlertCircle className="w-3 h-3" />
             Error
           </span>
         );
       case 'warn':
         return (
-          <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-amber-400/15 text-amber-300 border border-amber-400/30 font-mono text-[10px] uppercase">
+          <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-amber-400/15 text-amber-300 border border-amber-400/30 font-mono text-[10px]">
             <AlertTriangle className="w-3 h-3" />
             Warn
           </span>
         );
       case 'info':
         return (
-          <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-sky-400/15 text-sky-300 border border-sky-400/30 font-mono text-[10px] uppercase">
+          <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-sky-400/15 text-sky-300 border border-sky-400/30 font-mono text-[10px]">
             <Info className="w-3 h-3" />
             Info
           </span>
         );
       default:
         return (
-          <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-white/10 text-[#f5f5f7] border border-white/15 font-mono text-[10px] uppercase">
+          <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-white/10 text-[#f5f5f7] border border-white/15 font-mono text-[10px]">
             Log
           </span>
         );
@@ -133,35 +135,36 @@ export const ConsoleLogOverlayTab: React.FC = () => {
 
   return (
     <div className="space-y-5">
-      {/* Header & Diagnose-Übersicht */}
       <div className="p-5 rounded-2xl bg-[#161617] border border-white/10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
         <div className="space-y-1">
           <div className="flex items-center gap-2 text-amber-400">
             <Terminal className="w-4 h-4" />
-            <span className="text-xs font-semibold uppercase tracking-wider">
-              DevMode · Console Log Overlay
+            <span className="text-xs font-mono font-semibold">
+              DevMode / Console Log
             </span>
           </div>
           <h2 className="text-lg font-bold text-white">
             Laufzeit- &amp; WebView-Fehlerdiagnose
           </h2>
           <p className="text-xs text-[#86868b]">
-            Erfasst frühe WKWebView-Skriptfehler, Ressourcen-Ladefehler, Console-Meldungen und React-Fehler direkt in der App.
+            Erfasst WKWebView-Skriptfehler, Ressourcen-Ladefehler, Console-Meldungen und React-Fehler direkt in der App.
           </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
           <button
+            type="button"
             onClick={handleTriggerDiagnosticTest}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-xs text-[#f5f5f7] transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-xs text-[#f5f5f7] transition-colors duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
           >
             <Bug className="w-3.5 h-3.5 text-amber-400" />
             <span>Test-Log</span>
           </button>
 
           <button
-            onClick={handleCopyAll}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-xs text-[#f5f5f7] transition-colors cursor-pointer"
+            type="button"
+            onClick={() => void handleCopyAll()}
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-xs text-[#f5f5f7] transition-colors duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
           >
             {copied ? (
               <>
@@ -177,8 +180,9 @@ export const ConsoleLogOverlayTab: React.FC = () => {
           </button>
 
           <button
+            type="button"
             onClick={() => consoleLogger.clear()}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-red-500/10 hover:bg-red-500/20 border border-red-500/25 text-xs text-red-300 transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-red-500/10 hover:bg-red-500/20 border border-red-500/25 text-xs text-red-300 transition-colors duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-400"
           >
             <Trash2 className="w-3.5 h-3.5" />
             <span>Leeren</span>
@@ -186,7 +190,6 @@ export const ConsoleLogOverlayTab: React.FC = () => {
         </div>
       </div>
 
-      {/* Laufzeit-Umgebung (hilft bei Weißer-Bildschirm-Analyse) */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
         <div className="p-3.5 rounded-xl bg-[#161617] border border-white/10">
           <div className="text-[11px] text-[#86868b] mb-1">Bundle-URL</div>
@@ -201,7 +204,7 @@ export const ConsoleLogOverlayTab: React.FC = () => {
         <div className="p-3.5 rounded-xl bg-[#161617] border border-white/10">
           <div className="text-[11px] text-[#86868b] mb-1">DOM #root Elemente</div>
           <div className="text-xs font-mono text-emerald-400 tabular-nums">
-            {envSnapshot.rootChildren} aktiv · Storage {envSnapshot.storageOk ? 'OK' : 'gesperrt'}
+            {envSnapshot.rootChildren} aktiv | Storage {envSnapshot.storageOk ? 'OK' : 'gesperrt'}
           </div>
         </div>
         <div className="p-3.5 rounded-xl bg-[#161617] border border-white/10">
@@ -210,7 +213,7 @@ export const ConsoleLogOverlayTab: React.FC = () => {
             <span className={counts.errors > 0 ? 'text-red-400 font-bold' : 'text-emerald-400'}>
               {counts.errors} Errors
             </span>
-            <span className="text-[#86868b]"> · </span>
+            <span className="text-[#86868b]"> / </span>
             <span className={counts.warns > 0 ? 'text-amber-400 font-bold' : 'text-[#f5f5f7]'}>
               {counts.warns} Warns
             </span>
@@ -218,9 +221,8 @@ export const ConsoleLogOverlayTab: React.FC = () => {
         </div>
       </div>
 
-      {/* Filter- & Suchleiste */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div className="flex flex-wrap items-center gap-1.5">
+        <div role="group" aria-label="Log-Level filtern" className="flex flex-wrap items-center gap-1.5">
           {([
             { id: 'all', label: `Alle (${counts.total})` },
             { id: 'error', label: `Errors (${counts.errors})` },
@@ -230,8 +232,10 @@ export const ConsoleLogOverlayTab: React.FC = () => {
           ] as const).map((item) => (
             <button
               key={item.id}
+              type="button"
+              aria-pressed={filter === item.id}
               onClick={() => setFilter(item.id)}
-              className={`px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors cursor-pointer ${
+              className={`px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 ${
                 filter === item.id
                   ? 'bg-amber-400/15 text-amber-300 border-amber-400/40'
                   : 'bg-[#161617] text-[#86868b] border-white/10 hover:text-white'
@@ -243,9 +247,10 @@ export const ConsoleLogOverlayTab: React.FC = () => {
         </div>
 
         <div className="relative w-full sm:w-64">
-          <Search className="w-3.5 h-3.5 text-[#86868b] absolute left-3 top-1/2 -translate-y-1/2" />
+          <Search className="w-3.5 h-3.5 text-[#86868b] absolute left-3 top-1/2 -translate-y-1/2" aria-hidden="true" />
           <input
             type="text"
+            aria-label="Logs durchsuchen"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Logs durchsuchen..."

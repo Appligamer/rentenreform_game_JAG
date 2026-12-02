@@ -28,10 +28,10 @@ export const TUTORIAL_TOUR_STEPS: TutorialTourStep[] = [
   {
     zone: 'hud',
     title: 'Steuerzentrale',
-    headline: 'Jahr 2026 bis 2045 · Kapital & Zielkorridor',
+    headline: 'Jahr 2026 bis 2045: Kapital & Zielkorridor',
     description:
-      'Jede Runde steht für ein Haushaltsjahr. Oben siehst du dein Politisches Kapital für Reformen, die aktuellen Grenzen und kannst jederzeit den Schwierigkeitsgrad anpassen.',
-    hint: 'Kapital wächst jede Runde leicht nach — spare dir Reserven für Krisenjahre.',
+      'Jede Runde entspricht einem Haushaltsjahr. Oben stehen Politisches Kapital, die gültigen Grenzen und der Schwierigkeitsgrad.',
+    hint: 'Kapital regeneriert pro Runde leicht; hebe Reserven für Krisenjahre auf.',
     icon: <Compass className="w-4 h-4 text-amber-400" />,
   },
   {
@@ -39,35 +39,35 @@ export const TUTORIAL_TOUR_STEPS: TutorialTourStep[] = [
     title: 'Die 4 Vitalwert-Ringe',
     headline: 'Beitrag, Rentenniveau, Rücklage & Aktienfonds',
     description:
-      'Diese vier Ringe zeigen live, wie stabil das Rentensystem ist. Überschreitest du Beitragssatz- oder Rücklagen-Grenzen, endet die Simulation sofort.',
-    hint: 'Ab 2035 dämpfen die Erträge des Generationenkapitals den Beitragssatz automatisch.',
+      'Die vier Ringe zeigen die aktuelle Stabilität des Rentensystems. Bei Verstoß gegen Beitrags- oder Rücklagen-Grenzen endet die Kampagne.',
+    hint: 'Ab 2035 dämpfen Erträge aus dem Generationenkapital den Beitragssatz.',
     icon: <Activity className="w-4 h-4 text-sky-400" />,
   },
   {
     zone: 'dilemma',
     title: 'Jahres-Dilemma',
-    headline: 'Deine jährliche politische Hauptentscheidung',
+    headline: 'Deine jährliche Hauptentscheidung',
     description:
-      'Pro Jahr entscheidest du dich für eine Option. Eine Basis-Option kostet immer 0 Kapital; stärkere Reformschritte kosten Politisches Kapital, zeigen aber alle Effekte vorab an.',
-    hint: 'Mit Klick auf eine Option beschließt du das Jahr und springst ins nächste.',
+      'Wähle pro Jahr eine Option. Eine Basis-Option kostet 0 Kapital; tiefere Reformen verlangen Kapital, zeigen ihre Wirkung aber vorab.',
+    hint: 'Mit Klick auf eine Option schließt du das Jahr ab.',
     icon: <AlertTriangle className="w-4 h-4 text-amber-400" />,
   },
   {
     zone: 'cards',
     title: 'Reformkarten',
-    headline: 'Dauerhafte Gesetze bis zum Zieljahr 2045',
+    headline: 'Dauerhafte Gesetze bis 2045',
     description:
-      'Strategische Karten wirken langfristig über alle kommenden Jahre hinweg. Über die Filter-Tabs wechselst du schnell zwischen Aktienfonds, Systemreform und Vorsorge.',
-    hint: 'Karten kannst du zusätzlich vor deiner Jahres-Entscheidung ausspielen.',
+      'Strategische Karten wirken dauerhaft über die folgenden Jahre. Über die Tabs filterst du nach Aktienfonds, Systemreform und Vorsorge.',
+    hint: 'Karten kannst du vor der Jahres-Entscheidung aktivieren.',
     icon: <Layers className="w-4 h-4 text-emerald-400" />,
   },
   {
     zone: 'chart',
     title: 'Langzeit-Prognose',
-    headline: 'Entwicklungskurve bis 2045 — bereit für Runde 1',
+    headline: 'Entwicklungskurve bis 2045',
     description:
-      'Hier verfolgst du Beitragssatz, Rentenniveau und Fondsaufbau über die Jahre. Beende die Tour — alle Hinweise blenden sich nahtlos aus und du startest direkt in Jahr 2026.',
-    hint: 'Ziel: Sicher innerhalb des Korridors das Jahr 2045 erreichen.',
+      'Verfolge Beitragssatz, Rentenniveau und Fondsaufbau über die Jahre. Beende die Tour, um direkt in Runde 2026 zu starten.',
+    hint: 'Ziel: Innerhalb des Korridors das Jahr 2045 erreichen.',
     icon: <BarChart3 className="w-4 h-4 text-amber-400" />,
   },
 ];
@@ -80,6 +80,9 @@ interface InteractiveTutorialDockProps {
   onPrev: () => void;
   onFinish: () => void;
 }
+
+const DOCK_FOCUS =
+  'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400/75';
 
 export const InteractiveTutorialDock: React.FC<InteractiveTutorialDockProps> = ({
   active,
@@ -125,14 +128,13 @@ export const InteractiveTutorialDock: React.FC<InteractiveTutorialDockProps> = (
         {active && (
           <motion.aside
             aria-label="Interaktives Spiel-Tutorial"
-            initial={{ opacity: 0, y: 28, scale: 0.98 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 24, scale: 0.97 }}
-            transition={{ duration: 0.32, ease: [0.16, 1, 0.3, 1] }}
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: 12 }}
+            transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
             className="fixed inset-x-0 bottom-3 sm:bottom-5 z-50 px-3 sm:px-6 pointer-events-none"
           >
-            <div className="max-w-3xl mx-auto pointer-events-auto rounded-2xl bg-[#161617]/95 backdrop-blur-xl border border-amber-400/35 shadow-[0_24px_60px_rgba(0,0,0,0.85)] p-4 sm:p-5 space-y-3.5">
-              {/* Kopfzeile mit Fortschritt und Überspringen */}
+            <div className="max-w-3xl mx-auto pointer-events-auto rounded-2xl bg-[#161617]/95 backdrop-blur-xl border border-amber-400/35 shadow-2xl p-4 sm:p-5 space-y-3.5">
               <div className="flex items-center justify-between gap-3">
                 <div className="flex items-center gap-2.5 min-w-0">
                   <span className="w-7 h-7 rounded-lg bg-amber-400/10 border border-amber-400/25 flex items-center justify-center shrink-0">
@@ -142,7 +144,7 @@ export const InteractiveTutorialDock: React.FC<InteractiveTutorialDockProps> = (
                     <span className="text-amber-400 font-semibold tabular-nums whitespace-nowrap">
                       Schritt {stepIndex + 1} / {TUTORIAL_TOUR_STEPS.length}
                     </span>
-                    <span aria-hidden="true">·</span>
+                    <span aria-hidden="true" className="h-3 w-px bg-white/15 shrink-0" />
                     <span className="text-white font-semibold truncate">{step.title}</span>
                   </div>
                 </div>
@@ -153,14 +155,13 @@ export const InteractiveTutorialDock: React.FC<InteractiveTutorialDockProps> = (
                     hapticEngine.light();
                     onFinish();
                   }}
-                  className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs text-[#86868b] hover:text-white hover:bg-white/5 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                  className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs text-[#86868b] hover:text-white hover:bg-white/5 transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer ${DOCK_FOCUS}`}
                 >
                   <span>Überspringen</span>
                   <X className="w-3.5 h-3.5" />
                 </button>
               </div>
 
-              {/* Klickbare Fortschritts-Segmente */}
               <div className="grid grid-cols-5 gap-1.5" role="tablist" aria-label="Tutorial-Schritte">
                 {TUTORIAL_TOUR_STEPS.map((item, idx) => {
                   const isCurrent = idx === stepIndex;
@@ -176,10 +177,10 @@ export const InteractiveTutorialDock: React.FC<InteractiveTutorialDockProps> = (
                         hapticEngine.selection();
                         onSelectStep(idx);
                       }}
-                      className="py-1 cursor-pointer group"
+                      className={`py-1 cursor-pointer group rounded-md ${DOCK_FOCUS}`}
                     >
                       <span
-                        className={`block h-1.5 rounded-full transition-colors duration-300 ${
+                        className={`block h-1.5 rounded-full transition-colors duration-150 ${
                           isCurrent
                             ? 'bg-amber-400'
                             : isVisited
@@ -192,14 +193,13 @@ export const InteractiveTutorialDock: React.FC<InteractiveTutorialDockProps> = (
                 })}
               </div>
 
-              {/* Animierter Schritt-Text */}
               <AnimatePresence mode="wait">
                 <motion.div
                   key={step.zone}
-                  initial={{ opacity: 0, y: 8 }}
+                  initial={{ opacity: 0, y: 4 }}
                   animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -6 }}
-                  transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+                  exit={{ opacity: 0, y: -4 }}
+                  transition={{ duration: 0.15, ease: [0.16, 1, 0.3, 1] }}
                   className="space-y-1.5"
                 >
                   <h2 className="text-base sm:text-lg font-bold text-white tracking-tight text-balance">
@@ -212,7 +212,6 @@ export const InteractiveTutorialDock: React.FC<InteractiveTutorialDockProps> = (
                 </motion.div>
               </AnimatePresence>
 
-              {/* Navigationsleiste */}
               <div className="flex items-center justify-between gap-3 pt-1 border-t border-white/10">
                 <button
                   type="button"
@@ -221,7 +220,7 @@ export const InteractiveTutorialDock: React.FC<InteractiveTutorialDockProps> = (
                     hapticEngine.selection();
                     onPrev();
                   }}
-                  className={`px-3.5 py-2 rounded-xl text-xs font-semibold inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 transition-colors ${
+                  className={`px-3.5 py-2 rounded-xl text-xs font-semibold inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 transition-colors duration-150 ${DOCK_FOCUS} ${
                     isFirst
                       ? 'text-[#52525b] bg-white/5 border border-white/5 cursor-not-allowed'
                       : 'text-white bg-white/5 border border-white/10 hover:bg-white/10 cursor-pointer'
@@ -238,10 +237,10 @@ export const InteractiveTutorialDock: React.FC<InteractiveTutorialDockProps> = (
                       hapticEngine.success();
                       onFinish();
                     }}
-                    className="px-5 py-2.5 rounded-xl bg-amber-400 text-black text-xs sm:text-sm font-extrabold hover:bg-amber-300 transition-colors inline-flex items-center gap-2 whitespace-nowrap shrink-0 cursor-pointer shadow-lg"
+                    className={`px-5 py-2.5 rounded-xl bg-amber-400 text-black text-xs sm:text-sm font-extrabold hover:bg-amber-300 transition-colors duration-150 inline-flex items-center gap-2 whitespace-nowrap shrink-0 cursor-pointer ${DOCK_FOCUS}`}
                   >
                     <Play className="w-3.5 h-3.5 fill-current" />
-                    <span>Runde 1 nahtlos starten</span>
+                    <span>Runde 1 starten</span>
                   </button>
                 ) : (
                   <button
@@ -250,7 +249,7 @@ export const InteractiveTutorialDock: React.FC<InteractiveTutorialDockProps> = (
                       hapticEngine.selection();
                       onNext();
                     }}
-                    className="px-5 py-2.5 rounded-xl bg-amber-400 text-black text-xs sm:text-sm font-extrabold hover:bg-amber-300 transition-colors inline-flex items-center gap-2 whitespace-nowrap shrink-0 cursor-pointer"
+                    className={`px-5 py-2.5 rounded-xl bg-amber-400 text-black text-xs sm:text-sm font-extrabold hover:bg-amber-300 transition-colors duration-150 inline-flex items-center gap-2 whitespace-nowrap shrink-0 cursor-pointer ${DOCK_FOCUS}`}
                   >
                     <span>Weiter</span>
                     <ArrowRight className="w-3.5 h-3.5" />

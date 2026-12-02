@@ -41,9 +41,10 @@ export const ToastBanner: React.FC<ToastBannerProps> = ({ toasts, onDismiss }) =
               <span>{toast.message}</span>
             </div>
             <button
+              type="button"
               onClick={() => onDismiss(toast.id)}
               aria-label="Hinweis schließen"
-              className="text-white/40 hover:text-white transition-colors shrink-0 cursor-pointer"
+              className="text-white/40 hover:text-white transition-colors duration-150 shrink-0 cursor-pointer rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
             >
               <X className="w-3.5 h-3.5" />
             </button>

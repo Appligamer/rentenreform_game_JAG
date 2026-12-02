@@ -95,7 +95,7 @@ class GameEventsCatalog {
         category: CardCategory.macroReform,
         artworkAssetPath: 'assets/images/cards/card_boomer_wave.png',
         requiredSketchNotes:
-            'Handzeichnung: Meereswelle aus Jahreszahlen (1960–1965), abgefangen durch eine stabile Brücke.',
+            'Handzeichnung: Meereswelle aus Jahreszahlen (1960-1965), abgefangen durch eine stabile Brücke.',
         politicalCapitalCost: 24,
         deltaContributionRate: -0.45,
         deltaRetirementAge: 4.0,

@@ -11602,7 +11602,7 @@ var DemographyModel = class {
 * Generationenkapital (Aktienrente) nach Rentenpaket II:
 * - Jährlicher Bundeskredit: Start 12 Mrd. € (2024), +3 % p.a.
 * - Zins-Spread = Globale Kapitalmarktrendite minus Bundesanleihe-Refinanzierung
-* - Dämpfungs-Ausschüttung an die GRV ab 2035 (bis zu 10–14 Mrd. € p.a. je nach Fondsgröße)
+* - Dämpfungs-Ausschüttung an die GRV ab 2035 (bis zu 10-14 Mrd. € p.a. je nach Fondsgröße)
 */
 var GenerationCapitalEngine = class {
 	static stepFund(params) {
@@ -11738,7 +11738,7 @@ var DECISION_CARDS = [
 		category: "generation_capital",
 		artworkAssetPath: "artworks/cards/card_generationenkapital_boost.png",
 		designerNotes: "Handzeichnung: Golden schimmernder Setzling, der aus einem Tresor mit Bundesadler wächst und Kurscharts trägt.",
-		dimensions: "600 × 900 px (2:3 Ratio)",
+		dimensions: "600 x 900 px (2:3 Ratio)",
 		politicalCapitalCost: 24,
 		deltaContributionRate: -.25,
 		deltaPensionLevel: 0,
@@ -11756,7 +11756,7 @@ var DECISION_CARDS = [
 		category: "macro",
 		artworkAssetPath: "artworks/cards/card_haltelinie_48.png",
 		designerNotes: "Handzeichnung: Robuster antiker Leuchtturm mit \"48%\" Gravur, der tosenden Meereswellen standhält.",
-		dimensions: "600 × 900 px (2:3 Ratio)",
+		dimensions: "600 x 900 px (2:3 Ratio)",
 		politicalCapitalCost: 22,
 		deltaContributionRate: .1,
 		deltaPensionLevel: .6,
@@ -11774,7 +11774,7 @@ var DECISION_CARDS = [
 		category: "macro",
 		artworkAssetPath: "artworks/cards/card_retirement_age_68.png",
 		designerNotes: "Handzeichnung: Kalenderblatt, das nach vorne geblättert wird, daneben Wanderstock und Wegweiser in die Zukunft.",
-		dimensions: "600 × 900 px (2:3 Ratio)",
+		dimensions: "600 x 900 px (2:3 Ratio)",
 		politicalCapitalCost: 30,
 		deltaContributionRate: -.55,
 		deltaPensionLevel: 0,
@@ -11792,7 +11792,7 @@ var DECISION_CARDS = [
 		category: "life",
 		artworkAssetPath: "artworks/cards/card_bav_matching.png",
 		designerNotes: "Handzeichnung: Vertrauensvoller Handschlag zwischen Arbeitnehmer und Werksleiter vor Fabriksilhouette mit Sparschwein.",
-		dimensions: "600 × 900 px (2:3 Ratio)",
+		dimensions: "600 x 900 px (2:3 Ratio)",
 		politicalCapitalCost: 18,
 		deltaContributionRate: -.2,
 		deltaPensionLevel: .2,
@@ -11810,7 +11810,7 @@ var DECISION_CARDS = [
 		category: "generation_capital",
 		artworkAssetPath: "artworks/cards/card_market_bull.png",
 		designerNotes: "Handzeichnung: Dynamischer, eleganter Bulle aus Licht- und Chartlinien, der nach oben stürmt.",
-		dimensions: "600 × 900 px (2:3 Ratio)",
+		dimensions: "600 x 900 px (2:3 Ratio)",
 		politicalCapitalCost: 20,
 		deltaContributionRate: -.15,
 		deltaPensionLevel: 0,
@@ -11829,8 +11829,8 @@ var DECISION_CARDS = [
 		description: "Schnellere Anerkennung von Abschlüssen und höhere Erwerbsbeteiligung federn die Boomer-Ruhestandswelle aktiv ab (-0,45 % Beitrag).",
 		category: "macro",
 		artworkAssetPath: "artworks/cards/card_boomer_wave.png",
-		designerNotes: "Handzeichnung: Gewaltige Meereswelle aus Jahreszahlen (1960–1965), die durch eine stabile Brücke abgefangen wird.",
-		dimensions: "600 × 900 px (2:3 Ratio)",
+		designerNotes: "Handzeichnung: Gewaltige Meereswelle aus Jahreszahlen (1960-1965), die durch eine stabile Brücke abgefangen wird.",
+		dimensions: "600 x 900 px (2:3 Ratio)",
 		politicalCapitalCost: 24,
 		deltaContributionRate: -.45,
 		deltaPensionLevel: 0,
@@ -12191,7 +12191,7 @@ var ANNUAL_DILEMMAS = {
 	2036: {
 		year: 2036,
 		title: "KI & Automatisierung im Arbeitsmarkt",
-		context: "Produktivitätsschübe durch Automatisierung gleichen einen Teil des Fachkräftemangels aus — doch weniger klassische Arbeitsstunden zahlen Beiträge.",
+		context: "Produktivitätsschübe durch Automatisierung gleichen einen Teil des Fachkräftemangels aus, doch weniger klassische Arbeitsstunden zahlen Beiträge.",
 		historicalContext: "Ökonomen diskutieren eine breitere Finanzierungsbasis für Sozialsysteme im digitalen Zeitalter.",
 		options: [{
 			id: "opt_2036_ai",
@@ -12246,7 +12246,7 @@ var ANNUAL_DILEMMAS = {
 		isMilestone: true,
 		title: "Der Altenquotient auf historischem Tiefstand",
 		context: "Der Höhepunkt der demografischen Transformation ist erreicht: So wenige Erwerbstätige pro Rentner wie noch nie in der Bundesrepublik.",
-		historicalContext: "Die Jahre 2037–2039 gelten in Prognosen als der engste Flaschenhals des Generationenvertrags.",
+		historicalContext: "Die Jahre 2037 bis 2039 gelten in Prognosen als der engste Flaschenhals des Generationenvertrags.",
 		options: [{
 			id: "opt_peak_emergency",
 			label: "A: Notfall-Puffer aus Bundesmitteln freigeben",
@@ -12440,9 +12440,9 @@ function getDilemmaForYear(year) {
 }
 // web/src/simulation/difficultyConfig.ts
 /**
-* Modulare Schwierigkeitsgrade für die econo=me Kampagne (2026–2045).
+* Modulare Schwierigkeitsgrade für die econo=me Kampagne (2026-2045).
 * Normal: Ausgeglichener Einstieg.
-* Schwer: Offizieller Wettbewerbs-Standard — erfordert aktive Reformkarten und Kapital-Management.
+* Schwer: Offizieller Wettbewerbs-Standard - erfordert aktive Reformkarten und Kapital-Management.
 * Hardcore: Stresstest mit harten Rezessionen und minimalen Toleranzen.
 */
 var DIFFICULTY_CONFIGS = {
@@ -12701,7 +12701,7 @@ function resolveTurn(params) {
 		gameOverReason,
 		feedback: {
 			year: nextMacro.year,
-			headline: option ? `${macro.year}: „${option.label}“ beschlossen.` : `Haushaltsjahr ${nextMacro.year} fortgeschrieben.`,
+			headline: option ? `${macro.year}: '${option.label}' beschlossen.` : `Haushaltsjahr ${nextMacro.year} fortgeschrieben.`,
 			marketNote: shock ? shock.label : modifiers.marketBoostYearsRemaining > 0 ? `KI- & Tech-Boom hebt Fondsrendite auf ${marketReturn.toFixed(1)} %` : void 0,
 			severity
 		}
@@ -12996,7 +12996,7 @@ function usePensionGame() {
 			soundEngine.playClick();
 			hapticEngine.selection();
 			resetWithDifficulty(newDiff);
-			pushToast(`Schwierigkeitsgrad auf „${newDiff === "hardcore" ? "Hardcore" : newDiff === "hard" ? "Schwer" : "Normal"}“ umgestellt.`, "info");
+			pushToast(`Schwierigkeitsgrad auf '${newDiff === "hardcore" ? "Hardcore" : newDiff === "hard" ? "Schwer" : "Normal"}' umgestellt.`, "info");
 		}, [
 			difficulty,
 			pushToast,
@@ -13055,7 +13055,7 @@ function usePensionGame() {
 			if (metrics.politicalCapital < card.politicalCapitalCost) {
 				soundEngine.playAlert();
 				hapticEngine.warning();
-				pushToast(`Für „${card.title}“ werden ${card.politicalCapitalCost} Kapitalpunkte benötigt (verfügbar: ${metrics.politicalCapital}).`, "warning");
+				pushToast(`Für '${card.title}' werden ${card.politicalCapitalCost} Kapitalpunkte benötigt (verfügbar: ${metrics.politicalCapital}).`, "warning");
 				return;
 			}
 			soundEngine.playCard();
@@ -13064,7 +13064,7 @@ function usePensionGame() {
 			setPlayedCardIds((prev) => [...prev, card.id]);
 			setModifiers(nextModifiers);
 			setMetrics(nextMetrics);
-			pushToast(`Reformkarte „${card.title}“ im Gesetzblatt verankert.`, "success");
+			pushToast(`Reformkarte '${card.title}' im Gesetzblatt verankert.`, "success");
 		}, [
 			gameStatus,
 			metrics,
@@ -14005,15 +14005,23 @@ var require_react_jsx_runtime_production = /* @__PURE__ */ __commonJSMin(((expor
 var import_jsx_runtime = (/* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = require_react_jsx_runtime_production();
 })))();
+var FOCUS_RING = "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400/70 rounded-lg";
 var Navbar = ({ currentTab, onSelectTab, onOpenWelcome, currentYear, devMode, onToggleDevMode, score, errorCount = 0 }) => {
 	const [logoClicks, setLogoClicks] = (0, import_react.useState)(0);
 	const [muted, setMuted] = (0, import_react.useState)(soundEngine.isMuted());
 	const [showSecretModal, setShowSecretModal] = (0, import_react.useState)(false);
 	const [passcodeInput, setPasscodeInput] = (0, import_react.useState)("");
 	const [passcodeError, setPasscodeError] = (0, import_react.useState)(false);
+	const logoResetTimerRef = (0, import_react.useRef)(null);
+	(0, import_react.useEffect)(() => {
+		return () => {
+			if (logoResetTimerRef.current !== null) window.clearTimeout(logoResetTimerRef.current);
+		};
+	}, []);
 	const handleLogoClick = () => {
 		soundEngine.playClick();
 		hapticEngine.light();
+		if (logoResetTimerRef.current !== null) window.clearTimeout(logoResetTimerRef.current);
 		const next = logoClicks + 1;
 		if (next >= 5) {
 			soundEngine.playVictory();
@@ -14022,11 +14030,15 @@ var Navbar = ({ currentTab, onSelectTab, onOpenWelcome, currentYear, devMode, on
 			setLogoClicks(0);
 		} else {
 			setLogoClicks(next);
-			window.setTimeout(() => setLogoClicks(0), 3e3);
+			logoResetTimerRef.current = window.setTimeout(() => setLogoClicks(0), 3e3);
 		}
 	};
 	(0, import_react.useEffect)(() => {
 		const handleKeyDown = (e) => {
+			if (e.key === "Escape" && showSecretModal) {
+				setShowSecretModal(false);
+				return;
+			}
 			if ((e.metaKey || e.ctrlKey) && e.shiftKey && e.key.toLowerCase() === "d") {
 				e.preventDefault();
 				soundEngine.playVictory();
@@ -14036,7 +14048,7 @@ var Navbar = ({ currentTab, onSelectTab, onOpenWelcome, currentYear, devMode, on
 		};
 		window.addEventListener("keydown", handleKeyDown);
 		return () => window.removeEventListener("keydown", handleKeyDown);
-	}, [onToggleDevMode]);
+	}, [onToggleDevMode, showSecretModal]);
 	const toggleSound = () => {
 		hapticEngine.selection();
 		const isNowMuted = soundEngine.toggleMute();
@@ -14068,9 +14080,10 @@ var Navbar = ({ currentTab, onSelectTab, onOpenWelcome, currentYear, devMode, on
 			className: "max-w-6xl mx-auto flex items-center justify-between gap-8 px-4 sm:px-6 py-3.5",
 			children: [
 				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+					type: "button",
 					onClick: handleLogoClick,
 					title: devMode ? "Entwickler-Modus aktiv (Klick zum Beenden)" : "Generation Zukunft",
-					className: "flex items-center gap-2.5 text-left cursor-pointer select-none whitespace-nowrap shrink-0",
+					className: `flex items-center gap-2.5 text-left cursor-pointer select-none whitespace-nowrap shrink-0 ${FOCUS_RING}`,
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 						className: "w-7 h-7 rounded-lg bg-amber-400 flex items-center justify-center text-black font-extrabold text-xs",
 						children: "GZ"
@@ -14080,46 +14093,60 @@ var Navbar = ({ currentTab, onSelectTab, onOpenWelcome, currentYear, devMode, on
 					})]
 				}),
 				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("nav", {
+					"aria-label": "Hauptnavigation",
 					className: "flex items-center gap-6 text-xs font-medium text-[#86868b] overflow-x-auto",
 					children: [
 						onOpenWelcome && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+							type: "button",
 							onClick: () => {
 								hapticEngine.selection();
 								onOpenWelcome();
 							},
-							className: "hover:text-white transition-colors whitespace-nowrap shrink-0 pb-1 cursor-pointer",
+							className: `hover:text-white transition-colors duration-150 whitespace-nowrap shrink-0 pb-1 cursor-pointer ${FOCUS_RING}`,
 							children: "Start"
 						}),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+							type: "button",
 							onClick: () => handleNavTab("game"),
-							className: `hover:text-white transition-colors whitespace-nowrap shrink-0 pb-1 cursor-pointer ${currentTab === "game" ? "text-white border-b border-amber-400 font-semibold" : ""}`,
+							"aria-current": currentTab === "game" ? "page" : void 0,
+							className: `hover:text-white transition-colors duration-150 whitespace-nowrap shrink-0 pb-1 cursor-pointer ${FOCUS_RING} ${currentTab === "game" ? "text-white border-b border-amber-400 font-semibold" : ""}`,
 							children: ["Kampagne ", currentYear]
 						}),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+							type: "button",
 							onClick: () => handleNavTab("citizen"),
-							className: `hover:text-white transition-colors whitespace-nowrap shrink-0 pb-1 cursor-pointer ${currentTab === "citizen" ? "text-white border-b border-amber-400 font-semibold" : ""}`,
+							"aria-current": currentTab === "citizen" ? "page" : void 0,
+							className: `hover:text-white transition-colors duration-150 whitespace-nowrap shrink-0 pb-1 cursor-pointer ${FOCUS_RING} ${currentTab === "citizen" ? "text-white border-b border-amber-400 font-semibold" : ""}`,
 							children: "Bürger-Lebenslauf"
 						}),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+							type: "button",
 							onClick: () => handleNavTab("rules"),
-							className: `hover:text-white transition-colors whitespace-nowrap shrink-0 pb-1 cursor-pointer ${currentTab === "rules" ? "text-white border-b border-amber-400 font-semibold" : ""}`,
+							"aria-current": currentTab === "rules" ? "page" : void 0,
+							className: `hover:text-white transition-colors duration-150 whitespace-nowrap shrink-0 pb-1 cursor-pointer ${FOCUS_RING} ${currentTab === "rules" ? "text-white border-b border-amber-400 font-semibold" : ""}`,
 							children: "Regeln"
 						}),
 						devMode && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
 							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+								type: "button",
 								onClick: () => handleNavTab("briefing"),
-								className: `hover:text-amber-400 transition-colors whitespace-nowrap shrink-0 pb-1 cursor-pointer ${currentTab === "briefing" ? "text-amber-400 border-b border-amber-400 font-semibold" : "text-amber-400/80"}`,
+								"aria-current": currentTab === "briefing" ? "page" : void 0,
+								className: `hover:text-amber-400 transition-colors duration-150 whitespace-nowrap shrink-0 pb-1 cursor-pointer ${FOCUS_RING} ${currentTab === "briefing" ? "text-amber-400 border-b border-amber-400 font-semibold" : "text-amber-400/80"}`,
 								children: "Grafik-Briefing"
 							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+								type: "button",
 								onClick: () => handleNavTab("export"),
-								className: `hover:text-amber-400 transition-colors whitespace-nowrap shrink-0 pb-1 cursor-pointer ${currentTab === "export" ? "text-amber-400 border-b border-amber-400 font-semibold" : "text-amber-400/80"}`,
+								"aria-current": currentTab === "export" ? "page" : void 0,
+								className: `hover:text-amber-400 transition-colors duration-150 whitespace-nowrap shrink-0 pb-1 cursor-pointer ${FOCUS_RING} ${currentTab === "export" ? "text-amber-400 border-b border-amber-400 font-semibold" : "text-amber-400/80"}`,
 								children: "Multiplattform"
 							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+								type: "button",
 								onClick: () => handleNavTab("console"),
-								className: `hover:text-amber-400 transition-colors whitespace-nowrap shrink-0 pb-1 cursor-pointer inline-flex items-center gap-1.5 ${currentTab === "console" ? "text-amber-400 border-b border-amber-400 font-semibold" : "text-amber-400/80"}`,
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Console Log Overlay" }), errorCount > 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+								"aria-current": currentTab === "console" ? "page" : void 0,
+								className: `hover:text-amber-400 transition-colors duration-150 whitespace-nowrap shrink-0 pb-1 cursor-pointer inline-flex items-center gap-1.5 ${FOCUS_RING} ${currentTab === "console" ? "text-amber-400 border-b border-amber-400 font-semibold" : "text-amber-400/80"}`,
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Console Log" }), errorCount > 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 									className: "px-1.5 py-0.2 rounded bg-red-500/20 text-red-400 border border-red-500/30 font-mono text-[10px] tabular-nums",
 									children: errorCount
 								})]
@@ -14138,22 +14165,25 @@ var Navbar = ({ currentTab, onSelectTab, onOpenWelcome, currentYear, devMode, on
 							})]
 						}),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+							type: "button",
 							onClick: toggleSound,
 							"aria-label": muted ? "Ton aktivieren" : "Ton stummschalten",
-							className: "p-2 text-[#86868b] hover:text-white rounded-lg hover:bg-white/5 transition-colors cursor-pointer",
+							className: `p-2 text-[#86868b] hover:text-white hover:bg-white/5 transition-colors duration-150 cursor-pointer ${FOCUS_RING}`,
 							children: muted ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(VolumeX, { className: "w-4 h-4 text-red-400" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Volume2, { className: "w-4 h-4" })
 						}),
 						devMode ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+							type: "button",
 							onClick: onToggleDevMode,
-							className: "flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-amber-400 bg-amber-400/10 border border-amber-400/20 rounded-lg hover:bg-amber-400/20 whitespace-nowrap shrink-0 cursor-pointer",
+							className: `flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-amber-400 bg-amber-400/10 border border-amber-400/20 hover:bg-amber-400/20 transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer ${FOCUS_RING}`,
 							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Lock, { className: "w-3 h-3" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Dev beenden" })]
 						}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+							type: "button",
 							onClick: () => {
 								setPasscodeError(false);
 								setShowSecretModal(true);
 							},
 							"aria-label": "Entwickler-Zugang",
-							className: "p-2 text-white/20 hover:text-white/60 transition-colors rounded-lg cursor-pointer",
+							className: `p-2 text-white/30 hover:text-white/70 transition-colors duration-150 cursor-pointer ${FOCUS_RING}`,
 							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Terminal, { className: "w-3.5 h-3.5" })
 						})
 					]
@@ -14161,25 +14191,37 @@ var Navbar = ({ currentTab, onSelectTab, onOpenWelcome, currentYear, devMode, on
 			]
 		})
 	}), showSecretModal && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+		role: "dialog",
+		"aria-modal": "true",
+		"aria-labelledby": "dev-modal-title",
+		onClick: () => setShowSecretModal(false),
 		className: "fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4",
 		children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+			onClick: (e) => e.stopPropagation(),
 			className: "w-full max-w-sm p-6 rounded-2xl bg-[#161617] border border-white/10 text-left shadow-2xl",
 			children: [
 				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 					className: "flex items-center gap-2 text-amber-400 mb-2",
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Shield, { className: "w-4 h-4" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
+						id: "dev-modal-title",
 						className: "text-sm font-bold text-white",
 						children: "Entwickler-Zugang"
 					})]
 				}),
 				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 					className: "text-xs text-[#86868b] mb-4",
-					children: "Gib den Team-Code ein oder nutze Cmd/Ctrl+Shift+D."
+					children: "Team-Code eingeben oder Cmd/Ctrl+Shift+D drücken."
 				}),
 				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("form", {
 					onSubmit: handlePasscodeSubmit,
 					children: [
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
+							htmlFor: "dev-passcode-input",
+							className: "sr-only",
+							children: "Entwickler-Code"
+						}),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+							id: "dev-passcode-input",
 							type: "password",
 							placeholder: "Code eingeben (ECONOME2026)...",
 							value: passcodeInput,
@@ -14191,6 +14233,7 @@ var Navbar = ({ currentTab, onSelectTab, onOpenWelcome, currentYear, devMode, on
 							className: "w-full px-3 py-2 text-xs font-mono bg-black rounded-lg border border-white/20 text-white placeholder-white/30 focus:outline-none focus:border-amber-400 mb-2"
 						}),
 						passcodeError && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+							role: "alert",
 							className: "text-[11px] text-red-400 mb-3",
 							children: "Ungültiger Entwickler-Code."
 						}),
@@ -14199,11 +14242,12 @@ var Navbar = ({ currentTab, onSelectTab, onOpenWelcome, currentYear, devMode, on
 							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 								type: "button",
 								onClick: () => setShowSecretModal(false),
-								className: "px-3 py-1.5 text-xs text-[#86868b] hover:text-white cursor-pointer",
+								className: `px-3 py-1.5 text-xs text-[#86868b] hover:text-white cursor-pointer ${FOCUS_RING}`,
 								children: "Abbrechen"
 							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 								type: "submit",
-								className: "px-4 py-1.5 text-xs font-semibold bg-amber-400 text-black rounded-lg hover:bg-amber-300 cursor-pointer",
+								disabled: !passcodeInput.trim(),
+								className: "px-4 py-1.5 text-xs font-semibold bg-amber-400 text-black rounded-lg hover:bg-amber-300 disabled:opacity-45 disabled:cursor-not-allowed transition-colors duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400",
 								children: "Entsperren"
 							})]
 						})
@@ -14232,9 +14276,10 @@ var ToastBanner = ({ toasts, onDismiss }) => {
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: toast.message })
 					]
 				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+					type: "button",
 					onClick: () => onDismiss(toast.id),
 					"aria-label": "Hinweis schließen",
-					className: "text-white/40 hover:text-white transition-colors shrink-0 cursor-pointer",
+					className: "text-white/40 hover:text-white transition-colors duration-150 shrink-0 cursor-pointer rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400",
 					children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(X, { className: "w-3.5 h-3.5" })
 				})]
 			}, toast.id);
@@ -23804,10 +23849,10 @@ var AppleRadialGauge = ({ value, label, subtext, footerLabel, icon, colorScheme,
 var CampaignHud = ({ macro, metrics, difficulty, onDifficultyChange, onRestartGame, lastFeedback }) => {
 	const cfg = getDifficultyConfig(difficulty);
 	const getPhaseName = (year) => {
-		if (year <= 2028) return "Phase 1 · Das Reform-Zeitfenster";
-		if (year <= 2034) return "Phase 2 · Die Boomer-Ruhestandswelle";
-		if (year <= 2039) return "Phase 3 · Demografie-Peak & Kapitalmarkt";
-		return "Phase 4 · Ziellinie & Generationengerechtigkeit";
+		if (year <= 2028) return "Phase 1: Das Reform-Zeitfenster";
+		if (year <= 2034) return "Phase 2: Die Boomer-Ruhestandswelle";
+		if (year <= 2039) return "Phase 3: Demografie-Peak & Kapitalmarkt";
+		return "Phase 4: Ziellinie & Generationengerechtigkeit";
 	};
 	const isCritical = metrics.youthSatisfaction < 25 || metrics.retireeSatisfaction < 25 || metrics.reserveMonths < .35 || macro.contributionRate > cfg.maxContributionRate - .45;
 	const dependencyRatio = (macro.contributorsCount / macro.pensionersCount).toFixed(2);
@@ -23831,7 +23876,7 @@ var CampaignHud = ({ macro, metrics, difficulty, onDifficultyChange, onRestartGa
 							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 								"aria-hidden": "true",
-								children: "·"
+								className: "h-3 w-px bg-white/15"
 							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 								className: "text-white font-semibold",
@@ -23839,7 +23884,7 @@ var CampaignHud = ({ macro, metrics, difficulty, onDifficultyChange, onRestartGa
 							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 								"aria-hidden": "true",
-								children: "·"
+								className: "h-3 w-px bg-white/15"
 							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
 								className: "tabular-nums",
@@ -23851,21 +23896,30 @@ var CampaignHud = ({ macro, metrics, difficulty, onDifficultyChange, onRestartGa
 							})
 						]
 					}),
-					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
-						className: "text-xs text-[#86868b] tabular-nums",
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "flex flex-wrap items-center gap-x-3 gap-y-0.5 text-xs text-[#86868b] tabular-nums",
 						children: [
-							"Zielkorridor (",
-							cfg.label,
-							"): Beitrag max. ",
-							cfg.maxContributionRate.toFixed(1),
-							" % · Rentenniveau min. ",
-							cfg.minPensionLevel.toFixed(1),
-							" % · Rücklage > 0,0 Mon."
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { children: [
+								"Zielkorridor (",
+								cfg.label,
+								"):"
+							] }),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { children: [
+								"Beitrag max. ",
+								cfg.maxContributionRate.toFixed(1),
+								" %"
+							] }),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { children: [
+								"Rentenniveau min. ",
+								cfg.minPensionLevel.toFixed(1),
+								" %"
+							] }),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Rücklage > 0,0 Mon." })
 						]
 					}),
 					lastFeedback && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
 						className: `text-xs ${lastFeedback.severity === "warning" ? "text-amber-300" : lastFeedback.severity === "positive" ? "text-emerald-300" : "text-[#a1a1a6]"}`,
-						children: [lastFeedback.headline, lastFeedback.marketNote ? ` — ${lastFeedback.marketNote}` : ""]
+						children: [lastFeedback.headline, lastFeedback.marketNote ? ` (${lastFeedback.marketNote})` : ""]
 					})
 				]
 			}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
@@ -23893,25 +23947,29 @@ var CampaignHud = ({ macro, metrics, difficulty, onDifficultyChange, onRestartGa
 							"hard",
 							"hardcore"
 						].map((d) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+							type: "button",
+							"aria-pressed": difficulty === d,
 							onClick: () => onDifficultyChange(d),
-							className: `px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${difficulty === d ? "bg-amber-400 text-black" : "text-[#86868b] hover:text-white"}`,
+							className: `px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 ${difficulty === d ? "bg-amber-400 text-black" : "text-[#86868b] hover:text-white"}`,
 							children: d === "normal" ? "Normal" : d === "hard" ? "Schwer" : "Hardcore"
 						}, d))
 					}),
 					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+						type: "button",
 						onClick: onRestartGame,
 						title: "Kampagne neu starten",
 						"aria-label": "Kampagne neu starten",
-						className: "p-2.5 rounded-xl bg-white/5 border border-white/10 text-[#86868b] hover:text-white hover:bg-white/10 transition-colors cursor-pointer",
+						className: "p-2.5 rounded-xl bg-white/5 border border-white/10 text-[#86868b] hover:text-white hover:bg-white/10 transition-colors duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400",
 						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(RotateCcw, { className: "w-4 h-4" })
 					})
 				]
 			})]
 		}), isCritical && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+			role: "status",
 			className: "p-4 rounded-xl bg-red-950/40 border border-red-500/40 text-red-200 text-xs flex items-center justify-between gap-3",
 			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 				className: "flex items-center gap-2.5 font-medium",
-				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Flame, { className: "w-4 h-4 text-red-400 shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Kritische Systemspannung: Ein Vitalwert oder Grenzwert steht kurz vor dem Abbruch. Nutze gezielt Reformkarten oder entlastende Entscheidungen." })]
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Flame, { className: "w-4 h-4 text-red-400 shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Kritische Systemspannung: Ein Vitalwert oder Grenzwert steht kurz vor dem Abbruch. Nutze Reformkarten oder entlastende Entscheidungen." })]
 			}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 				className: "font-mono text-[11px] text-red-400 shrink-0 font-bold",
 				children: "Warnung"
@@ -23941,8 +23999,9 @@ var DilemmaPanel = ({ year, dilemma, politicalCapital, onSelectOption }) => {
 			className: "text-xs text-[#86868b] mt-1",
 			children: "Führe die laufende Finanzplanung ins nächste Jahr fort."
 		})] }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+			type: "button",
 			onClick: () => onSelectOption(void 0),
-			className: "px-5 py-2.5 rounded-xl font-semibold text-xs bg-amber-400 text-black hover:bg-amber-300 transition-colors flex items-center gap-2 shrink-0 cursor-pointer whitespace-nowrap",
+			className: "px-5 py-2.5 rounded-xl font-semibold text-xs bg-amber-400 text-black hover:bg-amber-300 transition-colors duration-150 flex items-center gap-2 shrink-0 cursor-pointer whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white",
 			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { children: [
 				"Jahr ",
 				year + 1,
@@ -23990,16 +24049,17 @@ var DilemmaPanel = ({ year, dilemma, politicalCapital, onSelectOption }) => {
 					const canAfford = politicalCapital >= cost;
 					const impactTags = formatConsequenceTags(opt);
 					return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+						type: "button",
 						disabled: !canAfford,
 						onClick: () => onSelectOption(opt),
-						className: `p-5 rounded-xl apple-glass-card border transition-all text-left flex flex-col justify-between group ${canAfford ? "border-white/10 hover:border-amber-400/70 cursor-pointer" : "border-white/5 opacity-50 cursor-not-allowed"}`,
+						className: `p-5 rounded-xl apple-glass-card border transition-colors duration-150 text-left flex flex-col justify-between group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 ${canAfford ? "border-white/10 hover:border-amber-400/70 cursor-pointer" : "border-white/5 opacity-50 cursor-not-allowed"}`,
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 							className: "space-y-2.5",
 							children: [
 								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 									className: "flex items-start justify-between gap-2",
 									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-										className: "text-xs font-bold text-white group-hover:text-amber-400 transition-colors leading-snug",
+										className: "text-xs font-bold text-white group-hover:text-amber-400 transition-colors duration-150 leading-snug",
 										children: opt.label
 									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 										className: `text-[11px] font-mono font-semibold shrink-0 tabular-nums ${cost === 0 ? "text-emerald-400" : canAfford ? "text-amber-400" : "text-red-400"}`,
@@ -24010,9 +24070,9 @@ var DilemmaPanel = ({ year, dilemma, politicalCapital, onSelectOption }) => {
 									className: "text-xs text-[#86868b] leading-relaxed",
 									children: opt.summary
 								}),
-								impactTags.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-									className: "text-[11px] font-mono text-[#a1a1a6] tabular-nums pt-1",
-									children: impactTags.join(" · ")
+								impactTags.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+									className: "flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[11px] font-mono text-[#a1a1a6] tabular-nums pt-1",
+									children: impactTags.map((tag) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: tag }, tag))
 								})
 							]
 						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
@@ -24020,7 +24080,7 @@ var DilemmaPanel = ({ year, dilemma, politicalCapital, onSelectOption }) => {
 							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 								className: canAfford ? "text-amber-400 font-medium" : "text-red-400",
 								children: canAfford ? "Beschließen" : "Zu wenig Kapital"
-							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ArrowRight, { className: "w-3.5 h-3.5 text-white/40 group-hover:text-amber-400 group-hover:translate-x-0.5 transition-transform" })]
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ArrowRight, { className: "w-3.5 h-3.5 text-white/40 group-hover:text-amber-400 group-hover:translate-x-0.5 transition-transform duration-150" })]
 						})]
 					}, opt.id);
 				})
@@ -24561,7 +24621,7 @@ var HandDrawnFrame = ({ assetPath, title, designerInstruction, dimensions, aspec
 			onError: () => setImageFailed(true),
 			className: `absolute inset-0 w-full h-full object-cover transition-opacity duration-200 ${imageLoaded ? "opacity-100" : "opacity-0"}`
 		}), (!hasRealFile || !imageLoaded) && (variant === "blueprint" ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-			className: "absolute inset-0 p-3.5 flex flex-col justify-between bg-gradient-to-br from-[#161619] via-[#111113] to-[#0a0a0c] text-left",
+			className: "absolute inset-0 p-3.5 flex flex-col justify-between bg-[#121215] text-left",
 			children: [
 				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 					className: "flex items-center justify-between gap-2 border-b border-white/10 pb-2",
@@ -24585,7 +24645,7 @@ var HandDrawnFrame = ({ assetPath, title, designerInstruction, dimensions, aspec
 				}),
 				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 					className: "flex items-center justify-between pt-2 border-t border-white/5 text-[10px] text-[#6e6e73] font-mono",
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Optional · Ersatzgrafik aktiv" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Optional (Ersatzgrafik aktiv)" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 						className: "truncate max-w-[160px]",
 						children: normalizedKey.split("/").pop()
 					})]
@@ -24640,23 +24700,30 @@ var ReformCardDeck = ({ cards, playedCardIds, politicalCapital, onPlayCard }) =>
 					" verankert)."
 				]
 			})] }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+				role: "group",
+				"aria-label": "Reformkarten filtern",
 				className: "flex items-center gap-1 p-1 bg-[#161617] rounded-xl border border-white/10 w-fit overflow-x-auto",
 				children: FILTER_TABS.map((tab) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+					type: "button",
+					"aria-pressed": filter === tab.id,
 					onClick: () => {
 						hapticEngine.selection();
 						setFilter(tab.id);
 					},
-					className: `px-3 py-1.5 text-xs font-medium rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer ${filter === tab.id ? "bg-white text-black font-semibold" : "text-[#86868b] hover:text-white"}`,
+					className: `px-3 py-1.5 text-xs font-medium rounded-lg transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 ${filter === tab.id ? "bg-white text-black font-semibold" : "text-[#86868b] hover:text-white"}`,
 					children: tab.label
 				}, tab.id))
 			})]
-		}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+		}), visibleCards.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+			className: "p-8 rounded-2xl apple-glass text-center text-xs text-[#86868b]",
+			children: "Keine Reformkarten in dieser Kategorie verfügbar."
+		}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 			className: "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4",
 			children: visibleCards.map((card) => {
 				const isPlayed = playedCardIds.includes(card.id);
 				const canAfford = politicalCapital >= card.politicalCapitalCost;
 				return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: `rounded-2xl apple-glass-card border transition-colors flex flex-col justify-between overflow-hidden ${isPlayed ? "border-amber-400/60 bg-amber-400/5" : canAfford ? "border-white/10 hover:border-white/25" : "border-white/5 opacity-65"}`,
+					className: `rounded-2xl apple-glass-card border transition-colors duration-150 flex flex-col justify-between overflow-hidden ${isPlayed ? "border-amber-400/60 bg-amber-400/5" : canAfford ? "border-white/10 hover:border-white/25" : "border-white/5 opacity-65"}`,
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(HandDrawnFrame, {
 						assetPath: card.artworkAssetPath,
 						title: card.title,
@@ -24689,9 +24756,10 @@ var ReformCardDeck = ({ cards, playedCardIds, politicalCapital, onPlayCard }) =>
 					})] }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 						className: "px-4 pb-4",
 						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+							type: "button",
 							disabled: isPlayed || !canAfford,
 							onClick: () => onPlayCard(card),
-							className: `w-full py-2.5 px-4 rounded-xl text-xs font-semibold transition-colors flex items-center justify-center gap-1.5 whitespace-nowrap ${isPlayed ? "bg-amber-400/15 text-amber-300 border border-amber-400/30 cursor-default" : canAfford ? "bg-white text-black hover:bg-neutral-200 cursor-pointer" : "bg-white/5 text-red-400/70 border border-white/5 cursor-not-allowed"}`,
+							className: `w-full py-2.5 px-4 rounded-xl text-xs font-semibold transition-colors duration-150 flex items-center justify-center gap-1.5 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 ${isPlayed ? "bg-amber-400/15 text-amber-300 border border-amber-400/30 cursor-default" : canAfford ? "bg-white text-black hover:bg-neutral-200 cursor-pointer" : "bg-white/5 text-red-400/70 border border-white/5 cursor-not-allowed"}`,
 							children: isPlayed ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Check, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Aktiv im Gesetzblatt" })] }) : canAfford ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { children: [
 								"Verabschieden (",
 								card.politicalCapitalCost,
@@ -24734,7 +24802,7 @@ var TrajectoryChart = ({ history, difficulty }) => {
 				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("h3", {
 					className: "text-sm font-bold text-white flex items-center gap-2",
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TrendingUp, { className: "w-4 h-4 text-amber-400" }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { children: [
-						"Langfrist-Verlauf (2026–",
+						"Langfrist-Verlauf (2026 bis ",
 						latest.year,
 						")"
 					] })]
@@ -24743,13 +24811,15 @@ var TrajectoryChart = ({ history, difficulty }) => {
 					children: [
 						"Beitragssatz-Pfad vs. Revolte-Grenze (",
 						cfg.maxContributionRate.toFixed(1),
-						" %) · Fondsbestand ",
+						" %) | Fondsbestand ",
 						latest.generationCapitalFund.toFixed(1),
 						" Mrd. €"
 					]
 				})] }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+					type: "button",
+					"aria-expanded": showTable,
 					onClick: () => setShowTable((prev) => !prev),
-					className: "inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg bg-white/5 border border-white/10 text-[#f5f5f7] hover:bg-white/10 transition-colors self-start sm:self-auto cursor-pointer whitespace-nowrap",
+					className: "inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg bg-white/5 border border-white/10 text-[#f5f5f7] hover:bg-white/10 transition-colors duration-150 self-start sm:self-auto cursor-pointer whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400",
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: showTable ? "Tabelle ausblenden" : "Jahrestabelle anzeigen" }), showTable ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ChevronUp, { className: "w-3.5 h-3.5" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ChevronDown, { className: "w-3.5 h-3.5" })]
 				})]
 			}),
@@ -24934,7 +25004,11 @@ var TrajectoryChart = ({ history, difficulty }) => {
 // web/src/components/game/GameResultModal.tsx
 var GameResultModal = ({ gameStatus, gameOverReason, macro, metrics, difficulty, onRestartGame }) => {
 	if (gameStatus === "playing") return null;
+	const difficultyLabel = getDifficultyConfig(difficulty).label;
 	if (gameStatus === "game_over") return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+		role: "dialog",
+		"aria-modal": "true",
+		"aria-labelledby": "result-gameover-title",
 		className: "fixed inset-0 z-50 flex items-center justify-center bg-black/90 backdrop-blur-xl p-4",
 		children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 			className: "w-full max-w-xl p-8 rounded-2xl apple-glass border-red-500/40 text-center shadow-2xl space-y-5",
@@ -24944,14 +25018,22 @@ var GameResultModal = ({ gameStatus, gameOverReason, macro, metrics, difficulty,
 					children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Skull, { className: "w-7 h-7" })
 				}),
 				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "text-xs font-mono font-semibold text-red-400",
+					className: "flex flex-wrap items-center justify-center gap-2 text-xs font-mono font-semibold text-red-400",
 					children: [
-						"Simulation gescheitert · Jahr ",
-						macro.year,
-						" · Modus ",
-						difficulty
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Simulation gescheitert" }),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+							"aria-hidden": "true",
+							className: "h-3 w-px bg-red-400/35"
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { children: ["Jahr ", macro.year] }),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+							"aria-hidden": "true",
+							className: "h-3 w-px bg-red-400/35"
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { children: ["Modus ", difficultyLabel] })
 					]
 				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("h2", {
+					id: "result-gameover-title",
 					className: "text-2xl font-extrabold text-white mt-1 text-balance",
 					children: [
 						gameOverReason === "youth_revolt" && "Generalstreik & Abwanderung der Jugend",
@@ -24982,8 +25064,9 @@ var GameResultModal = ({ gameStatus, gameOverReason, macro, metrics, difficulty,
 					})]
 				}),
 				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+					type: "button",
 					onClick: onRestartGame,
-					className: "w-full py-3 px-6 rounded-xl font-bold text-xs bg-white text-black hover:bg-neutral-200 transition-colors flex items-center justify-center gap-2 cursor-pointer",
+					className: "w-full py-3 px-6 rounded-xl font-bold text-xs bg-white text-black hover:bg-neutral-200 transition-colors duration-150 flex items-center justify-center gap-2 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400",
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(RotateCcw, { className: "w-4 h-4" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Kampagne 2026 neu starten" })]
 				})
 			]
@@ -24992,6 +25075,9 @@ var GameResultModal = ({ gameStatus, gameOverReason, macro, metrics, difficulty,
 	const tier = calculateAwardTier(macro, metrics);
 	const tierLabel = tier === "gold" ? "Gold-Auszeichnung" : tier === "silver" ? "Silber-Auszeichnung" : "Bronze-Auszeichnung";
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+		role: "dialog",
+		"aria-modal": "true",
+		"aria-labelledby": "result-victory-title",
 		className: "fixed inset-0 z-50 flex items-center justify-center bg-black/90 backdrop-blur-xl p-4",
 		children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 			className: "w-full max-w-xl p-8 rounded-2xl apple-glass border-amber-400/40 text-center shadow-2xl space-y-5",
@@ -25002,15 +25088,23 @@ var GameResultModal = ({ gameStatus, gameOverReason, macro, metrics, difficulty,
 				}),
 				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [
 					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "text-xs font-mono font-semibold text-amber-400",
+						className: "flex flex-wrap items-center justify-center gap-2 text-xs font-mono font-semibold text-amber-400",
 						children: [
-							"econo=me Kampagne abgeschlossen · ",
-							tierLabel,
-							" · Modus ",
-							difficulty
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "econo=me Kampagne abgeschlossen" }),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+								"aria-hidden": "true",
+								className: "h-3 w-px bg-amber-400/35"
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: tierLabel }),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+								"aria-hidden": "true",
+								className: "h-3 w-px bg-amber-400/35"
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { children: ["Modus ", difficultyLabel] })
 						]
 					}),
 					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
+						id: "result-victory-title",
 						className: "text-2xl font-extrabold text-white mt-1 text-balance",
 						children: "Generationenvertrag erfolgreich durch den Peak geführt"
 					}),
@@ -25025,7 +25119,7 @@ var GameResultModal = ({ gameStatus, gameOverReason, macro, metrics, difficulty,
 						assetPath: "artworks/awards/trophy_generation_justice.png",
 						title: tierLabel,
 						designerInstruction: "Goldmedaille mit zwei ineinandergreifenden Händen.",
-						dimensions: "512 × 512 px",
+						dimensions: "512 x 512 px",
 						heightClass: "h-28 w-28"
 					})
 				}),
@@ -25063,8 +25157,9 @@ var GameResultModal = ({ gameStatus, gameOverReason, macro, metrics, difficulty,
 					]
 				}),
 				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+					type: "button",
 					onClick: onRestartGame,
-					className: "w-full py-3 px-6 rounded-xl font-bold text-xs bg-amber-400 text-black hover:bg-amber-300 transition-colors flex items-center justify-center gap-2 cursor-pointer",
+					className: "w-full py-3 px-6 rounded-xl font-bold text-xs bg-amber-400 text-black hover:bg-amber-300 transition-colors duration-150 flex items-center justify-center gap-2 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white",
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(RotateCcw, { className: "w-4 h-4" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Neuen Durchgang starten" })]
 				})
 			]
@@ -25092,7 +25187,10 @@ var DevSandboxDrawer = ({ extraCreditMrd, onExtraCreditChange, retirementShiftMo
 			children: [
 				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 					className: "flex justify-between text-xs text-white mb-1.5",
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Zusatzkredit Generationenkapital" }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
+						htmlFor: "dev-extra-credit",
+						children: "Zusatzkredit Generationenkapital"
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
 						className: "font-mono text-amber-400 tabular-nums",
 						children: [
 							"+",
@@ -25101,17 +25199,21 @@ var DevSandboxDrawer = ({ extraCreditMrd, onExtraCreditChange, retirementShiftMo
 						]
 					})]
 				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+					id: "dev-extra-credit",
 					type: "range",
 					min: "0",
 					max: "50",
 					step: "5",
 					value: extraCreditMrd,
 					onChange: (e) => onExtraCreditChange(Number(e.target.value)),
-					className: "w-full accent-amber-400 cursor-pointer"
+					className: "w-full accent-amber-400 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 rounded"
 				})] }),
 				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 					className: "flex justify-between text-xs text-white mb-1.5",
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Renteneintrittsalter Hebel" }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
+						htmlFor: "dev-retirement-shift",
+						children: "Renteneintrittsalter Hebel"
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
 						className: "font-mono text-white tabular-nums",
 						children: [
 							"+",
@@ -25120,13 +25222,14 @@ var DevSandboxDrawer = ({ extraCreditMrd, onExtraCreditChange, retirementShiftMo
 						]
 					})]
 				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+					id: "dev-retirement-shift",
 					type: "range",
 					min: "0",
 					max: "24",
 					step: "6",
 					value: retirementShiftMonths,
 					onChange: (e) => onRetirementShiftChange(Number(e.target.value)),
-					className: "w-full accent-white cursor-pointer"
+					className: "w-full accent-white cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 rounded"
 				})] }),
 				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 					className: "flex justify-between text-xs text-white mb-1.5",
@@ -25135,8 +25238,10 @@ var DevSandboxDrawer = ({ extraCreditMrd, onExtraCreditChange, retirementShiftMo
 						children: forceHaltelinie ? "Aktiv" : "Frei"
 					})]
 				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+					type: "button",
+					"aria-pressed": forceHaltelinie,
 					onClick: onToggleHaltelinie,
-					className: "w-full py-2 px-3 text-xs font-semibold rounded-lg bg-white/10 text-white hover:bg-white/15 cursor-pointer",
+					className: "w-full py-2 px-3 text-xs font-semibold rounded-lg bg-white/10 text-white hover:bg-white/15 transition-colors duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400",
 					children: forceHaltelinie ? "Haltelinie deaktivieren" : "Haltelinie erzwingen"
 				})] })
 			]
@@ -25148,44 +25253,45 @@ var TUTORIAL_TOUR_STEPS = [
 	{
 		zone: "hud",
 		title: "Steuerzentrale",
-		headline: "Jahr 2026 bis 2045 · Kapital & Zielkorridor",
-		description: "Jede Runde steht für ein Haushaltsjahr. Oben siehst du dein Politisches Kapital für Reformen, die aktuellen Grenzen und kannst jederzeit den Schwierigkeitsgrad anpassen.",
-		hint: "Kapital wächst jede Runde leicht nach — spare dir Reserven für Krisenjahre.",
+		headline: "Jahr 2026 bis 2045: Kapital & Zielkorridor",
+		description: "Jede Runde entspricht einem Haushaltsjahr. Oben stehen Politisches Kapital, die gültigen Grenzen und der Schwierigkeitsgrad.",
+		hint: "Kapital regeneriert pro Runde leicht; hebe Reserven für Krisenjahre auf.",
 		icon: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Compass, { className: "w-4 h-4 text-amber-400" })
 	},
 	{
 		zone: "gauges",
 		title: "Die 4 Vitalwert-Ringe",
 		headline: "Beitrag, Rentenniveau, Rücklage & Aktienfonds",
-		description: "Diese vier Ringe zeigen live, wie stabil das Rentensystem ist. Überschreitest du Beitragssatz- oder Rücklagen-Grenzen, endet die Simulation sofort.",
-		hint: "Ab 2035 dämpfen die Erträge des Generationenkapitals den Beitragssatz automatisch.",
+		description: "Die vier Ringe zeigen die aktuelle Stabilität des Rentensystems. Bei Verstoß gegen Beitrags- oder Rücklagen-Grenzen endet die Kampagne.",
+		hint: "Ab 2035 dämpfen Erträge aus dem Generationenkapital den Beitragssatz.",
 		icon: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Activity, { className: "w-4 h-4 text-sky-400" })
 	},
 	{
 		zone: "dilemma",
 		title: "Jahres-Dilemma",
-		headline: "Deine jährliche politische Hauptentscheidung",
-		description: "Pro Jahr entscheidest du dich für eine Option. Eine Basis-Option kostet immer 0 Kapital; stärkere Reformschritte kosten Politisches Kapital, zeigen aber alle Effekte vorab an.",
-		hint: "Mit Klick auf eine Option beschließt du das Jahr und springst ins nächste.",
+		headline: "Deine jährliche Hauptentscheidung",
+		description: "Wähle pro Jahr eine Option. Eine Basis-Option kostet 0 Kapital; tiefere Reformen verlangen Kapital, zeigen ihre Wirkung aber vorab.",
+		hint: "Mit Klick auf eine Option schließt du das Jahr ab.",
 		icon: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TriangleAlert, { className: "w-4 h-4 text-amber-400" })
 	},
 	{
 		zone: "cards",
 		title: "Reformkarten",
-		headline: "Dauerhafte Gesetze bis zum Zieljahr 2045",
-		description: "Strategische Karten wirken langfristig über alle kommenden Jahre hinweg. Über die Filter-Tabs wechselst du schnell zwischen Aktienfonds, Systemreform und Vorsorge.",
-		hint: "Karten kannst du zusätzlich vor deiner Jahres-Entscheidung ausspielen.",
+		headline: "Dauerhafte Gesetze bis 2045",
+		description: "Strategische Karten wirken dauerhaft über die folgenden Jahre. Über die Tabs filterst du nach Aktienfonds, Systemreform und Vorsorge.",
+		hint: "Karten kannst du vor der Jahres-Entscheidung aktivieren.",
 		icon: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Layers, { className: "w-4 h-4 text-emerald-400" })
 	},
 	{
 		zone: "chart",
 		title: "Langzeit-Prognose",
-		headline: "Entwicklungskurve bis 2045 — bereit für Runde 1",
-		description: "Hier verfolgst du Beitragssatz, Rentenniveau und Fondsaufbau über die Jahre. Beende die Tour — alle Hinweise blenden sich nahtlos aus und du startest direkt in Jahr 2026.",
-		hint: "Ziel: Sicher innerhalb des Korridors das Jahr 2045 erreichen.",
+		headline: "Entwicklungskurve bis 2045",
+		description: "Verfolge Beitragssatz, Rentenniveau und Fondsaufbau über die Jahre. Beende die Tour, um direkt in Runde 2026 zu starten.",
+		hint: "Ziel: Innerhalb des Korridors das Jahr 2045 erreichen.",
 		icon: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ChartColumn, { className: "w-4 h-4 text-amber-400" })
 	}
 ];
+var DOCK_FOCUS = "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400/75";
 var InteractiveTutorialDock = ({ active, stepIndex, onSelectStep, onNext, onPrev, onFinish }) => {
 	const step = TUTORIAL_TOUR_STEPS[stepIndex] ?? TUTORIAL_TOUR_STEPS[0];
 	const isFirst = stepIndex === 0;
@@ -25228,21 +25334,18 @@ var InteractiveTutorialDock = ({ active, stepIndex, onSelectStep, onNext, onPrev
 			"aria-label": "Interaktives Spiel-Tutorial",
 			initial: {
 				opacity: 0,
-				y: 28,
-				scale: .98
+				y: 16
 			},
 			animate: {
 				opacity: 1,
-				y: 0,
-				scale: 1
+				y: 0
 			},
 			exit: {
 				opacity: 0,
-				y: 24,
-				scale: .97
+				y: 12
 			},
 			transition: {
-				duration: .32,
+				duration: .18,
 				ease: [
 					.16,
 					1,
@@ -25252,7 +25355,7 @@ var InteractiveTutorialDock = ({ active, stepIndex, onSelectStep, onNext, onPrev
 			},
 			className: "fixed inset-x-0 bottom-3 sm:bottom-5 z-50 px-3 sm:px-6 pointer-events-none",
 			children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-				className: "max-w-3xl mx-auto pointer-events-auto rounded-2xl bg-[#161617]/95 backdrop-blur-xl border border-amber-400/35 shadow-[0_24px_60px_rgba(0,0,0,0.85)] p-4 sm:p-5 space-y-3.5",
+				className: "max-w-3xl mx-auto pointer-events-auto rounded-2xl bg-[#161617]/95 backdrop-blur-xl border border-amber-400/35 shadow-2xl p-4 sm:p-5 space-y-3.5",
 				children: [
 					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 						className: "flex items-center justify-between gap-3",
@@ -25275,7 +25378,7 @@ var InteractiveTutorialDock = ({ active, stepIndex, onSelectStep, onNext, onPrev
 									}),
 									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 										"aria-hidden": "true",
-										children: "·"
+										className: "h-3 w-px bg-white/15 shrink-0"
 									}),
 									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 										className: "text-white font-semibold truncate",
@@ -25289,7 +25392,7 @@ var InteractiveTutorialDock = ({ active, stepIndex, onSelectStep, onNext, onPrev
 								hapticEngine.light();
 								onFinish();
 							},
-							className: "inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs text-[#86868b] hover:text-white hover:bg-white/5 transition-colors whitespace-nowrap shrink-0 cursor-pointer",
+							className: `inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs text-[#86868b] hover:text-white hover:bg-white/5 transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer ${DOCK_FOCUS}`,
 							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Überspringen" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(X, { className: "w-3.5 h-3.5" })]
 						})]
 					}),
@@ -25309,8 +25412,8 @@ var InteractiveTutorialDock = ({ active, stepIndex, onSelectStep, onNext, onPrev
 									hapticEngine.selection();
 									onSelectStep(idx);
 								},
-								className: "py-1 cursor-pointer group",
-								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: `block h-1.5 rounded-full transition-colors duration-300 ${isCurrent ? "bg-amber-400" : isVisited ? "bg-amber-400/45 group-hover:bg-amber-400/70" : "bg-white/15 group-hover:bg-white/30"}` })
+								className: `py-1 cursor-pointer group rounded-md ${DOCK_FOCUS}`,
+								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: `block h-1.5 rounded-full transition-colors duration-150 ${isCurrent ? "bg-amber-400" : isVisited ? "bg-amber-400/45 group-hover:bg-amber-400/70" : "bg-white/15 group-hover:bg-white/30"}` })
 							}, item.zone);
 						})
 					}),
@@ -25319,7 +25422,7 @@ var InteractiveTutorialDock = ({ active, stepIndex, onSelectStep, onNext, onPrev
 						children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(motion.div, {
 							initial: {
 								opacity: 0,
-								y: 8
+								y: 4
 							},
 							animate: {
 								opacity: 1,
@@ -25327,10 +25430,10 @@ var InteractiveTutorialDock = ({ active, stepIndex, onSelectStep, onNext, onPrev
 							},
 							exit: {
 								opacity: 0,
-								y: -6
+								y: -4
 							},
 							transition: {
-								duration: .2,
+								duration: .15,
 								ease: [
 									.16,
 									1,
@@ -25364,7 +25467,7 @@ var InteractiveTutorialDock = ({ active, stepIndex, onSelectStep, onNext, onPrev
 								hapticEngine.selection();
 								onPrev();
 							},
-							className: `px-3.5 py-2 rounded-xl text-xs font-semibold inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 transition-colors ${isFirst ? "text-[#52525b] bg-white/5 border border-white/5 cursor-not-allowed" : "text-white bg-white/5 border border-white/10 hover:bg-white/10 cursor-pointer"}`,
+							className: `px-3.5 py-2 rounded-xl text-xs font-semibold inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 transition-colors duration-150 ${DOCK_FOCUS} ${isFirst ? "text-[#52525b] bg-white/5 border border-white/5 cursor-not-allowed" : "text-white bg-white/5 border border-white/10 hover:bg-white/10 cursor-pointer"}`,
 							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ArrowLeft, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Zurück" })]
 						}), isLast ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 							type: "button",
@@ -25372,15 +25475,15 @@ var InteractiveTutorialDock = ({ active, stepIndex, onSelectStep, onNext, onPrev
 								hapticEngine.success();
 								onFinish();
 							},
-							className: "px-5 py-2.5 rounded-xl bg-amber-400 text-black text-xs sm:text-sm font-extrabold hover:bg-amber-300 transition-colors inline-flex items-center gap-2 whitespace-nowrap shrink-0 cursor-pointer shadow-lg",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Play, { className: "w-3.5 h-3.5 fill-current" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Runde 1 nahtlos starten" })]
+							className: `px-5 py-2.5 rounded-xl bg-amber-400 text-black text-xs sm:text-sm font-extrabold hover:bg-amber-300 transition-colors duration-150 inline-flex items-center gap-2 whitespace-nowrap shrink-0 cursor-pointer ${DOCK_FOCUS}`,
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Play, { className: "w-3.5 h-3.5 fill-current" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Runde 1 starten" })]
 						}) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 							type: "button",
 							onClick: () => {
 								hapticEngine.selection();
 								onNext();
 							},
-							className: "px-5 py-2.5 rounded-xl bg-amber-400 text-black text-xs sm:text-sm font-extrabold hover:bg-amber-300 transition-colors inline-flex items-center gap-2 whitespace-nowrap shrink-0 cursor-pointer",
+							className: `px-5 py-2.5 rounded-xl bg-amber-400 text-black text-xs sm:text-sm font-extrabold hover:bg-amber-300 transition-colors duration-150 inline-flex items-center gap-2 whitespace-nowrap shrink-0 cursor-pointer ${DOCK_FOCUS}`,
 							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Weiter" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ArrowRight, { className: "w-3.5 h-3.5" })]
 						})]
 					})
@@ -25395,12 +25498,9 @@ var TutorialSectionFrame = ({ zoneId, tutorialActive, focusedZone, sectionRef, c
 	const isDimmed = tutorialActive && focusedZone !== zoneId;
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(motion.div, {
 		ref: sectionRef,
-		animate: {
-			opacity: isDimmed ? .3 : 1,
-			scale: isDimmed ? .992 : 1
-		},
+		animate: { opacity: isDimmed ? .35 : 1 },
 		transition: {
-			duration: .35,
+			duration: .18,
 			ease: [
 				.16,
 				1,
@@ -25411,20 +25511,11 @@ var TutorialSectionFrame = ({ zoneId, tutorialActive, focusedZone, sectionRef, c
 		className: `relative rounded-2xl ${tutorialActive ? "pointer-events-none select-none" : ""}`,
 		children: [children, /* @__PURE__ */ (0, import_jsx_runtime.jsx)(AnimatePresence, { children: isFocused && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(motion.div, {
 			"aria-hidden": "true",
-			initial: {
-				opacity: 0,
-				scale: .995
-			},
-			animate: {
-				opacity: 1,
-				scale: 1
-			},
-			exit: {
-				opacity: 0,
-				scale: .995
-			},
+			initial: { opacity: 0 },
+			animate: { opacity: 1 },
+			exit: { opacity: 0 },
 			transition: {
-				duration: .28,
+				duration: .16,
 				ease: [
 					.16,
 					1,
@@ -25432,7 +25523,7 @@ var TutorialSectionFrame = ({ zoneId, tutorialActive, focusedZone, sectionRef, c
 					1
 				]
 			},
-			className: "pointer-events-none absolute -inset-1.5 rounded-[20px] border border-amber-400/70 shadow-[0_0_38px_-8px_rgba(245,158,11,0.38)]"
+			className: "pointer-events-none absolute -inset-1.5 rounded-[20px] border border-amber-400/75 ring-1 ring-amber-400/20"
 		}, `spotlight-${zoneId}`) })]
 	});
 };
@@ -25649,17 +25740,20 @@ var CitizenSimulation = ({ macro }) => {
 						className: "flex items-center gap-2 text-xs text-[#86868b] mb-1 font-mono",
 						children: [
 							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Persönlicher Vorsorge-Simulator" }),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "·" }),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+								"aria-hidden": "true",
+								className: "h-3 w-px bg-white/15"
+							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Gen Z & Generation Alpha" })
 						]
 					}),
 					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h1", {
-						className: "text-3xl font-extrabold tracking-tight text-white",
+						className: "text-3xl font-extrabold tracking-tight text-white text-balance",
 						children: "Mein Lebenslauf & Das 3-Säulen-Modell"
 					}),
 					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-						className: "text-sm text-[#86868b] max-w-2xl mt-1",
-						children: "Wie wirkt sich die Rentenreform auf deinen eigenen Geldbeutel aus? Berechne deine persönliche Rentenlücke und schließe sie mit dem 3-Säulen-Modell."
+						className: "text-sm text-[#86868b] max-w-2xl mt-1 leading-relaxed",
+						children: "Berechne deine persönliche Rentenlücke unter den aktuellen Rahmenbedingungen und schließe sie über das 3-Säulen-Modell."
 					})
 				] }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 					className: "w-24 h-24 shrink-0",
@@ -25667,7 +25761,7 @@ var CitizenSimulation = ({ macro }) => {
 						assetPath: "artworks/characters/char_worker_young_neutral.png",
 						title: "Berufseinsteiger",
 						designerInstruction: "Gen Z/Alpha, 22 J., optimistisch mit Laptop & Rucksack.",
-						dimensions: "512 × 512 px",
+						dimensions: "512 x 512 px",
 						heightClass: "h-24 w-24"
 					})
 				})]
@@ -25676,7 +25770,7 @@ var CitizenSimulation = ({ macro }) => {
 				className: "grid grid-cols-1 md:grid-cols-4 gap-4",
 				children: [
 					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "p-5 rounded-3xl apple-glass-card flex flex-col justify-between",
+						className: "p-5 rounded-2xl apple-glass-card flex flex-col justify-between",
 						children: [
 							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 								className: "text-xs text-[#86868b] mb-2 flex items-center justify-between",
@@ -25687,11 +25781,10 @@ var CitizenSimulation = ({ macro }) => {
 								children: [results.statutoryPensionMonthly.toLocaleString("de-DE"), " €"]
 							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
-								className: "text-[11px] text-[#86868b] mt-2",
+								className: "text-[11px] text-[#86868b] mt-2 tabular-nums",
 								children: [
-									"Basierend auf ",
 									projectedPoints,
-									" Entgeltpunkten und ",
+									" Entgeltpunkte bei ",
 									macro.currentPensionValue.toFixed(2),
 									" € Rentenwert."
 								]
@@ -25699,7 +25792,7 @@ var CitizenSimulation = ({ macro }) => {
 						]
 					}),
 					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "p-5 rounded-3xl apple-glass-card flex flex-col justify-between",
+						className: "p-5 rounded-2xl apple-glass-card flex flex-col justify-between",
 						children: [
 							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 								className: "text-xs text-[#86868b] mb-2 flex items-center justify-between",
@@ -25710,13 +25803,13 @@ var CitizenSimulation = ({ macro }) => {
 								children: [results.bavPensionMonthly.toLocaleString("de-DE"), " €"]
 							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
-								className: "text-[11px] text-[#86868b] mt-2",
+								className: "text-[11px] text-[#86868b] mt-2 tabular-nums",
 								children: [profile.bavMonthlySavings, " € monatliche Entgeltumwandlung inkl. Arbeitgeberzuschuss."]
 							})
 						]
 					}),
 					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "p-5 rounded-3xl apple-glass-card flex flex-col justify-between",
+						className: "p-5 rounded-2xl apple-glass-card flex flex-col justify-between",
 						children: [
 							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 								className: "text-xs text-[#86868b] mb-2 flex items-center justify-between",
@@ -25727,11 +25820,11 @@ var CitizenSimulation = ({ macro }) => {
 								children: [results.privatePensionMonthly.toLocaleString("de-DE"), " €"]
 							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
-								className: "text-[11px] text-[#86868b] mt-2",
+								className: "text-[11px] text-[#86868b] mt-2 tabular-nums",
 								children: [
 									"Entnahme aus ca. ",
 									futureEtfPortfolio.toLocaleString("de-DE"),
-									" € Depotvermögen (4% Regel)."
+									" € Depotvermögen (4 %-Regel)."
 								]
 							})
 						]
@@ -25741,9 +25834,9 @@ var CitizenSimulation = ({ macro }) => {
 						children: [
 							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 								className: "text-xs text-[#86868b] mb-2 flex items-center justify-between",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Gesamtrente vs. Zielrente" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Gesamtrente vs. Ziel" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 									className: `font-semibold text-xs ${results.pensionGapMonthly <= 0 ? "text-emerald-400" : "text-red-400"}`,
-									children: results.pensionGapMonthly <= 0 ? "Lücke geschlossen!" : "Rentenlücke!"
+									children: results.pensionGapMonthly <= 0 ? "Gedeckt" : "Rentenlücke"
 								})]
 							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
@@ -25751,11 +25844,11 @@ var CitizenSimulation = ({ macro }) => {
 								children: [results.totalPensionMonthly.toLocaleString("de-DE"), " €"]
 							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
-								className: "text-[11px] text-[#86868b] mt-2",
+								className: "text-[11px] text-[#86868b] mt-2 tabular-nums",
 								children: [
-									"Zielrente (75% Netto): ",
+									"Ziel (75 % Netto): ",
 									results.targetPensionMonthly.toLocaleString("de-DE"),
-									" € · Differenz:",
+									" € |",
 									" ",
 									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 										className: results.pensionGapMonthly <= 0 ? "text-emerald-400 font-bold" : "text-red-400 font-bold",
@@ -25768,9 +25861,9 @@ var CitizenSimulation = ({ macro }) => {
 				]
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-				className: "p-6 rounded-3xl apple-glass shadow-xl",
-				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
-					className: "text-sm font-bold tracking-wide uppercase text-white mb-6",
+				className: "p-6 rounded-2xl apple-glass",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
+					className: "text-base font-bold text-white mb-6",
 					children: "Eigene Karriere- & Sparparameter anpassen"
 				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 					className: "grid grid-cols-1 md:grid-cols-3 gap-8",
@@ -25778,15 +25871,17 @@ var CitizenSimulation = ({ macro }) => {
 						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [
 							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 								className: "flex justify-between items-center text-xs mb-2",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
+									htmlFor: "citizen-gross-income",
 									className: "text-white font-medium",
 									children: "Jahresbruttogehalt"
 								}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
-									className: "font-mono text-white font-bold",
+									className: "font-mono text-white font-bold tabular-nums",
 									children: [profile.grossIncome.toLocaleString("de-DE"), " €"]
 								})]
 							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+								id: "citizen-gross-income",
 								type: "range",
 								min: "24000",
 								max: "120000",
@@ -25799,12 +25894,12 @@ var CitizenSimulation = ({ macro }) => {
 										grossIncome: Number(e.target.value)
 									});
 								},
-								className: "w-full accent-white cursor-pointer"
+								className: "w-full accent-white cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 rounded"
 							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
-								className: "text-[11px] text-[#86868b] mt-1",
+								className: "text-[11px] text-[#86868b] mt-1 tabular-nums",
 								children: [
-									"Vergleichswert Durchschnittsentgelt 2026: ",
+									"Durchschnittsentgelt 2026: ",
 									macro.averageGrossSalary.toLocaleString("de-DE"),
 									" €"
 								]
@@ -25813,15 +25908,17 @@ var CitizenSimulation = ({ macro }) => {
 						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [
 							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 								className: "flex justify-between items-center text-xs mb-2",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
+									htmlFor: "citizen-etf-savings",
 									className: "text-white font-medium",
-									children: "Monatliche ETF-Sparrate (Weltportfolio)"
+									children: "Monatliche ETF-Sparrate"
 								}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
-									className: "font-mono text-amber-400 font-bold",
+									className: "font-mono text-amber-400 font-bold tabular-nums",
 									children: [profile.monthlyEtfSavings, " € / Monat"]
 								})]
 							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+								id: "citizen-etf-savings",
 								type: "range",
 								min: "0",
 								max: "1000",
@@ -25834,30 +25931,32 @@ var CitizenSimulation = ({ macro }) => {
 										monthlyEtfSavings: Number(e.target.value)
 									});
 								},
-								className: "w-full accent-amber-400 cursor-pointer"
+								className: "w-full accent-amber-400 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 rounded"
 							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 								className: "text-[11px] text-[#86868b] mt-1",
-								children: "Rechnerisch 6 % Realrendite nach Inflation und Kosten."
+								children: "Kalkuliert mit 6 % Realrendite nach Inflation und Kosten."
 							})
 						] }),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [
 							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 								className: "flex justify-between items-center text-xs mb-2",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
+									htmlFor: "citizen-career-years",
 									className: "text-white font-medium",
 									children: "Geplante Beitragsjahre"
 								}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
-									className: "font-mono text-white font-bold",
+									className: "font-mono text-white font-bold tabular-nums",
 									children: [
 										careerYears,
-										" Jahre (bis Alter ",
+										" Jahre (Alter ",
 										profile.age + careerYears,
 										")"
 									]
 								})]
 							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+								id: "citizen-career-years",
 								type: "range",
 								min: "30",
 								max: "50",
@@ -25867,11 +25966,11 @@ var CitizenSimulation = ({ macro }) => {
 									hapticEngine.triggerThrottled("selection", 80);
 									setCareerYears(Number(e.target.value));
 								},
-								className: "w-full accent-white cursor-pointer"
+								className: "w-full accent-white cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 rounded"
 							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 								className: "text-[11px] text-[#86868b] mt-1",
-								children: "Längeres Erwerbsleben steigert Rentenpunkte und Zinseszinseffekte im Depot."
+								children: "Mehr Beitragsjahre erhöhen Entgeltpunkte und Zinseszins im Depot."
 							})
 						] })
 					]
@@ -25892,7 +25991,7 @@ var RulesMissionView = () => {
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Bundeswettbewerb econo=me" }),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 							"aria-hidden": "true",
-							children: "·"
+							className: "h-3 w-px bg-white/15"
 						}),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Rente gut, alles gut?" })
 					]
@@ -26052,7 +26151,7 @@ var DESIGNER_ASSET_SPECS = [
 		title: "Szenario: Berlin Zukunfts-Skyline",
 		category: "background",
 		filePath: "artworks/backgrounds/bg_berlin_future_skyline.png",
-		dimensions: "2560 × 1440 px (16:9)",
+		dimensions: "2560 x 1440 px (16:9)",
 		aspectRatio: "16:9",
 		format: "PNG-24 / WebP (max. 1.5 MB)",
 		mood: "Futuristisch, staatsmännisch, warmes Abendlicht auf Solarglas",
@@ -26063,7 +26162,7 @@ var DESIGNER_ASSET_SPECS = [
 		title: "Charakter: Berufseinsteiger (Gen Z/Alpha)",
 		category: "character",
 		filePath: "artworks/characters/char_worker_young_neutral.png",
-		dimensions: "512 × 512 px (1:1 Quadrat)",
+		dimensions: "512 x 512 px (1:1 Quadrat)",
 		aspectRatio: "1:1",
 		format: "PNG-32 mit transparentem Alpha-Kanal",
 		mood: "Motiviert, nachdenklich, mit Laptop & Rucksack",
@@ -26074,7 +26173,7 @@ var DESIGNER_ASSET_SPECS = [
 		title: "Charakter: Babyboomer vor Ruhestand",
 		category: "character",
 		filePath: "artworks/characters/char_boomer_satisfied.png",
-		dimensions: "512 × 512 px (1:1 Quadrat)",
+		dimensions: "512 x 512 px (1:1 Quadrat)",
 		aspectRatio: "1:1",
 		format: "PNG-32 mit transparentem Alpha-Kanal",
 		mood: "Entspannt, wanderbereit, lebensfroh",
@@ -26085,7 +26184,7 @@ var DESIGNER_ASSET_SPECS = [
 		title: "Charakter: Reform-Architekt / Minister",
 		category: "character",
 		filePath: "artworks/characters/char_minister_visionary.png",
-		dimensions: "512 × 512 px (1:1 Quadrat)",
+		dimensions: "512 x 512 px (1:1 Quadrat)",
 		aspectRatio: "1:1",
 		format: "PNG-32 mit transparentem Alpha-Kanal",
 		mood: "Fokussiert, souverän, Aktenmappe Rentenpaket II",
@@ -26096,7 +26195,7 @@ var DESIGNER_ASSET_SPECS = [
 		title: "Entscheidungskarte: Generationenkapital",
 		category: "card",
 		filePath: "artworks/cards/card_generationenkapital_boost.png",
-		dimensions: "600 × 900 px (2:3 Hochformat)",
+		dimensions: "600 x 900 px (2:3 Hochformat)",
 		aspectRatio: "2:3",
 		format: "PNG-32, abgerundete Ecken",
 		mood: "Golden, wachsend, hoffnungsvoll",
@@ -26107,7 +26206,7 @@ var DESIGNER_ASSET_SPECS = [
 		title: "Entscheidungskarte: Haltelinie 48%",
 		category: "card",
 		filePath: "artworks/cards/card_haltelinie_48.png",
-		dimensions: "600 × 900 px (2:3 Hochformat)",
+		dimensions: "600 x 900 px (2:3 Hochformat)",
 		aspectRatio: "2:3",
 		format: "PNG-32, abgerundete Ecken",
 		mood: "Standhaft, blau-azurne Meeresgischt",
@@ -26118,7 +26217,7 @@ var DESIGNER_ASSET_SPECS = [
 		title: "Metrik-Badge: Altenquotient",
 		category: "badge",
 		filePath: "artworks/icons/icon_demography_ratio.png",
-		dimensions: "256 × 256 px",
+		dimensions: "256 x 256 px",
 		aspectRatio: "1:1",
 		format: "PNG-32 transparent",
 		mood: "Symbolisch, solidarisch",
@@ -26129,7 +26228,7 @@ var DESIGNER_ASSET_SPECS = [
 		title: "Metrik-Badge: Generationenkapital-Gold",
 		category: "badge",
 		filePath: "artworks/icons/icon_generation_capital.png",
-		dimensions: "256 × 256 px",
+		dimensions: "256 x 256 px",
 		aspectRatio: "1:1",
 		format: "PNG-32 transparent",
 		mood: "Edel, glänzend, warmes Gold",
@@ -26140,7 +26239,7 @@ var DESIGNER_ASSET_SPECS = [
 		title: "Urkunde: Generationengerechtigkeit",
 		category: "award",
 		filePath: "artworks/awards/trophy_generation_justice.png",
-		dimensions: "512 × 512 px",
+		dimensions: "512 x 512 px",
 		aspectRatio: "1:1",
 		format: "PNG-32 transparent",
 		mood: "Glorreich, handgraviert, Medaille",
@@ -26151,23 +26250,43 @@ var DESIGNER_ASSET_SPECS = [
 var DesignerAssetExplorer = () => {
 	const [filter, setFilter] = (0, import_react.useState)("all");
 	const [copiedId, setCopiedId] = (0, import_react.useState)(null);
+	const [copyError, setCopyError] = (0, import_react.useState)(null);
+	const resetTimerRef = (0, import_react.useRef)(null);
+	(0, import_react.useEffect)(() => {
+		return () => {
+			if (resetTimerRef.current !== null) window.clearTimeout(resetTimerRef.current);
+		};
+	}, []);
 	const filteredAssets = filter === "all" ? DESIGNER_ASSET_SPECS : DESIGNER_ASSET_SPECS.filter((a) => a.category === filter);
-	const copyToClipboard = (text, id) => {
+	const copyToClipboard = async (text, id) => {
+		setCopyError(null);
+		let ok = false;
 		try {
-			if (navigator.clipboard?.writeText) navigator.clipboard.writeText(text).catch(() => {});
-			else {
+			if (navigator.clipboard?.writeText) {
+				await navigator.clipboard.writeText(text);
+				ok = true;
+			} else {
 				const ta = document.createElement("textarea");
 				ta.value = text;
 				ta.style.position = "fixed";
 				ta.style.opacity = "0";
 				document.body.appendChild(ta);
 				ta.select();
-				document.execCommand("copy");
+				ok = document.execCommand("copy");
 				document.body.removeChild(ta);
 			}
-		} catch {}
-		setCopiedId(id);
-		setTimeout(() => setCopiedId(null), 2e3);
+		} catch {
+			ok = false;
+		}
+		if (resetTimerRef.current !== null) window.clearTimeout(resetTimerRef.current);
+		if (ok) {
+			setCopiedId(id);
+			resetTimerRef.current = window.setTimeout(() => setCopiedId(null), 2e3);
+		} else {
+			setCopiedId(null);
+			setCopyError("Zwischenablage in dieser Umgebung blockiert.");
+			resetTimerRef.current = window.setTimeout(() => setCopyError(null), 3e3);
+		}
 	};
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 		className: "space-y-8",
@@ -26179,40 +26298,46 @@ var DesignerAssetExplorer = () => {
 						className: "flex items-center gap-2 text-xs text-[#86868b] mb-1 font-mono",
 						children: [
 							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Art Direction & Asset-Pipeline" }),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "·" }),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+								"aria-hidden": "true",
+								className: "h-3 w-px bg-white/15"
+							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Ordner: artworks/" })
 						]
 					}),
 					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h1", {
-						className: "text-3xl font-extrabold tracking-tight text-white",
+						className: "text-3xl font-extrabold tracking-tight text-white text-balance",
 						children: "Asset-Katalog für Grafik & Illustration"
 					}),
 					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
-						className: "text-sm text-[#86868b] max-w-2xl mt-1",
+						className: "text-sm text-[#86868b] max-w-2xl mt-1 leading-relaxed",
 						children: [
-							"Lege fertige Grafiken mit dem exakten Dateinamen einfach in den Ordner",
+							"Lege fertige Grafiken mit dem exakten Dateinamen in",
 							" ",
 							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("code", {
 								className: "text-amber-400 font-mono",
 								children: "artworks/"
 							}),
-							". Alle Dateien sind optional — fehlt ein Bild, nutzt das Spiel automatisch die eingebauten Vektor-Illustrationen."
+							" ab. Fehlt eine Datei, nutzt das Spiel die eingebauten Vektor-Illustrationen."
 						]
 					})
-				] }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-					className: "flex items-center gap-2",
-					children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("a", {
-						href: "#briefing",
-						onClick: (e) => {
-							e.preventDefault();
-							copyToClipboard("Siehe artworks/README.md und graphic_designer_briefing.md im Projekt-Hauptordner.", "full_doc");
-						},
-						className: "flex items-center gap-2 px-4 py-2 text-xs font-semibold rounded-lg bg-white/10 hover:bg-white/15 text-white transition-colors",
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FileText, { className: "w-3.5 h-3.5 text-amber-400" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: copiedId === "full_doc" ? "Kopiert!" : "Briefing-Pfad kopieren" })]
-					})
+				] }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "flex flex-col items-end gap-1.5",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+						type: "button",
+						onClick: () => void copyToClipboard("Siehe artworks/README.md und graphic_designer_briefing.md im Projekt-Hauptordner.", "full_doc"),
+						className: "flex items-center gap-2 px-4 py-2 text-xs font-semibold rounded-lg bg-white/10 hover:bg-white/15 text-white transition-colors duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400",
+						children: [copiedId === "full_doc" ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Check, { className: "w-3.5 h-3.5 text-emerald-400" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(FileText, { className: "w-3.5 h-3.5 text-amber-400" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: copiedId === "full_doc" ? "Kopiert!" : "Briefing-Pfad kopieren" })]
+					}), copyError && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+						role: "status",
+						className: "text-[11px] text-rose-400",
+						children: copyError
+					})]
 				})]
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+				role: "group",
+				"aria-label": "Assets filtern",
 				className: "flex items-center gap-1 p-1 bg-[#161617] rounded-xl border border-white/10 w-fit overflow-x-auto",
 				children: [
 					{
@@ -26240,12 +26365,17 @@ var DesignerAssetExplorer = () => {
 						label: "Urkunden & Trophäen"
 					}
 				].map((tab) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+					type: "button",
+					"aria-pressed": filter === tab.id,
 					onClick: () => setFilter(tab.id),
-					className: `px-3.5 py-1.5 text-xs font-medium rounded-lg transition-colors whitespace-nowrap ${filter === tab.id ? "bg-white text-black font-semibold shadow-sm" : "text-[#86868b] hover:text-white"}`,
+					className: `px-3.5 py-1.5 text-xs font-medium rounded-lg transition-colors duration-150 whitespace-nowrap cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 ${filter === tab.id ? "bg-white text-black font-semibold shadow-sm" : "text-[#86868b] hover:text-white"}`,
 					children: tab.label
 				}, tab.id))
 			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+			filteredAssets.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+				className: "p-8 rounded-2xl bg-[#161617] border border-white/10 text-center text-xs text-[#86868b]",
+				children: "Keine Asset-Spezifikationen in dieser Kategorie gefunden."
+			}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 				className: "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6",
 				children: filteredAssets.map((asset) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 					className: "p-5 rounded-2xl bg-[#161617] border border-white/10 flex flex-col justify-between",
@@ -26264,7 +26394,7 @@ var DesignerAssetExplorer = () => {
 								className: "text-sm font-bold text-white tracking-tight",
 								children: asset.title
 							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-								className: "font-mono text-[10px] text-amber-400 bg-amber-400/10 px-2 py-0.5 rounded",
+								className: "font-mono text-[10px] text-amber-400 bg-amber-400/10 px-2 py-0.5 rounded tabular-nums",
 								children: asset.dimensions
 							})]
 						}),
@@ -26287,7 +26417,7 @@ var DesignerAssetExplorer = () => {
 								})] }),
 								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 									className: "text-[#86868b]",
-									children: "Stimmung / Mood: "
+									children: "Stimmung: "
 								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 									className: "text-white font-medium",
 									children: asset.mood
@@ -26302,8 +26432,9 @@ var DesignerAssetExplorer = () => {
 							]
 						})
 					] }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-						onClick: () => copyToClipboard(`Asset: ${asset.title}\nDateipfad: ${asset.filePath}\nMaße: ${asset.dimensions}\nFormat: ${asset.format}\nAnweisung: ${asset.instruction}`, asset.id),
-						className: "w-full flex items-center justify-center gap-1.5 py-2 px-3 text-xs font-semibold rounded-lg bg-white/5 hover:bg-white/10 text-white border border-white/10 transition-colors",
+						type: "button",
+						onClick: () => void copyToClipboard(`Asset: ${asset.title}\nDateipfad: ${asset.filePath}\nMaße: ${asset.dimensions}\nFormat: ${asset.format}\nAnweisung: ${asset.instruction}`, asset.id),
+						className: "w-full flex items-center justify-center gap-1.5 py-2 px-3 text-xs font-semibold rounded-lg bg-white/5 hover:bg-white/10 text-white border border-white/10 transition-colors duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400",
 						children: copiedId === asset.id ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Check, { className: "w-3.5 h-3.5 text-emerald-400" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 							className: "text-emerald-400",
 							children: "Spezifikation kopiert!"
@@ -26317,26 +26448,46 @@ var DesignerAssetExplorer = () => {
 // web/src/components/PlatformExportHub.tsx
 var PlatformExportHub = () => {
 	const [copiedKey, setCopiedKey] = (0, import_react.useState)(null);
-	const copyCommand = (cmd, key) => {
+	const [copyFailedKey, setCopyFailedKey] = (0, import_react.useState)(null);
+	const resetTimerRef = (0, import_react.useRef)(null);
+	(0, import_react.useEffect)(() => {
+		return () => {
+			if (resetTimerRef.current !== null) window.clearTimeout(resetTimerRef.current);
+		};
+	}, []);
+	const copyCommand = async (cmd, key) => {
+		setCopyFailedKey(null);
+		let ok = false;
 		try {
-			if (navigator.clipboard?.writeText) navigator.clipboard.writeText(cmd).catch(() => {});
-			else {
+			if (navigator.clipboard?.writeText) {
+				await navigator.clipboard.writeText(cmd);
+				ok = true;
+			} else {
 				const ta = document.createElement("textarea");
 				ta.value = cmd;
 				ta.style.position = "fixed";
 				ta.style.opacity = "0";
 				document.body.appendChild(ta);
 				ta.select();
-				document.execCommand("copy");
+				ok = document.execCommand("copy");
 				document.body.removeChild(ta);
 			}
-		} catch {}
-		setCopiedKey(key);
-		setTimeout(() => setCopiedKey(null), 2500);
+		} catch {
+			ok = false;
+		}
+		if (resetTimerRef.current !== null) window.clearTimeout(resetTimerRef.current);
+		if (ok) {
+			setCopiedKey(key);
+			resetTimerRef.current = window.setTimeout(() => setCopiedKey(null), 2500);
+		} else {
+			setCopiedKey(null);
+			setCopyFailedKey(key);
+			resetTimerRef.current = window.setTimeout(() => setCopyFailedKey(null), 3e3);
+		}
 	};
-	const macCommand = `./START_GAME_MAC.command`;
+	const macCommand = `./launchers/START_GAME_MAC.command`;
 	const winCommand = `powershell -ExecutionPolicy Bypass -File scripts\\build_windows_portable.ps1`;
-	const fullGitSyncCmd = `cd ~ && rm -rf rentenreform_game_JAG && git clone https://github.com/Appligamer/rentenreform_game_JAG.git rentenreform_game_JAG && cd rentenreform_game_JAG && (open macos/Runner.xcodeproj 2>/dev/null || open .)`;
+	const fullGitSyncCmd = `cd ~ && rm -rf rentenreform_game_JAG && git clone https://github.com/Appligamer/rentenreform_game_JAG.git rentenreform_game_JAG && cd rentenreform_game_JAG && (open GenerationZukunft_macOS.xcodeproj 2>/dev/null || open .)`;
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 		className: "space-y-8",
 		children: [
@@ -26345,30 +26496,33 @@ var PlatformExportHub = () => {
 					className: "flex items-center gap-2 text-xs text-[#86868b] mb-1 font-mono",
 					children: [
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Multiplattform-Architektur" }),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "·" }),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "1-Klick Executables im Überordner" })
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+							"aria-hidden": "true",
+							className: "h-3 w-px bg-white/15"
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Plattform-Starter" })
 					]
 				}),
 				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h1", {
-					className: "text-3xl font-extrabold tracking-tight text-white",
+					className: "text-3xl font-extrabold tracking-tight text-white text-balance",
 					children: "Direktstart für Apple macOS & Windows"
 				}),
 				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-					className: "text-sm text-[#86868b] max-w-2xl mt-1",
-					children: "Im Hauptordner des Projekts liegen sofort ausführbare Starter für beide Betriebssysteme. Einfach doppelklicken, um das Spiel sofort zu booten."
+					className: "text-sm text-[#86868b] max-w-2xl mt-1 leading-relaxed",
+					children: "Im Projekt liegen ausführbare Starter für macOS, iOS-Simulator und Windows bereit."
 				})
 			] }),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 				className: "grid grid-cols-1 md:grid-cols-2 gap-6",
 				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "p-6 rounded-3xl bg-gradient-to-br from-[#1c1c1f] via-[#161617] to-[#111113] border border-amber-400/40 flex flex-col justify-between shadow-xl",
+					className: "p-6 rounded-2xl bg-[#161617] border border-amber-400/35 flex flex-col justify-between",
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [
 						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 							className: "flex items-center justify-between mb-4",
 							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 								className: "flex items-center gap-3",
 								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-									className: "p-3 rounded-2xl bg-white/10 text-white",
+									className: "p-3 rounded-xl bg-white/10 text-white",
 									children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Apple, { className: "w-6 h-6" })
 								}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
 									className: "text-base font-bold text-white",
@@ -26378,19 +26532,19 @@ var PlatformExportHub = () => {
 									children: "START_GAME_MAC.command & .app"
 								})] })]
 							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-								className: "text-[10px] font-mono bg-amber-400/10 text-amber-400 px-2 py-0.5 rounded font-bold",
+								className: "text-[10px] font-mono text-amber-400 font-bold",
 								children: "Nativ macOS"
 							})]
 						}),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
 							className: "text-xs text-[#86868b] leading-relaxed mb-4",
 							children: [
-								"Liegt direkt im Hauptverzeichnis. Durch Doppelklick im macOS Finder wird automatisch das korrigierte Xcode-Projekt ",
+								"Startet über ",
 								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("code", {
 									className: "text-white font-mono text-[11px]",
-									children: "macos/Runner.xcodeproj"
+									children: "GenerationZukunft_macOS.xcodeproj"
 								}),
-								" geöffnet oder das Spiel im Desktop-Modus gestartet."
+								" oder das enthaltene Offline-WebBundle im Desktop-Fenster."
 							]
 						}),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
@@ -26399,48 +26553,55 @@ var PlatformExportHub = () => {
 								className: "truncate",
 								children: macCommand
 							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-								onClick: () => copyCommand(macCommand, "mac"),
-								className: "ml-2 p-1.5 text-[#86868b] hover:text-white rounded",
+								type: "button",
+								"aria-label": "macOS-Befehl kopieren",
+								onClick: () => void copyCommand(macCommand, "mac"),
+								className: "ml-2 p-1.5 text-[#86868b] hover:text-white rounded cursor-pointer transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400",
 								children: copiedKey === "mac" ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Check, { className: "w-4 h-4 text-emerald-400" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Copy, { className: "w-4 h-4" })
 							})]
+						}),
+						copyFailedKey === "mac" && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+							role: "status",
+							className: "text-[11px] text-rose-400 mb-2",
+							children: "Zwischenablage blockiert. Befehl manuell markieren."
 						})
-					] }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "text-[11px] text-[#6e6e73] space-y-1",
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [
-							"· Doppelklick auf ",
+					] }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("ul", {
+						className: "text-[11px] text-[#6e6e73] list-disc list-inside space-y-1",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("li", { children: [
+							"Doppelklick auf ",
 							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("strong", {
 								className: "text-white",
-								children: "START_GAME_MAC.command"
+								children: "launchers/START_GAME_MAC.command"
 							}),
 							" im Finder."
-						] }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [
-							"· Alternativ: ",
+						] }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("li", { children: [
+							"Alternativ: ",
 							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("strong", {
 								className: "text-white",
-								children: "GenerationZukunft.app"
+								children: "launchers/GenerationZukunft.app"
 							}),
 							" direkt starten."
 						] })]
 					})]
 				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "p-6 rounded-3xl bg-gradient-to-br from-[#1c1c1f] via-[#161617] to-[#111113] border border-sky-400/40 flex flex-col justify-between shadow-xl",
+					className: "p-6 rounded-2xl bg-[#161617] border border-sky-400/35 flex flex-col justify-between",
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [
 						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 							className: "flex items-center justify-between mb-4",
 							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 								className: "flex items-center gap-3",
 								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-									className: "p-3 rounded-2xl bg-white/10 text-white",
+									className: "p-3 rounded-xl bg-white/10 text-white",
 									children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Monitor, { className: "w-6 h-6 text-sky-400" })
 								}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
 									className: "text-base font-bold text-white",
 									children: "Windows Starter & .exe"
 								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 									className: "text-xs text-sky-400 font-mono",
-									children: "GenerationZukunft.exe & .bat"
+									children: "GenerationZukunft_Windows.bat"
 								})] })]
 							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-								className: "text-[10px] font-mono bg-sky-400/10 text-sky-400 px-2 py-0.5 rounded font-bold",
+								className: "text-[10px] font-mono text-sky-400 font-bold",
 								children: "Windows .exe"
 							})]
 						}),
@@ -26454,11 +26615,11 @@ var PlatformExportHub = () => {
 									children: "dist_windows\\GenerationZukunft.exe"
 								}),
 								" ",
-								"oder startet das Spiel direkt per",
+								"oder startet direkt per",
 								" ",
 								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("code", {
 									className: "text-white font-mono text-[11px]",
-									children: "start_game_windows.bat"
+									children: "GenerationZukunft_Windows.bat"
 								}),
 								"."
 							]
@@ -26469,21 +26630,28 @@ var PlatformExportHub = () => {
 								className: "truncate",
 								children: winCommand
 							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-								onClick: () => copyCommand(winCommand, "win"),
-								className: "ml-2 p-1.5 text-[#86868b] hover:text-white rounded",
+								type: "button",
+								"aria-label": "Windows-Befehl kopieren",
+								onClick: () => void copyCommand(winCommand, "win"),
+								className: "ml-2 p-1.5 text-[#86868b] hover:text-white rounded cursor-pointer transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400",
 								children: copiedKey === "win" ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Check, { className: "w-4 h-4 text-emerald-400" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Copy, { className: "w-4 h-4" })
 							})]
+						}),
+						copyFailedKey === "win" && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+							role: "status",
+							className: "text-[11px] text-rose-400 mb-2",
+							children: "Zwischenablage blockiert. Befehl manuell markieren."
 						})
-					] }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "text-[11px] text-[#6e6e73] space-y-1",
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [
-							"· Direkt spielen: ",
+					] }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("ul", {
+						className: "text-[11px] text-[#6e6e73] list-disc list-inside space-y-1",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("li", { children: [
+							"Direkt spielen: ",
 							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("strong", {
 								className: "text-white",
-								children: "start_game_windows.bat"
+								children: "GenerationZukunft_Windows.bat"
 							}),
 							" doppelklicken."
-						] }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { children: "· Einzelne Versand-.exe bauen: Obigen PowerShell-Befehl ausführen." })]
+						] }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("li", { children: "Einzelne Versand-.exe bauen: Obigen PowerShell-Befehl ausführen." })]
 					})]
 				})]
 			}),
@@ -26491,22 +26659,23 @@ var PlatformExportHub = () => {
 				className: "p-6 rounded-2xl bg-[#161617] border border-amber-400/30",
 				children: [
 					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "flex items-center justify-between mb-3",
+						className: "flex items-center justify-between gap-3 mb-3",
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 							className: "flex items-center gap-2 text-amber-400",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Terminal, { className: "w-5 h-5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Terminal, { className: "w-5 h-5 shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 								className: "text-sm font-bold tracking-tight",
-								children: "One-Click Terminal Sync (Automatisch aktualisieren & öffnen)"
+								children: "Terminal Sync (Repository aktualisieren & öffnen)"
 							})]
 						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-							onClick: () => copyCommand(fullGitSyncCmd, "sync"),
-							className: "flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg bg-amber-400 text-black hover:bg-amber-300 transition-colors",
+							type: "button",
+							onClick: () => void copyCommand(fullGitSyncCmd, "sync"),
+							className: "flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg bg-amber-400 text-black hover:bg-amber-300 transition-colors duration-150 cursor-pointer shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white",
 							children: copiedKey === "sync" ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Check, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Kopiert!" })] }) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Copy, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Befehl kopieren" })] })
 						})]
 					}),
 					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 						className: "text-xs text-[#86868b] mb-3",
-						children: "Löscht den alten lokalen Ordner, lädt den neuesten Stand von GitHub herunter, wechselt in den Projektordner und öffnet ihn automatisch in Xcode bzw. VS Code:"
+						children: "Klont den aktuellen Stand von GitHub, wechselt in den Projektordner und öffnet Xcode:"
 					}),
 					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("pre", {
 						className: "p-4 rounded-xl bg-black border border-white/10 font-mono text-xs text-amber-400/90 whitespace-pre-wrap break-all select-all",
@@ -26520,22 +26689,23 @@ var PlatformExportHub = () => {
 					className: "flex items-center gap-2 mb-4",
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FolderGit2, { className: "w-4 h-4 text-white" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
 						className: "text-sm font-bold text-white tracking-tight",
-						children: "Projektstruktur im Hauptordner (Root)"
+						children: "Projektstruktur"
 					})]
 				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("pre", {
 					className: "font-mono text-xs text-[#86868b] leading-relaxed bg-black/50 p-4 rounded-xl border border-white/5 overflow-x-auto",
 					children: `rentenreform_game_JAG/
-├── START_GAME_MAC.command             # 🍎 Apple macOS 1-Klick-Starter (Doppelklickbar)
-├── GenerationZukunft.app              # 🍎 Nativer macOS App-Bundle Ordner
-├── start_game_windows.bat             # 🪟 Windows 1-Klick-Starter
-├── scripts/build_windows_portable.ps1 # 🪟 Erzeugt Einzel-EXE & Versand-ZIP
-├── src/                               # TypeScript / React Web- & Desktop-Engine
-├── lib/                               # Flutter Multiplattform Quellcode & Simulation
-├── artworks/ & assets/images/         # Zielordner für optionale Artworks
-├── macos/Runner.xcodeproj             # Apple macOS Xcode Projekt
-├── ios/Runner.xcodeproj               # Apple iOS Xcode Projekt
-├── windows/runner/                    # C++ Windows Desktop Runner
-└── graphic_designer_briefing.md       # Vollständiges Grafik-Briefing`
+|-- GenerationZukunft_Windows.bat        # Windows 1-Klick-Starter
+|-- GenerationZukunft_macOS.xcodeproj    # Apple macOS Xcode Projekt
+|-- GenerationZukunft_iOS.xcodeproj      # Apple iOS Xcode Projekt
+|-- launchers/
+|   |-- START_GAME_MAC.command           # Apple macOS 1-Klick-Starter
+|   |-- START_GAME_IOS.command           # Apple iOS Simulator Starter
+|   \\-- GenerationZukunft.app            # macOS App-Bundle
+|-- scripts/build_windows_portable.ps1   # Erzeugt Windows-EXE & ZIP
+|-- web/src/                             # TypeScript / React Simulation & UI
+|-- artworks/                            # Optionale Artworks
+|-- platforms/                           # Native macOS & iOS Runner + WebBundle
+\\-- docs/graphic_designer_briefing.md    # Grafik-Briefing`
 				})]
 			})
 		]
@@ -26595,7 +26765,7 @@ var ConsoleLogOverlayTab = () => {
 		return {
 			url: window.location.href,
 			ua: navigator.userAgent,
-			viewport: `${window.innerWidth}×${window.innerHeight} @${window.devicePixelRatio || 1}x`,
+			viewport: `${window.innerWidth}x${window.innerHeight} @${window.devicePixelRatio || 1}x`,
 			rootChildren: document.getElementById("root")?.childElementCount ?? 0,
 			storageOk
 		};
@@ -26603,20 +26773,21 @@ var ConsoleLogOverlayTab = () => {
 	const handleCopyAll = async () => {
 		const text = entries.map((e) => `[${e.timestamp}] [${e.level.toUpperCase()}] [${e.source}] ${e.message}`).join("\n");
 		try {
-			await navigator.clipboard.writeText(text);
+			if (navigator.clipboard?.writeText) await navigator.clipboard.writeText(text);
+			else {
+				const textarea = document.createElement("textarea");
+				textarea.value = text;
+				textarea.style.position = "fixed";
+				textarea.style.opacity = "0";
+				document.body.appendChild(textarea);
+				textarea.select();
+				document.execCommand("copy");
+				document.body.removeChild(textarea);
+			}
 			setCopied(true);
 			window.setTimeout(() => setCopied(false), 2e3);
 		} catch {
-			const textarea = document.createElement("textarea");
-			textarea.value = text;
-			textarea.style.position = "fixed";
-			textarea.style.opacity = "0";
-			document.body.appendChild(textarea);
-			textarea.select();
-			document.execCommand("copy");
-			document.body.removeChild(textarea);
-			setCopied(true);
-			window.setTimeout(() => setCopied(false), 2e3);
+			setCopied(false);
 		}
 	};
 	const handleTriggerDiagnosticTest = () => {
@@ -26626,19 +26797,19 @@ var ConsoleLogOverlayTab = () => {
 	const levelBadge = (level) => {
 		switch (level) {
 			case "error": return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
-				className: "inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-red-500/15 text-red-400 border border-red-500/30 font-mono text-[10px] uppercase",
+				className: "inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-red-500/15 text-red-400 border border-red-500/30 font-mono text-[10px]",
 				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CircleAlert, { className: "w-3 h-3" }), "Error"]
 			});
 			case "warn": return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
-				className: "inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-amber-400/15 text-amber-300 border border-amber-400/30 font-mono text-[10px] uppercase",
+				className: "inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-amber-400/15 text-amber-300 border border-amber-400/30 font-mono text-[10px]",
 				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TriangleAlert, { className: "w-3 h-3" }), "Warn"]
 			});
 			case "info": return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
-				className: "inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-sky-400/15 text-sky-300 border border-sky-400/30 font-mono text-[10px] uppercase",
+				className: "inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-sky-400/15 text-sky-300 border border-sky-400/30 font-mono text-[10px]",
 				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Info, { className: "w-3 h-3" }), "Info"]
 			});
 			default: return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-				className: "inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-white/10 text-[#f5f5f7] border border-white/15 font-mono text-[10px] uppercase",
+				className: "inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-white/10 text-[#f5f5f7] border border-white/15 font-mono text-[10px]",
 				children: "Log"
 			});
 		}
@@ -26654,8 +26825,8 @@ var ConsoleLogOverlayTab = () => {
 						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 							className: "flex items-center gap-2 text-amber-400",
 							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Terminal, { className: "w-4 h-4" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-								className: "text-xs font-semibold uppercase tracking-wider",
-								children: "DevMode · Console Log Overlay"
+								className: "text-xs font-mono font-semibold",
+								children: "DevMode / Console Log"
 							})]
 						}),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
@@ -26664,28 +26835,31 @@ var ConsoleLogOverlayTab = () => {
 						}),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 							className: "text-xs text-[#86868b]",
-							children: "Erfasst frühe WKWebView-Skriptfehler, Ressourcen-Ladefehler, Console-Meldungen und React-Fehler direkt in der App."
+							children: "Erfasst WKWebView-Skriptfehler, Ressourcen-Ladefehler, Console-Meldungen und React-Fehler direkt in der App."
 						})
 					]
 				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 					className: "flex flex-wrap items-center gap-2",
 					children: [
 						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+							type: "button",
 							onClick: handleTriggerDiagnosticTest,
-							className: "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-xs text-[#f5f5f7] transition-colors cursor-pointer",
+							className: "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-xs text-[#f5f5f7] transition-colors duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400",
 							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Bug, { className: "w-3.5 h-3.5 text-amber-400" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Test-Log" })]
 						}),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-							onClick: handleCopyAll,
-							className: "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-xs text-[#f5f5f7] transition-colors cursor-pointer",
+							type: "button",
+							onClick: () => void handleCopyAll(),
+							className: "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-xs text-[#f5f5f7] transition-colors duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400",
 							children: copied ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Check, { className: "w-3.5 h-3.5 text-emerald-400" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 								className: "text-emerald-400",
 								children: "Kopiert"
 							})] }) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Copy, { className: "w-3.5 h-3.5 text-[#86868b]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Logs kopieren" })] })
 						}),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+							type: "button",
 							onClick: () => consoleLogger.clear(),
-							className: "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-red-500/10 hover:bg-red-500/20 border border-red-500/25 text-xs text-red-300 transition-colors cursor-pointer",
+							className: "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-red-500/10 hover:bg-red-500/20 border border-red-500/25 text-xs text-red-300 transition-colors duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-400",
 							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Trash2, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Leeren" })]
 						})
 					]
@@ -26724,7 +26898,7 @@ var ConsoleLogOverlayTab = () => {
 							className: "text-xs font-mono text-emerald-400 tabular-nums",
 							children: [
 								envSnapshot.rootChildren,
-								" aktiv · Storage ",
+								" aktiv | Storage ",
 								envSnapshot.storageOk ? "OK" : "gesperrt"
 							]
 						})]
@@ -26743,7 +26917,7 @@ var ConsoleLogOverlayTab = () => {
 								}),
 								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 									className: "text-[#86868b]",
-									children: " · "
+									children: " / "
 								}),
 								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
 									className: counts.warns > 0 ? "text-amber-400 font-bold" : "text-[#f5f5f7]",
@@ -26757,6 +26931,8 @@ var ConsoleLogOverlayTab = () => {
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 				className: "flex flex-col sm:flex-row sm:items-center justify-between gap-3",
 				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+					role: "group",
+					"aria-label": "Log-Level filtern",
 					className: "flex flex-wrap items-center gap-1.5",
 					children: [
 						{
@@ -26780,14 +26956,20 @@ var ConsoleLogOverlayTab = () => {
 							label: "Log"
 						}
 					].map((item) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+						type: "button",
+						"aria-pressed": filter === item.id,
 						onClick: () => setFilter(item.id),
-						className: `px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors cursor-pointer ${filter === item.id ? "bg-amber-400/15 text-amber-300 border-amber-400/40" : "bg-[#161617] text-[#86868b] border-white/10 hover:text-white"}`,
+						className: `px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 ${filter === item.id ? "bg-amber-400/15 text-amber-300 border-amber-400/40" : "bg-[#161617] text-[#86868b] border-white/10 hover:text-white"}`,
 						children: item.label
 					}, item.id))
 				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 					className: "relative w-full sm:w-64",
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Search, { className: "w-3.5 h-3.5 text-[#86868b] absolute left-3 top-1/2 -translate-y-1/2" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Search, {
+						className: "w-3.5 h-3.5 text-[#86868b] absolute left-3 top-1/2 -translate-y-1/2",
+						"aria-hidden": "true"
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
 						type: "text",
+						"aria-label": "Logs durchsuchen",
 						value: query,
 						onChange: (e) => setQuery(e.target.value),
 						placeholder: "Logs durchsuchen...",
@@ -26859,7 +27041,7 @@ function getDifficultyLabel(diff) {
 }
 function getStatusText(entry) {
 	if (entry.status === "victory") return {
-		label: `Sieg 2045 · ${entry.awardTier === "gold" ? "Gold" : entry.awardTier === "silver" ? "Silber" : "Bronze"}`,
+		label: `Sieg 2045 (${entry.awardTier === "gold" ? "Gold" : entry.awardTier === "silver" ? "Silber" : "Bronze"})`,
 		colorClass: "text-emerald-400"
 	};
 	if (entry.status === "game_over") return {
@@ -26891,12 +27073,12 @@ var WelcomeScreen = ({ scores, onStartGame, onStartTutorial, onClearScores }) =>
 								}),
 								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 									"aria-hidden": "true",
-									children: "·"
+									className: "h-3 w-px bg-white/15"
 								}),
 								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Bundeswettbewerb econo=me" }),
 								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 									"aria-hidden": "true",
-									children: "·"
+									className: "h-3 w-px bg-white/15"
 								}),
 								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Rente gut, alles gut?" })
 							]
@@ -26908,13 +27090,13 @@ var WelcomeScreen = ({ scores, onStartGame, onStartTutorial, onClearScores }) =>
 						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
 							className: "text-sm sm:text-base text-[#a1a1a6] max-w-2xl leading-relaxed",
 							children: [
-								"Übernimm die Verantwortung für die deutsche Rentenversicherung von",
+								"Steuere die deutsche Rentenversicherung von",
 								" ",
 								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("strong", {
 									className: "text-white",
 									children: "2026 bis 2045"
 								}),
-								". Halte Beitragssatz, Rentenniveau und Staatskasse im Gleichgewicht — wähle jetzt deinen Einstieg:"
+								". Halte Beitragssatz, Rentenniveau und Rücklage im Gleichgewicht."
 							]
 						})
 					]
@@ -26927,13 +27109,13 @@ var WelcomeScreen = ({ scores, onStartGame, onStartTutorial, onClearScores }) =>
 							hapticEngine.medium();
 							onStartGame();
 						},
-						className: "group p-6 rounded-2xl bg-amber-400 text-black hover:bg-amber-300 transition-all text-left flex flex-col justify-between gap-4 cursor-pointer shadow-lg",
+						className: "group p-6 rounded-2xl bg-amber-400 text-black hover:bg-amber-300 transition-colors duration-150 text-left flex flex-col justify-between gap-4 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white",
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 							className: "flex items-center justify-between w-full",
 							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 								className: "w-11 h-11 rounded-xl bg-black/15 flex items-center justify-center",
 								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Play, { className: "w-5 h-5 fill-current" })
-							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ArrowRight, { className: "w-5 h-5 transition-transform group-hover:translate-x-1" })]
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ArrowRight, { className: "w-5 h-5 transition-transform duration-150 group-hover:translate-x-1" })]
 						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 							className: "space-y-1",
 							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
@@ -26941,7 +27123,7 @@ var WelcomeScreen = ({ scores, onStartGame, onStartTutorial, onClearScores }) =>
 								children: "Direkt starten"
 							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 								className: "text-xs font-medium text-black/80 leading-relaxed",
-								children: "Sofort ins reguläre Spiel einsteigen und deine erste Jahres-Entscheidung 2026 treffen."
+								children: "Sofort ins reguläre Spiel einsteigen und die erste Entscheidung für 2026 treffen."
 							})]
 						})]
 					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
@@ -26950,13 +27132,13 @@ var WelcomeScreen = ({ scores, onStartGame, onStartTutorial, onClearScores }) =>
 							hapticEngine.light();
 							onStartTutorial();
 						},
-						className: "group p-6 rounded-2xl bg-black/60 border border-white/15 hover:border-amber-400/50 hover:bg-black/80 text-white transition-all text-left flex flex-col justify-between gap-4 cursor-pointer",
+						className: "group p-6 rounded-2xl bg-black/60 border border-white/15 hover:border-amber-400/50 hover:bg-black/80 text-white transition-colors duration-150 text-left flex flex-col justify-between gap-4 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400",
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 							className: "flex items-center justify-between w-full",
 							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 								className: "w-11 h-11 rounded-xl bg-white/10 flex items-center justify-center text-amber-400",
 								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(BookOpen, { className: "w-5 h-5" })
-							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ArrowRight, { className: "w-5 h-5 text-[#86868b] group-hover:text-amber-400 transition-all group-hover:translate-x-1" })]
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ArrowRight, { className: "w-5 h-5 text-[#86868b] group-hover:text-amber-400 transition-transform duration-150 group-hover:translate-x-1" })]
 						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 							className: "space-y-1",
 							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
@@ -26964,7 +27146,7 @@ var WelcomeScreen = ({ scores, onStartGame, onStartTutorial, onClearScores }) =>
 								children: "Live-Tutorial starten"
 							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 								className: "text-xs text-[#a1a1a6] leading-relaxed",
-								children: "Alle Funktionen animiert direkt auf dem echten Spielfeld kennenlernen und nahtlos in Runde 1 starten."
+								children: "Alle Funktionen Schritt für Schritt auf dem Spielfeld kennenlernen und direkt in Runde 1 wechseln."
 							})]
 						})]
 					})]
@@ -26999,7 +27181,7 @@ var WelcomeScreen = ({ scores, onStartGame, onStartTutorial, onClearScores }) =>
 					className: "flex items-center gap-2",
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Trophy, { className: "w-4 h-4 text-amber-400" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
 						className: "text-base font-bold text-white",
-						children: "Deine bisherigen Scores"
+						children: "Bisherige Scores"
 					})]
 				}), scores.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 					type: "button",
@@ -27007,21 +27189,21 @@ var WelcomeScreen = ({ scores, onStartGame, onStartTutorial, onClearScores }) =>
 						hapticEngine.warning();
 						onClearScores();
 					},
-					className: "inline-flex items-center gap-1.5 text-xs text-[#86868b] hover:text-rose-400 transition-colors cursor-pointer",
+					className: "inline-flex items-center gap-1.5 text-xs text-[#86868b] hover:text-rose-400 transition-colors duration-150 cursor-pointer rounded-md px-1.5 py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-400/70",
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Trash2, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Verlauf löschen" })]
 				})]
 			}), scores.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 				className: "text-xs text-[#86868b] leading-relaxed",
-				children: "Erster Start erkannt — noch keine gespeicherten Durchgänge vorhanden. Sobald du deine erste Runde spielst, erscheinen deine ehemaligen Scores ab dem nächsten Start automatisch hier."
+				children: "Noch keine gespeicherten Durchgänge vorhanden. Nach der ersten Runde erscheinen deine Ergebnisse automatisch hier."
 			}) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 				className: "space-y-4",
 				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 					className: "grid grid-cols-3 gap-3 text-xs font-mono tabular-nums",
 					children: [
 						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "p-3.5 rounded-xl bg-black/50 border border-white/10",
+							className: "p-3.5 rounded-xl bg-amber-400/[0.06] border border-amber-400/25",
 							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-								className: "text-[#86868b] text-[11px]",
+								className: "text-amber-300/80 text-[11px]",
 								children: "Bester Score"
 							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 								className: "text-lg font-extrabold text-amber-400 mt-0.5",
@@ -27066,8 +27248,7 @@ var WelcomeScreen = ({ scores, onStartGame, onStartTutorial, onClearScores }) =>
 										}),
 										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 											"aria-hidden": "true",
-											className: "text-[#6e6e73]",
-											children: "·"
+											className: "h-3 w-px bg-white/15"
 										}),
 										/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
 											className: "text-white",
@@ -27075,25 +27256,30 @@ var WelcomeScreen = ({ scores, onStartGame, onStartTutorial, onClearScores }) =>
 										}),
 										entry.updatedAt && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 											"aria-hidden": "true",
-											className: "text-[#6e6e73]",
-											children: "·"
+											className: "h-3 w-px bg-white/15"
 										}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 											className: "text-[#86868b] font-normal font-mono tabular-nums",
 											children: formatRunDate(entry.updatedAt)
 										})] })
 									]
 								}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-									className: "text-[11px] text-[#86868b] font-mono tabular-nums",
+									className: "flex flex-wrap items-center gap-x-3 gap-y-0.5 text-[11px] text-[#86868b] font-mono tabular-nums",
 									children: [
-										"Beitrag ",
-										entry.contributionRate.toFixed(1),
-										" % · Rentenniveau",
-										" ",
-										entry.pensionLevel.toFixed(1),
-										" % · Fonds",
-										" ",
-										entry.generationCapitalFund.toFixed(0),
-										" Mrd. €"
+										/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { children: [
+											"Beitrag ",
+											entry.contributionRate.toFixed(1),
+											" %"
+										] }),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { children: [
+											"Rentenniveau ",
+											entry.pensionLevel.toFixed(1),
+											" %"
+										] }),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { children: [
+											"Fonds ",
+											entry.generationCapitalFund.toFixed(0),
+											" Mrd. €"
+										] })
 									]
 								})]
 							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
@@ -27293,12 +27479,12 @@ function App() {
 						}),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 							"aria-hidden": "true",
-							children: "·"
+							className: "h-3 w-px bg-white/15"
 						}),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Bundeswettbewerb econo=me" }),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 							"aria-hidden": "true",
-							children: "·"
+							className: "h-3 w-px bg-white/15"
 						}),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Rente gut, alles gut?" })
 					]
@@ -27311,7 +27497,7 @@ function App() {
 						})] }),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 							"aria-hidden": "true",
-							children: "·"
+							className: "h-3 w-px bg-white/15"
 						}),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("a", {
 							href: "https://github.com/Appligamer/rentenreform_game_JAG",
@@ -27373,8 +27559,9 @@ var ErrorBoundary = class extends import_react.Component {
 						]
 					}),
 					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+						type: "button",
 						onClick: this.handleReset,
-						className: "inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-amber-400 text-black text-xs font-semibold hover:bg-amber-300 transition-colors cursor-pointer",
+						className: "inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-amber-400 text-black text-xs font-semibold hover:bg-amber-300 transition-colors duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white",
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(RotateCcw, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Ansicht wiederherstellen" })]
 					})
 				]

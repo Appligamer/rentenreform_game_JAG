@@ -3,7 +3,7 @@ import { MacroState, CitizenProfile } from '../types';
 import { PensionMathEngine } from '../simulation/pensionEngine';
 import { HandDrawnFrame } from './HandDrawnFrame';
 import { hapticEngine } from '../utils/haptics';
-import { User, Wallet, PiggyBank, ArrowRight, ShieldCheck } from 'lucide-react';
+import { Wallet, PiggyBank, ShieldCheck } from 'lucide-react';
 
 interface CitizenSimulationProps {
   macro: MacroState;
@@ -20,12 +20,11 @@ export const CitizenSimulation: React.FC<CitizenSimulationProps> = ({ macro }) =
     bavMonthlySavings: 80,
   });
 
-  const [careerYears, setCareerYears] = useState(43); // 22 bis 65
+  const [careerYears, setCareerYears] = useState(43);
 
-  // Vorausberechneter Zustand im Alter 67
   const projectedPoints = Number((careerYears * (profile.grossIncome / macro.averageGrossSalary)).toFixed(2));
-  
-  // Zinseszinsrechnung für ETF-Sparplan (6% Realrendite nach Inflation)
+
+  // Zinseszinsrechnung für ETF-Sparplan (6 % Realrendite nach Inflation)
   const monthlyRate = 0.06 / 12.0;
   const totalMonths = careerYears * 12;
   const futureEtfPortfolio = Math.round(
@@ -44,39 +43,34 @@ export const CitizenSimulation: React.FC<CitizenSimulationProps> = ({ macro }) =
 
   return (
     <div className="space-y-8">
-      {/* Header */}
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
         <div>
           <div className="flex items-center gap-2 text-xs text-[#86868b] mb-1 font-mono">
             <span>Persönlicher Vorsorge-Simulator</span>
-            <span>·</span>
-            <span>Gen Z & Generation Alpha</span>
+            <span aria-hidden="true" className="h-3 w-px bg-white/15" />
+            <span>Gen Z &amp; Generation Alpha</span>
           </div>
-          <h1 className="text-3xl font-extrabold tracking-tight text-white">
-            Mein Lebenslauf & Das 3-Säulen-Modell
+          <h1 className="text-3xl font-extrabold tracking-tight text-white text-balance">
+            Mein Lebenslauf &amp; Das 3-Säulen-Modell
           </h1>
-          <p className="text-sm text-[#86868b] max-w-2xl mt-1">
-            Wie wirkt sich die Rentenreform auf deinen eigenen Geldbeutel aus? Berechne
-            deine persönliche Rentenlücke und schließe sie mit dem 3-Säulen-Modell.
+          <p className="text-sm text-[#86868b] max-w-2xl mt-1 leading-relaxed">
+            Berechne deine persönliche Rentenlücke unter den aktuellen Rahmenbedingungen und schließe sie über das 3-Säulen-Modell.
           </p>
         </div>
 
-        {/* Character Portrait Slot */}
         <div className="w-24 h-24 shrink-0">
           <HandDrawnFrame
             assetPath="artworks/characters/char_worker_young_neutral.png"
             title="Berufseinsteiger"
             designerInstruction="Gen Z/Alpha, 22 J., optimistisch mit Laptop & Rucksack."
-            dimensions="512 × 512 px"
+            dimensions="512 x 512 px"
             heightClass="h-24 w-24"
           />
         </div>
       </div>
 
-      {/* 3 Pillars Overview (Result Cards) */}
       <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-        {/* Säule 1: Gesetzliche Rente */}
-        <div className="p-5 rounded-3xl apple-glass-card flex flex-col justify-between">
+        <div className="p-5 rounded-2xl apple-glass-card flex flex-col justify-between">
           <div className="text-xs text-[#86868b] mb-2 flex items-center justify-between">
             <span>1. Säule: Gesetzlich (GRV)</span>
             <ShieldCheck className="w-3.5 h-3.5 text-sky-400" />
@@ -84,13 +78,12 @@ export const CitizenSimulation: React.FC<CitizenSimulationProps> = ({ macro }) =
           <div className="text-2xl font-bold font-mono text-white tabular-nums">
             {results.statutoryPensionMonthly.toLocaleString('de-DE')} €
           </div>
-          <p className="text-[11px] text-[#86868b] mt-2">
-            Basierend auf {projectedPoints} Entgeltpunkten und {macro.currentPensionValue.toFixed(2)} € Rentenwert.
+          <p className="text-[11px] text-[#86868b] mt-2 tabular-nums">
+            {projectedPoints} Entgeltpunkte bei {macro.currentPensionValue.toFixed(2)} € Rentenwert.
           </p>
         </div>
 
-        {/* Säule 2: Betriebsrente (bAV) */}
-        <div className="p-5 rounded-3xl apple-glass-card flex flex-col justify-between">
+        <div className="p-5 rounded-2xl apple-glass-card flex flex-col justify-between">
           <div className="text-xs text-[#86868b] mb-2 flex items-center justify-between">
             <span>2. Säule: Betrieblich (bAV)</span>
             <Wallet className="w-3.5 h-3.5 text-white/60" />
@@ -98,13 +91,12 @@ export const CitizenSimulation: React.FC<CitizenSimulationProps> = ({ macro }) =
           <div className="text-2xl font-bold font-mono text-white tabular-nums">
             {results.bavPensionMonthly.toLocaleString('de-DE')} €
           </div>
-          <p className="text-[11px] text-[#86868b] mt-2">
+          <p className="text-[11px] text-[#86868b] mt-2 tabular-nums">
             {profile.bavMonthlySavings} € monatliche Entgeltumwandlung inkl. Arbeitgeberzuschuss.
           </p>
         </div>
 
-        {/* Säule 3: Private Aktien/ETF Rente */}
-        <div className="p-5 rounded-3xl apple-glass-card flex flex-col justify-between">
+        <div className="p-5 rounded-2xl apple-glass-card flex flex-col justify-between">
           <div className="text-xs text-[#86868b] mb-2 flex items-center justify-between">
             <span>3. Säule: Eigener ETF-Sparplan</span>
             <PiggyBank className="w-3.5 h-3.5 text-amber-400" />
@@ -112,12 +104,11 @@ export const CitizenSimulation: React.FC<CitizenSimulationProps> = ({ macro }) =
           <div className="text-2xl font-bold font-mono text-amber-400 tabular-nums">
             {results.privatePensionMonthly.toLocaleString('de-DE')} €
           </div>
-          <p className="text-[11px] text-[#86868b] mt-2">
-            Entnahme aus ca. {futureEtfPortfolio.toLocaleString('de-DE')} € Depotvermögen (4% Regel).
+          <p className="text-[11px] text-[#86868b] mt-2 tabular-nums">
+            Entnahme aus ca. {futureEtfPortfolio.toLocaleString('de-DE')} € Depotvermögen (4 %-Regel).
           </p>
         </div>
 
-        {/* Gesamt & Rentenlücke */}
         <div
           className={`p-5 rounded-2xl border flex flex-col justify-between ${
             results.pensionGapMonthly <= 0
@@ -126,20 +117,20 @@ export const CitizenSimulation: React.FC<CitizenSimulationProps> = ({ macro }) =
           }`}
         >
           <div className="text-xs text-[#86868b] mb-2 flex items-center justify-between">
-            <span>Gesamtrente vs. Zielrente</span>
+            <span>Gesamtrente vs. Ziel</span>
             <span
               className={`font-semibold text-xs ${
                 results.pensionGapMonthly <= 0 ? 'text-emerald-400' : 'text-red-400'
               }`}
             >
-              {results.pensionGapMonthly <= 0 ? 'Lücke geschlossen!' : 'Rentenlücke!'}
+              {results.pensionGapMonthly <= 0 ? 'Gedeckt' : 'Rentenlücke'}
             </span>
           </div>
           <div className="text-2xl font-bold font-mono text-white tabular-nums">
             {results.totalPensionMonthly.toLocaleString('de-DE')} €
           </div>
-          <p className="text-[11px] text-[#86868b] mt-2">
-            Zielrente (75% Netto): {results.targetPensionMonthly.toLocaleString('de-DE')} € · Differenz:{' '}
+          <p className="text-[11px] text-[#86868b] mt-2 tabular-nums">
+            Ziel (75 % Netto): {results.targetPensionMonthly.toLocaleString('de-DE')} € |{' '}
             <span className={results.pensionGapMonthly <= 0 ? 'text-emerald-400 font-bold' : 'text-red-400 font-bold'}>
               {results.pensionGapMonthly <= 0
                 ? `+${Math.abs(results.pensionGapMonthly)} € Überschuss`
@@ -149,22 +140,23 @@ export const CitizenSimulation: React.FC<CitizenSimulationProps> = ({ macro }) =
         </div>
       </div>
 
-      {/* Parameter Sliders */}
-      <div className="p-6 rounded-3xl apple-glass shadow-xl">
-        <h3 className="text-sm font-bold tracking-wide uppercase text-white mb-6">
-          Eigene Karriere- & Sparparameter anpassen
-        </h3>
+      <div className="p-6 rounded-2xl apple-glass">
+        <h2 className="text-base font-bold text-white mb-6">
+          Eigene Karriere- &amp; Sparparameter anpassen
+        </h2>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {/* Slider 1: Bruttogehalt */}
           <div>
             <div className="flex justify-between items-center text-xs mb-2">
-              <span className="text-white font-medium">Jahresbruttogehalt</span>
-              <span className="font-mono text-white font-bold">
+              <label htmlFor="citizen-gross-income" className="text-white font-medium">
+                Jahresbruttogehalt
+              </label>
+              <span className="font-mono text-white font-bold tabular-nums">
                 {profile.grossIncome.toLocaleString('de-DE')} €
               </span>
             </div>
             <input
+              id="citizen-gross-income"
               type="range"
               min="24000"
               max="120000"
@@ -174,22 +166,24 @@ export const CitizenSimulation: React.FC<CitizenSimulationProps> = ({ macro }) =
                 hapticEngine.triggerThrottled('selection', 80);
                 setProfile({ ...profile, grossIncome: Number(e.target.value) });
               }}
-              className="w-full accent-white cursor-pointer"
+              className="w-full accent-white cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 rounded"
             />
-            <p className="text-[11px] text-[#86868b] mt-1">
-              Vergleichswert Durchschnittsentgelt 2026: {macro.averageGrossSalary.toLocaleString('de-DE')} €
+            <p className="text-[11px] text-[#86868b] mt-1 tabular-nums">
+              Durchschnittsentgelt 2026: {macro.averageGrossSalary.toLocaleString('de-DE')} €
             </p>
           </div>
 
-          {/* Slider 2: Monatliche Sparrate ETF */}
           <div>
             <div className="flex justify-between items-center text-xs mb-2">
-              <span className="text-white font-medium">Monatliche ETF-Sparrate (Weltportfolio)</span>
-              <span className="font-mono text-amber-400 font-bold">
+              <label htmlFor="citizen-etf-savings" className="text-white font-medium">
+                Monatliche ETF-Sparrate
+              </label>
+              <span className="font-mono text-amber-400 font-bold tabular-nums">
                 {profile.monthlyEtfSavings} € / Monat
               </span>
             </div>
             <input
+              id="citizen-etf-savings"
               type="range"
               min="0"
               max="1000"
@@ -202,22 +196,24 @@ export const CitizenSimulation: React.FC<CitizenSimulationProps> = ({ macro }) =
                   monthlyEtfSavings: Number(e.target.value),
                 });
               }}
-              className="w-full accent-amber-400 cursor-pointer"
+              className="w-full accent-amber-400 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 rounded"
             />
             <p className="text-[11px] text-[#86868b] mt-1">
-              Rechnerisch 6 % Realrendite nach Inflation und Kosten.
+              Kalkuliert mit 6 % Realrendite nach Inflation und Kosten.
             </p>
           </div>
 
-          {/* Slider 3: Erwerbsjahre */}
           <div>
             <div className="flex justify-between items-center text-xs mb-2">
-              <span className="text-white font-medium">Geplante Beitragsjahre</span>
-              <span className="font-mono text-white font-bold">
-                {careerYears} Jahre (bis Alter {profile.age + careerYears})
+              <label htmlFor="citizen-career-years" className="text-white font-medium">
+                Geplante Beitragsjahre
+              </label>
+              <span className="font-mono text-white font-bold tabular-nums">
+                {careerYears} Jahre (Alter {profile.age + careerYears})
               </span>
             </div>
             <input
+              id="citizen-career-years"
               type="range"
               min="30"
               max="50"
@@ -227,10 +223,10 @@ export const CitizenSimulation: React.FC<CitizenSimulationProps> = ({ macro }) =
                 hapticEngine.triggerThrottled('selection', 80);
                 setCareerYears(Number(e.target.value));
               }}
-              className="w-full accent-white cursor-pointer"
+              className="w-full accent-white cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 rounded"
             />
             <p className="text-[11px] text-[#86868b] mt-1">
-              Längeres Erwerbsleben steigert Rentenpunkte und Zinseszinseffekte im Depot.
+              Mehr Beitragsjahre erhöhen Entgeltpunkte und Zinseszins im Depot.
             </p>
           </div>
         </div>

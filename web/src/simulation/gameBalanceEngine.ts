@@ -194,7 +194,7 @@ export function resolveTurn(params: {
 
   const retireeChange = pensionEffect + (delta?.retireeDelta ?? 0);
 
-  // Nachhaltigkeitsrücklage: Boomer-Welle (2030–2039) zehrt an der Kasse; Generationenkapital ab 2035 entlastet sie
+  // Nachhaltigkeitsrücklage: Boomer-Welle (2030-2039) zehrt an der Kasse; Generationenkapital ab 2035 entlastet sie
   const isBoomerWave = nextMacro.year >= 2030 && nextMacro.year <= 2039;
   let reserveChange = isBoomerWave ? -cfg.reserveBurnBase : -cfg.reserveBurnBase * 0.25;
   if (nextMacro.fundPayoutToGRV >= 6.0) {
@@ -269,7 +269,7 @@ export function resolveTurn(params: {
   const feedback: TurnFeedback = {
     year: nextMacro.year,
     headline: option
-      ? `${macro.year}: „${option.label}“ beschlossen.`
+      ? `${macro.year}: '${option.label}' beschlossen.`
       : `Haushaltsjahr ${nextMacro.year} fortgeschrieben.`,
     marketNote: shock
       ? shock.label

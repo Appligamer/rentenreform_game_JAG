@@ -33,7 +33,7 @@ const List<_TutorialStepData> _tutorialSteps = [
     points: [
       (
         '1 Runde = 1 Jahr',
-        'Mit dem Button „Nächstes Jahr simulieren“ bewegst du Deutschland ein Jahr weiter.',
+        'Mit dem Button "Nächstes Jahr simulieren" bewegst du Deutschland ein Jahr weiter.',
         AppTheme.goldAccent,
       ),
       (
@@ -84,12 +84,12 @@ const List<_TutorialStepData> _tutorialSteps = [
       ),
       (
         'Schwierigkeitsgrad (Oben rechts)',
-        'Standardmäßig startet „Schwer“. Zum Kennenlernen kannst du oben rechts jederzeit auf „Normal“ wechseln.',
+        'Standardmäßig startet "Schwer". Zum Kennenlernen kannst du oben rechts jederzeit auf "Normal" wechseln.',
         AppTheme.blueAccent,
       ),
       (
         'Nächstes Jahr starten',
-        'Wenn du bereit bist, klicke auf „Nächstes Jahr simulieren“.',
+        'Wenn du bereit bist, klicke auf "Nächstes Jahr simulieren".',
         AppTheme.goldAccent,
       ),
     ],
@@ -193,7 +193,7 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               const Text(
-                'Generation Zukunft · Bundeswettbewerb econo=me',
+                'Generation Zukunft | Bundeswettbewerb econo=me',
                 style: TextStyle(
                   fontSize: 12,
                   color: AppTheme.goldAccent,
@@ -247,7 +247,7 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
                           ),
                           SizedBox(height: 4),
                           Text(
-                            'Sofort ins reguläre Spiel einsteigen (2026–2045).',
+                            'Sofort ins reguläre Spiel einsteigen (2026-2045).',
                             style: TextStyle(
                               fontSize: 12,
                               color: Colors.black87,
@@ -289,7 +289,7 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
                           ),
                           SizedBox(height: 4),
                           Text(
-                            '4 einfache Schritte zum schnellen Verstehen — danach direkt starten.',
+                            '4 einfache Schritte zum schnellen Verstehen, danach direkt starten.',
                             style: TextStyle(
                               fontSize: 12,
                               color: AppTheme.textSecondary,
@@ -368,7 +368,7 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
               const SizedBox(height: 12),
               if (_scores.isEmpty)
                 const Text(
-                  'Erster Start — noch keine gespeicherten Durchgänge vorhanden. Nach deiner ersten Runde erscheinen deine bisherigen Scores beim nächsten Start automatisch hier.',
+                  'Erster Start: Noch keine gespeicherten Durchgänge vorhanden. Nach deiner ersten Runde erscheinen deine bisherigen Scores beim nächsten Start automatisch hier.',
                   style: TextStyle(fontSize: 12, color: AppTheme.textSecondary),
                 )
               else ...[
@@ -401,7 +401,7 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text(
-                                '${_statusLabel(entry)} · Modus ${entry.difficultyLabel}',
+                                '${_statusLabel(entry)} | Modus ${entry.difficultyLabel}',
                                 style: TextStyle(
                                   fontSize: 12,
                                   fontWeight: FontWeight.w700,
@@ -414,7 +414,7 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
                               ),
                               const SizedBox(height: 2),
                               Text(
-                                'Beitrag ${entry.contributionRate.toStringAsFixed(1)} % · Rentenniveau ${entry.pensionLevel.toStringAsFixed(1)} % · Fonds ${entry.generationCapitalFund.toStringAsFixed(0)} Mrd. €',
+                                'Beitrag ${entry.contributionRate.toStringAsFixed(1)} % | Rentenniveau ${entry.pensionLevel.toStringAsFixed(1)} % | Fonds ${entry.generationCapitalFund.toStringAsFixed(0)} Mrd. €',
                                 style: const TextStyle(
                                   fontSize: 11,
                                   color: AppTheme.textSecondary,
@@ -498,7 +498,7 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text(
-                'Schnell-Tutorial · Schritt ${_tutorialStep + 1} von ${_tutorialSteps.length}',
+                'Schnell-Tutorial | Schritt ${_tutorialStep + 1} von ${_tutorialSteps.length}',
                 style: const TextStyle(
                   fontSize: 12,
                   fontWeight: FontWeight.w700,
@@ -508,7 +508,7 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
               TextButton(
                 onPressed: _openRegularGame,
                 child: const Text(
-                  'Überspringen & direkt starten →',
+                  'Überspringen & direkt starten',
                   style: TextStyle(fontSize: 12, color: AppTheme.textSecondary),
                 ),
               ),
@@ -614,7 +614,7 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
                 },
                 child: Text(
                   isLast
-                      ? 'Verstanden — Jetzt reguläres Spiel starten!'
+                      ? 'Verstanden - Jetzt reguläres Spiel starten!'
                       : 'Weiter zu Schritt ${_tutorialStep + 2}',
                   style: const TextStyle(fontWeight: FontWeight.w800),
                 ),

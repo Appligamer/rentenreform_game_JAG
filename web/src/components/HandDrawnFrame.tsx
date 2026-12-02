@@ -322,7 +322,7 @@ export const HandDrawnFrame: React.FC<HandDrawnFrameProps> = ({
 
       {(!hasRealFile || !imageLoaded) &&
         (variant === 'blueprint' ? (
-          <div className="absolute inset-0 p-3.5 flex flex-col justify-between bg-gradient-to-br from-[#161619] via-[#111113] to-[#0a0a0c] text-left">
+          <div className="absolute inset-0 p-3.5 flex flex-col justify-between bg-[#121215] text-left">
             <div className="flex items-center justify-between gap-2 border-b border-white/10 pb-2">
               <div className="flex items-center gap-1.5 min-w-0">
                 <PenTool className="w-3.5 h-3.5 text-amber-400 shrink-0" />
@@ -342,7 +342,7 @@ export const HandDrawnFrame: React.FC<HandDrawnFrameProps> = ({
             </div>
 
             <div className="flex items-center justify-between pt-2 border-t border-white/5 text-[10px] text-[#6e6e73] font-mono">
-              <span>Optional · Ersatzgrafik aktiv</span>
+              <span>Optional (Ersatzgrafik aktiv)</span>
               <span className="truncate max-w-[160px]">{normalizedKey.split('/').pop()}</span>
             </div>
           </div>

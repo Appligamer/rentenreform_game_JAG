@@ -1,9 +1,9 @@
 import { DifficultyConfig, DifficultyLevel } from '../types';
 
 /**
- * Modulare Schwierigkeitsgrade für die econo=me Kampagne (2026–2045).
+ * Modulare Schwierigkeitsgrade für die econo=me Kampagne (2026-2045).
  * Normal: Ausgeglichener Einstieg.
- * Schwer: Offizieller Wettbewerbs-Standard — erfordert aktive Reformkarten und Kapital-Management.
+ * Schwer: Offizieller Wettbewerbs-Standard - erfordert aktive Reformkarten und Kapital-Management.
  * Hardcore: Stresstest mit harten Rezessionen und minimalen Toleranzen.
  */
 export const DIFFICULTY_CONFIGS: Record<DifficultyLevel, DifficultyConfig> = {

@@ -194,9 +194,9 @@ export default function App() {
       <footer className="border-t border-white/10 py-5 px-6 text-xs text-[#86868b] flex flex-col sm:flex-row justify-between items-center gap-3 max-w-6xl w-full mx-auto">
         <div className="flex items-center gap-2 flex-wrap justify-center">
           <span className="font-semibold text-white">Generation Zukunft</span>
-          <span aria-hidden="true">·</span>
+          <span aria-hidden="true" className="h-3 w-px bg-white/15" />
           <span>Bundeswettbewerb econo=me</span>
-          <span aria-hidden="true">·</span>
+          <span aria-hidden="true" className="h-3 w-px bg-white/15" />
           <span>Rente gut, alles gut?</span>
         </div>
 
@@ -204,7 +204,7 @@ export default function App() {
           <span>
             Modus: <strong className="text-amber-400">{diffConfig.label}</strong>
           </span>
-          <span aria-hidden="true">·</span>
+          <span aria-hidden="true" className="h-3 w-px bg-white/15" />
           <a
             href="https://github.com/Appligamer/rentenreform_game_JAG"
             target="_blank"

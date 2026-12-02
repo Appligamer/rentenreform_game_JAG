@@ -2,7 +2,7 @@
  * Generationenkapital (Aktienrente) nach Rentenpaket II:
  * - Jährlicher Bundeskredit: Start 12 Mrd. € (2024), +3 % p.a.
  * - Zins-Spread = Globale Kapitalmarktrendite minus Bundesanleihe-Refinanzierung
- * - Dämpfungs-Ausschüttung an die GRV ab 2035 (bis zu 10–14 Mrd. € p.a. je nach Fondsgröße)
+ * - Dämpfungs-Ausschüttung an die GRV ab 2035 (bis zu 10-14 Mrd. € p.a. je nach Fondsgröße)
  */
 export class GenerationCapitalEngine {
   static stepFund(params: {

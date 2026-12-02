@@ -44,17 +44,19 @@ export const TrajectoryChart: React.FC<TrajectoryChartProps> = ({ history, diffi
         <div>
           <h3 className="text-sm font-bold text-white flex items-center gap-2">
             <TrendingUp className="w-4 h-4 text-amber-400" />
-            <span>Langfrist-Verlauf (2026–{latest.year})</span>
+            <span>Langfrist-Verlauf (2026 bis {latest.year})</span>
           </h3>
           <p className="text-xs text-[#86868b] mt-0.5 tabular-nums">
-            Beitragssatz-Pfad vs. Revolte-Grenze ({cfg.maxContributionRate.toFixed(1)} %) ·
+            Beitragssatz-Pfad vs. Revolte-Grenze ({cfg.maxContributionRate.toFixed(1)} %) |
             Fondsbestand {latest.generationCapitalFund.toFixed(1)} Mrd. €
           </p>
         </div>
 
         <button
+          type="button"
+          aria-expanded={showTable}
           onClick={() => setShowTable((prev) => !prev)}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg bg-white/5 border border-white/10 text-[#f5f5f7] hover:bg-white/10 transition-colors self-start sm:self-auto cursor-pointer whitespace-nowrap"
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg bg-white/5 border border-white/10 text-[#f5f5f7] hover:bg-white/10 transition-colors duration-150 self-start sm:self-auto cursor-pointer whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
         >
           <span>{showTable ? 'Tabelle ausblenden' : 'Jahrestabelle anzeigen'}</span>
           {showTable ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}

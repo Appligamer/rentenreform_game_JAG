@@ -1,8 +1,6 @@
 #!/bin/bash
-# ==============================================================================
-# GENERATION ZUKUNFT — APPLE macOS UNIVERSAL LAUNCHER (.command)
+# GENERATION ZUKUNFT - APPLE macOS UNIVERSAL LAUNCHER (.command)
 # Hält den Server-Prozess aktiv im Vordergrund (kein vorzeitiges Beenden).
-# ==============================================================================
 
 set -u
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
@@ -27,7 +25,7 @@ cleanup() {
 trap cleanup EXIT INT TERM
 
 echo "====================================================================="
-echo "   GENERATION ZUKUNFT — DIE RENTEN-SIMULATION (ECONO=ME)"
+echo "   GENERATION ZUKUNFT - DIE RENTEN-SIMULATION (ECONO=ME)"
 echo "   Apple macOS Universal Launcher"
 echo "====================================================================="
 echo ""
@@ -79,7 +77,7 @@ if command -v npm >/dev/null 2>&1 && [ -f "package.json" ]; then
     if [ ! -x "node_modules/.bin/vite" ]; then
         echo "  -> Erststart: Installiere lokale Pakete (npm install)..."
         if ! npm install --no-audit --no-fund; then
-            echo "  [WARNUNG] npm install fehlgeschlagen — wechsle auf Offline-WebBundle."
+            echo "  [WARNUNG] npm install fehlgeschlagen, wechsle auf Offline-WebBundle."
         fi
     fi
 

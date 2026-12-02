@@ -11,7 +11,7 @@ export const RulesMissionView: React.FC = () => {
       <div>
         <div className="flex items-center gap-2 text-xs text-[#86868b] mb-1 font-mono">
           <span>Bundeswettbewerb econo=me</span>
-          <span aria-hidden="true">·</span>
+          <span aria-hidden="true" className="h-3 w-px bg-white/15" />
           <span>Rente gut, alles gut?</span>
         </div>
         <h1 className="text-3xl font-extrabold tracking-tight text-white text-balance">
