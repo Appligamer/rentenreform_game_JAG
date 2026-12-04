@@ -22,7 +22,10 @@ export const CitizenSimulation: React.FC<CitizenSimulationProps> = ({ macro }) =
 
   const [careerYears, setCareerYears] = useState(43);
 
-  const projectedPoints = Number((careerYears * (profile.grossIncome / macro.averageGrossSalary)).toFixed(2));
+  const projectedPoints =
+    macro.averageGrossSalary > 0
+      ? Number((careerYears * (profile.grossIncome / macro.averageGrossSalary)).toFixed(2))
+      : 0;
 
   // Zinseszinsrechnung für ETF-Sparplan (6 % Realrendite nach Inflation)
   const monthlyRate = 0.06 / 12.0;

@@ -46,12 +46,18 @@ function artworksManifestPlugin(rootDir: string): Plugin {
       }
     },
     configureServer(server) {
-      const artworksDir = path.join(rootDir, 'artworks');
+      const artworksDir = path.resolve(rootDir, 'artworks');
       server.middlewares.use('/artworks', (req, res, next) => {
-        const reqUrl = (req.url || '').split('?')[0].replace(/^\/+/, '');
-        if (!reqUrl) return next();
-        const filePath = path.resolve(artworksDir, reqUrl);
-        if (!filePath.startsWith(artworksDir) || !fs.existsSync(filePath) || !fs.statSync(filePath).isFile()) {
+        const rawUrl = (req.url || '').split('?')[0].replace(/^\/+/, '');
+        if (!rawUrl) return next();
+        let decodedPath = '';
+        try {
+          decodedPath = decodeURIComponent(rawUrl);
+        } catch {
+          return next();
+        }
+        const filePath = path.resolve(artworksDir, decodedPath);
+        if (!filePath.startsWith(artworksDir + path.sep) || !fs.existsSync(filePath) || !fs.statSync(filePath).isFile()) {
           return next();
         }
         const ext = path.extname(filePath).toLowerCase();

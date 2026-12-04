@@ -89,32 +89,44 @@ class ScoreHistoryStore {
     }
   }
 
-  static Future<List<SavedRunScore>> upsert(SavedRunScore entry) async {
-    final existing = await load();
-    final next = [
-      entry,
-      ...existing.where((item) => item.id != entry.id),
-    ]..sort((a, b) => b.updatedAt.compareTo(a.updatedAt));
-    final capped = next.take(20).toList();
+  static Future<void> _writeQueue = Future<void>.value();
 
-    final file = _resolveStorageFile();
-    if (file != null) {
-      try {
-        await file.writeAsString(
-          jsonEncode(capped.map((e) => e.toJson()).toList()),
-        );
-      } catch (_) {}
-    }
-    return capped;
+  static Future<T> _enqueue<T>(Future<T> Function() action) {
+    final next = _writeQueue.then((_) => action(), onError: (_) => action());
+    _writeQueue = next.then((_) {}, onError: (_) {});
+    return next;
   }
 
-  static Future<List<SavedRunScore>> clear() async {
-    final file = _resolveStorageFile();
-    if (file != null && await file.exists()) {
-      try {
-        await file.delete();
-      } catch (_) {}
-    }
-    return [];
+  static Future<List<SavedRunScore>> upsert(SavedRunScore entry) {
+    return _enqueue(() async {
+      final existing = await load();
+      final next = [
+        entry,
+        ...existing.where((item) => item.id != entry.id),
+      ]..sort((a, b) => b.updatedAt.compareTo(a.updatedAt));
+      final capped = next.take(20).toList();
+
+      final file = _resolveStorageFile();
+      if (file != null) {
+        try {
+          await file.writeAsString(
+            jsonEncode(capped.map((e) => e.toJson()).toList()),
+          );
+        } catch (_) {}
+      }
+      return capped;
+    });
+  }
+
+  static Future<List<SavedRunScore>> clear() {
+    return _enqueue(() async {
+      final file = _resolveStorageFile();
+      if (file != null && await file.exists()) {
+        try {
+          await file.delete();
+        } catch (_) {}
+      }
+      return <SavedRunScore>[];
+    });
   }
 }

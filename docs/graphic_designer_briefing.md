@@ -109,8 +109,8 @@ Aktuell nutzt die App auf allen Plattformen ein einheitliches minimalistisches S
 Falls du ein final illustriertes App-Icon lieferst:
 - **Master-PNG:** `1024 x 1024 px`, sRGB, **vollflächig quadratisch ohne selbst abgerundete Ecken** (macOS/iOS runden automatisch ab).
 - Zielorte für das Team beim Einpflegen:
-  - Apple: `macos/Runner/Assets.xcassets/AppIcon.appiconset/icon_1024.png` (bzw. `ios/Runner/Assets.xcassets/AppIcon.appiconset/`)
-  - Windows (`.exe` & Taskleiste): `windows/runner/resources/app_icon.ico` (Multi-Size-ICO mit `16, 24, 32, 48, 64, 128, 256 px`, wird automatisch in `GenerationZukunft.exe` und als `favicon.ico` eingebettet).
+  - Apple: `platforms/macos/Runner/Assets.xcassets/AppIcon.appiconset/icon_1024.png` (bzw. `platforms/ios/Runner/Assets.xcassets/AppIcon.appiconset/`)
+  - Windows (`.exe` & Taskleiste): `platforms/windows/runner/resources/app_icon.ico` (Multi-Size-ICO mit `16, 24, 32, 48, 64, 128, 256 px`, wird automatisch in `GenerationZukunft.exe` und als `favicon.ico` eingebettet).
 
 ---
 

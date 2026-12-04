@@ -15,7 +15,7 @@ import { hapticEngine } from '../../utils/haptics';
 
 export type TutorialZoneId = 'hud' | 'gauges' | 'dilemma' | 'cards' | 'chart';
 
-export interface TutorialTourStep {
+interface TutorialTourStep {
   zone: TutorialZoneId;
   title: string;
   headline: string;

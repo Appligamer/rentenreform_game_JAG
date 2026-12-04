@@ -72,17 +72,7 @@ export default function App() {
           : undefined,
     };
     setScoreHistory(upsertRunScore(entry));
-  }, [
-    game.difficulty,
-    game.gameStatus,
-    game.macro.contributionRate,
-    game.macro.generationCapitalFund,
-    game.macro.pensionLevel,
-    game.macro.year,
-    game.metrics.score,
-    game.macro,
-    game.metrics,
-  ]);
+  }, [game.difficulty, game.gameStatus, game.macro, game.metrics]);
 
   const handleRestartWithNewRun = () => {
     runIdRef.current = createRunId();
@@ -200,7 +190,7 @@ export default function App() {
           <span>Rente gut, alles gut?</span>
         </div>
 
-        <div className="flex items-center gap-3 text-xs text-[#6e6e73]">
+        <div className="flex items-center gap-3 text-xs text-[#8e8e93]">
           <span>
             Modus: <strong className="text-amber-400">{diffConfig.label}</strong>
           </span>

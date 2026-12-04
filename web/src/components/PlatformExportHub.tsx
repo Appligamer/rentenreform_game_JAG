@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Apple, Monitor, Terminal, Copy, Check, FolderGit2 } from 'lucide-react';
+import { copyTextToClipboard } from '../utils/clipboard';
 
 export const PlatformExportHub: React.FC = () => {
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
@@ -16,24 +17,7 @@ export const PlatformExportHub: React.FC = () => {
 
   const copyCommand = async (cmd: string, key: string) => {
     setCopyFailedKey(null);
-    let ok = false;
-    try {
-      if (navigator.clipboard?.writeText) {
-        await navigator.clipboard.writeText(cmd);
-        ok = true;
-      } else {
-        const ta = document.createElement('textarea');
-        ta.value = cmd;
-        ta.style.position = 'fixed';
-        ta.style.opacity = '0';
-        document.body.appendChild(ta);
-        ta.select();
-        ok = document.execCommand('copy');
-        document.body.removeChild(ta);
-      }
-    } catch {
-      ok = false;
-    }
+    const ok = await copyTextToClipboard(cmd);
 
     if (resetTimerRef.current !== null) {
       window.clearTimeout(resetTimerRef.current);
@@ -115,7 +99,7 @@ export const PlatformExportHub: React.FC = () => {
             )}
           </div>
 
-          <ul className="text-[11px] text-[#6e6e73] list-disc list-inside space-y-1">
+          <ul className="text-[11px] text-[#8e8e93] list-disc list-inside space-y-1">
             <li>Doppelklick auf <strong className="text-white">launchers/START_GAME_MAC.command</strong> im Finder.</li>
             <li>Alternativ: <strong className="text-white">launchers/GenerationZukunft.app</strong> direkt starten.</li>
           </ul>
@@ -169,7 +153,7 @@ export const PlatformExportHub: React.FC = () => {
             )}
           </div>
 
-          <ul className="text-[11px] text-[#6e6e73] list-disc list-inside space-y-1">
+          <ul className="text-[11px] text-[#8e8e93] list-disc list-inside space-y-1">
             <li>Direkt spielen: <strong className="text-white">GenerationZukunft_Windows.bat</strong> doppelklicken.</li>
             <li>Einzelne Versand-.exe bauen: Obigen PowerShell-Befehl ausführen.</li>
           </ul>

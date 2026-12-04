@@ -1,6 +1,6 @@
 {
   "name": "Generation Zukunft - Renten-Simulation (econo=me)",
-  "description": "Interaktive Simulations- und Gameplay-Grundlage zur deutschen Rentenversicherung, dem Rentenpaket II und dem Generationenkapital für macOS, Windows und Xcode.",
+  "description": "Interaktive Simulations- und Gameplay-Plattform zur deutschen Rentenversicherung, dem Rentenpaket II und dem Generationenkapital für Web, macOS, iOS/iPadOS und Windows.",
   "requestFramePermissions": [],
   "majorCapabilities": []
 }

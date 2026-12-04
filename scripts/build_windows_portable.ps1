@@ -4,6 +4,7 @@ Erzeugt ein versandfertiges, signiertes Windows-Paket (Einzel-EXE + Portable ZIP
 #>
 param(
     [string]$PfxPath = "",
+    [SecureString]$PfxSecurePassword = $null,
     [string]$PfxPassword = "",
     [string]$CertThumbprint = "",
     [switch]$SkipSign
@@ -257,7 +258,7 @@ namespace GenerationZukunftApp
         private static void ExtractEmbeddedBundle(string targetDir)
         {
             Directory.CreateDirectory(targetDir);
-            string fullTarget = Path.GetFullPath(targetDir);
+            string fullTarget = Path.GetFullPath(targetDir).TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar) + Path.DirectorySeparatorChar;
             Assembly asm = Assembly.GetExecutingAssembly();
             using (Stream resStream = asm.GetManifestResourceStream("WebBundle.zip"))
             {
@@ -316,7 +317,7 @@ namespace GenerationZukunftApp
 
         private static void ServeRequests()
         {
-            string fullRoot = Path.GetFullPath(_webRoot);
+            string fullRoot = Path.GetFullPath(_webRoot).TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar) + Path.DirectorySeparatorChar;
             while (_listener != null && _listener.IsListening)
             {
                 HttpListenerContext ctx = null;
@@ -331,7 +332,7 @@ namespace GenerationZukunftApp
 
                 try
                 {
-                    string reqPath = ctx.Request.Url.AbsolutePath.TrimStart('/');
+                    string reqPath = Uri.UnescapeDataString(ctx.Request.Url.AbsolutePath).TrimStart('/');
                     if (string.IsNullOrEmpty(reqPath))
                     {
                         reqPath = "index.html";
@@ -460,8 +461,21 @@ function Invoke-SignExecutable {
         }
     }
     if ($PfxPath -and (Test-Path $PfxPath)) {
-        $secPwd = if ($PfxPassword) { ConvertTo-SecureString $PfxPassword -AsPlainText -Force } else { Read-Host "PFX-Passwort eingeben" -AsSecureString }
-        $cert = New-Object System.Security.Cryptography.X509Certificates.X509Certificate2($PfxPath, $secPwd, [System.Security.Cryptography.X509Certificates.X509KeyStorageFlags]::Exportable)
+        $secPwd = $null
+        try {
+            if ($PfxSecurePassword) {
+                $secPwd = $PfxSecurePassword
+            } elseif ($PfxPassword) {
+                Write-Warning "Hinweis: -PfxPassword als Klartext-Parameter ist unsicher; bevorzuge -PfxSecurePassword oder den interaktiven Prompt."
+                $secPwd = ConvertTo-SecureString $PfxPassword -AsPlainText -Force
+                $PfxPassword = $null
+            } else {
+                $secPwd = Read-Host "PFX-Passwort eingeben" -AsSecureString
+            }
+            $cert = New-Object System.Security.Cryptography.X509Certificates.X509Certificate2($PfxPath, $secPwd, [System.Security.Cryptography.X509Certificates.X509KeyStorageFlags]::Exportable)
+        } finally {
+            if ($secPwd -and -not $PfxSecurePassword) { $secPwd.Dispose() }
+        }
     }
 
     # B) Zertifikat per Thumbprint oder vorhandenes CA-CodeSigning-Zertifikat im Store
@@ -496,7 +510,7 @@ function Invoke-SignExecutable {
                     $script:SignMode = "LOKAL_SELBSTSIGNIERT"
                 }
             } else {
-                Set-AuthenticodeSignature -FilePath $TargetExe -Certificate $cert -HashAlgorithm SHA256 -TimestampServer "http://timestamp.digicert.com" | Out-Null
+                Set-AuthenticodeSignature -FilePath $TargetExe -Certificate $cert -HashAlgorithm SHA256 -TimestampServer "https://timestamp.digicert.com" | Out-Null
                 $script:SignMode = "CA_OFFIZIELL"
             }
         }

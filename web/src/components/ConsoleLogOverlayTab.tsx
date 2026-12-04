@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   Terminal,
   Trash2,
@@ -11,6 +11,7 @@ import {
   Bug,
 } from 'lucide-react';
 import { consoleLogger, ConsoleLogEntry, ConsoleLogLevel } from '../utils/consoleLogger';
+import { copyTextToClipboard } from '../utils/clipboard';
 
 type FilterLevel = 'all' | ConsoleLogLevel;
 
@@ -19,9 +20,18 @@ export const ConsoleLogOverlayTab: React.FC = () => {
   const [filter, setFilter] = useState<FilterLevel>('all');
   const [query, setQuery] = useState('');
   const [copied, setCopied] = useState(false);
+  const copiedTimerRef = useRef<number | null>(null);
 
   useEffect(() => {
     return consoleLogger.subscribe(setEntries);
+  }, []);
+
+  useEffect(() => {
+    return () => {
+      if (copiedTimerRef.current !== null) {
+        window.clearTimeout(copiedTimerRef.current);
+      }
+    };
   }, []);
 
   const counts = useMemo(() => {
@@ -76,22 +86,14 @@ export const ConsoleLogOverlayTab: React.FC = () => {
     const text = entries
       .map((e) => `[${e.timestamp}] [${e.level.toUpperCase()}] [${e.source}] ${e.message}`)
       .join('\n');
-    try {
-      if (navigator.clipboard?.writeText) {
-        await navigator.clipboard.writeText(text);
-      } else {
-        const textarea = document.createElement('textarea');
-        textarea.value = text;
-        textarea.style.position = 'fixed';
-        textarea.style.opacity = '0';
-        document.body.appendChild(textarea);
-        textarea.select();
-        document.execCommand('copy');
-        document.body.removeChild(textarea);
-      }
+    const ok = await copyTextToClipboard(text);
+    if (copiedTimerRef.current !== null) {
+      window.clearTimeout(copiedTimerRef.current);
+    }
+    if (ok) {
       setCopied(true);
-      window.setTimeout(() => setCopied(false), 2000);
-    } catch {
+      copiedTimerRef.current = window.setTimeout(() => setCopied(false), 2000);
+    } else {
       setCopied(false);
     }
   };
@@ -286,7 +288,7 @@ export const ConsoleLogOverlayTab: React.FC = () => {
                 }`}
               >
                 <div className="flex items-center gap-2 shrink-0">
-                  <span className="font-mono text-[11px] text-[#6e6e73] tabular-nums">
+                  <span className="font-mono text-[11px] text-[#8e8e93] tabular-nums">
                     {entry.timestamp}
                   </span>
                   {levelBadge(entry.level)}

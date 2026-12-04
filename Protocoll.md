@@ -1,8 +1,33 @@
 # Entwicklungs- und Änderungsprotokoll (`Protocoll.md`)
 
-**Projekt:** `Generation Zukunft` (`pension_game_simulation`) — Bundeswettbewerb **econo=me** (*„Rente gut, alles gut?“*)  
+**Projekt:** `Generation Zukunft` (`pension_game_simulation`) - Bundeswettbewerb **econo=me** (*"Rente gut, alles gut?"*)  
 **Repository:** `https://github.com/Appligamer/rentenreform_game_JAG`  
 **Protokollregel:** Für jeden Kalendertag existiert **genau ein Abschnitt** (`## YYYY-MM-DD`). Alle Änderungen am selben Tag werden direkt in den bestehenden Abschnitt des jeweiligen Tages eingepflegt; erst an einem neuen Kalendertag wird oben ein neuer Tagesabschnitt angelegt.
+
+---
+
+## 2026-12-04
+
+### Systematische Behebung aller Audit-Befunde (HOCH, MITTEL, NIEDRIG)
+- **Launcher-Rechte, CI & Zeilenumbrüche:**
+  - Ausführungsrechte (`chmod 755` / `0o755`) für `launchers/START_GAME_MAC.command`, `launchers/START_GAME_IOS.command`, `launchers/run_game_mac.sh` und `launchers/GenerationZukunft.app/Contents/MacOS/GenerationZukunft` wiederhergestellt; `START_GAME_IOS.command` im `chmod`-Aufruf von `run_game_mac.sh` ergänzt; `test -x`-Prüfung in `.github/workflows/main.yml` ergänzt.
+  - `GenerationZukunft_Windows.bat` und `scripts/build_windows_portable.ps1` gemäß `.gitattributes` auf `CRLF` umgestellt.
+- **Security-, Pfad- & Plattform-Härtung:**
+  - `GenerationZukunft_Windows.bat` (PowerShell-Root-Grenze `$rootWithSep`), `scripts/build_windows_portable.ps1` (`ExtractEmbeddedBundle` & `ServeRequests` mit `Path.DirectorySeparatorChar` + `Uri.UnescapeDataString`, `-PfxSecurePassword` + `Dispose()`, `https://timestamp.digicert.com`) und `vite.config.ts` (`decodeURIComponent` mit `try/catch` und `artworksDir + path.sep`) gehärtet.
+  - `platforms/ios/Runner/Info.plist` & `platforms/macos/Runner/Info.plist`: Überbreites `NSAllowsArbitraryLoadsInWebContent` entfernt (`NSAllowsLocalNetworking` + `NSExceptionDomains` für `127.0.0.1`/`localhost` beibehalten).
+  - `platforms/shared/BundleSchemeHandler.swift`: `fallbackHTML` und `escapeHtml` um Quote-Escaping (`&quot;`, `&#39;`) ergänzt.
+  - `platforms/windows/runner/flutter_window.cpp`: Null-Guard (`flutter_controller_ && flutter_controller_->engine()`) bei `WM_FONTCHANGE` ergänzt.
+  - `GenerationZukunft_iOS.xcodeproj/project.pbxproj`: Ungenutzte `FLUTTER_BUILD_NAME`/`FLUTTER_BUILD_NUMBER`-Keys entfernt.
+- **Web-Hygiene, A11y & Dokumentation:**
+  - `index.html` & `metadata.json`: `maximum-scale=1.0` entfernt (WCAG 1.4.4 Pinch-to-Zoom) und Plattform-Beschreibungen auf Web, macOS, iOS/iPadOS und Windows vereinheitlicht.
+  - `web/src/components/Navbar.tsx`: Entwickler-Schnellzugriff ehrlich als `type="text"` ohne irreführende Passwort-Maskierung ausgezeichnet.
+  - `web/src/utils/clipboard.ts`: Gemeinsamen Clipboard-Helper mit sauberem `try/finally`-Fallback erstellt und in `ConsoleLogOverlayTab.tsx`, `DesignerAssetExplorer.tsx` und `PlatformExportHub.tsx` eingebunden.
+  - `usePensionGame.ts` & `ConsoleLogOverlayTab.tsx`: Timeout-Refs bei Unmount bereinigt; `CitizenSimulation.tsx`: Division-by-Zero-Guard für `averageGrossSalary`; `App.tsx`: `useEffect`-Dependencies bereinigt; `#6e6e73` auf `#8e8e93` (WCAG AA) in `App.tsx`, `ConsoleLogOverlayTab.tsx`, `HandDrawnFrame.tsx` und `PlatformExportHub.tsx` angehoben.
+  - Ungenutzte `export`-Keywords in `web/src/types.ts`, `InteractiveTutorialDock.tsx`, `dilemmasData.ts`, `gameBalanceEngine.ts` und `haptics.ts` entfernt.
+  - `DesignerAssetExplorer.tsx`, `docs/graphic_designer_briefing.md`, `README.md` und `Protocoll.md`: Pfade (`docs/graphic_designer_briefing.md`, `platforms/...`), Standdatum (`2026-12-04`) und historische ASCII-Normalisierung bereinigt.
+- **Flutter-Parität & Controller-Extraktion (`platforms/flutter/`):**
+  - `pubspec.yaml` von ungenutzten Abhängigkeiten (`cupertino_icons`, `fl_chart`, `provider`, `intl`) bereinigt; `score_history.dart` um sequenzielle Schreibqueue für `scores.json` ergänzt.
+  - Simulationszustand & Balance-Logik in `lib/simulation/game_board_controller.dart` ausgelagert, Schwellwerte/Marktboost an `web/src/simulation/gameBalanceEngine.ts` angeglichen, `mounted`-Guard in `game_board_screen.dart` ergänzt und starres `childAspectRatio: 0.90` durch flexibles Row-Layout ersetzt.
 
 ---
 
@@ -11,16 +36,16 @@
 ### Gezielte Bereinigung von KI-Mustern, Copywriting, A11y & Code-Qualität (ohne Redesign)
 - **Visuelle Verfeinerung & Animationen (`web/src/index.css`, `GameChallengeScreen.tsx`, `InteractiveTutorialDock.tsx`, `PlatformExportHub.tsx`, `HandDrawnFrame.tsx`, `CitizenSimulation.tsx`, `WelcomeScreen.tsx`):**
   - Übertriebenen Amber-Outer-Glow am Tutorial-Spotlight durch präzisen Border-/Ring-Kontrast ersetzt; Verläufe auf Info-/Blueprint-Karten (`PlatformExportHub`, `HandDrawnFrame`) durch ruhige Obsidian-Flächen (`#161617`/`#121215`) vereinheitlicht und gemischte Kartenradien (`rounded-3xl` -> `rounded-2xl`) sowie `Bester Score`-Gewichtung abgestimmt.
-  - Übergänge in Tutorial-Dock, Spotlight und Buttons auf `150–180 ms` (`ease-out`) gestrafft, Layout-Skalierungsjitter entfernt und globale `@media (prefers-reduced-motion: reduce)`-Regel in `index.css` ergänzt.
+  - Übergänge in Tutorial-Dock, Spotlight und Buttons auf `150-180 ms` (`ease-out`) gestrafft, Layout-Skalierungsjitter entfernt und globale `@media (prefers-reduced-motion: reduce)`-Regel in `index.css` ergänzt.
   - Emojis in der Projektstruktur-Übersicht (`PlatformExportHub.tsx`) entfernt und All-Caps-Zwischenüberschriften/`tabular-nums` in `CitizenSimulation.tsx` und `ConsoleLogOverlayTab.tsx` bereinigt.
 - **Copywriting & Zeichenbereinigung (`WelcomeScreen.tsx`, `InteractiveTutorialDock.tsx`, `CampaignHud.tsx`, `DesignerAssetExplorer.tsx`, `dilemmasData.ts`):**
-  - Floskeln („nahtlos“) sowie Gedankenstriche (`—`) im UI-Fließtext durch präzise, knappe Aussagen ersetzt; fehlende Übersetzung der Schwierigkeitsstufe in `GameResultModal.tsx` (`getDifficultyConfig(difficulty).label`) behoben.
+  - Floskeln ("direkt") sowie Gedankenstriche (`-`) im UI-Fließtext durch präzise, knappe Aussagen ersetzt; fehlende Übersetzung der Schwierigkeitsstufe in `GameResultModal.tsx` (`getDifficultyConfig(difficulty).label`) behoben.
 - **UX-, Barrierefreiheits- & Code-Bereinigung (`Navbar.tsx`, `DilemmaPanel.tsx`, `ReformCardDeck.tsx`, `TrajectoryChart.tsx`, `DevSandboxDrawer.tsx`, `ToastBanner.tsx`, `ErrorBoundary.tsx`):**
   - Unbenutzte Imports (`User`, `ArrowRight`, `Palette`, `Download`, `Play`, `Sparkles`) entfernt, toten `<a href="#briefing">`-Copy-Link in `DesignerAssetExplorer.tsx` durch `<button type="button">` ersetzt, Empty States in `ReformCardDeck.tsx` und `DesignerAssetExplorer.tsx` ergänzt sowie echte Zwischenablage-Fehlerbehandlung und Timer-Cleanups eingebaut.
   - Durchgängige `type="button"`, `focus-visible`-Ringe, `aria-pressed`/`aria-expanded`/`role="dialog"`-Attribute, `Escape`/Backdrop-Schließen im Dev-Modal und `<label htmlFor>`-Verknüpfungen an allen Range-Slidern ergänzt.
 - **Gezielte Unicode-, Zeichen- & Symbolbereinigung (Codebasis, Swift, Flutter, Launcher & Doku):**
-  - **Mittelpunkte & Inline-Bullets (`·`, `•`):** UI-Trennzeichen in `App.tsx`, `WelcomeScreen.tsx`, `CampaignHud.tsx`, `CitizenSimulation.tsx`, `DesignerAssetExplorer.tsx`, `PlatformExportHub.tsx`, `RulesMissionView.tsx`, `InteractiveTutorialDock.tsx`, `DilemmaPanel.tsx`, `GameResultModal.tsx`, `TrajectoryChart.tsx`, `ConsoleLogOverlayTab.tsx`, `HandDrawnFrame.tsx` sowie Flutter-Screens (`welcome_screen.dart`, `game_board_screen.dart`) durch strukturelle Trennelemente (1px Hairline-Divider, `flex`-Abstände, semantische `<ul>`/`<li>`-Listen in `PlatformExportHub.tsx`, `|` bzw. `:`) ersetzt.
-  - **Gedankenstriche, Ellipsen, Anführungszeichen, Dimensionen & ASCII-Bäume:** Geviert-/Halbgeviertstriche (`—`, `–`), Einzelzeichen-Ellipsen (`…` -> `...`), typografische Anführungszeichen (`„`/`“`), Pfeile (`→`) und Multiplikationszeichen (`×` -> `x` in Pixel-Angaben) in Web-UI, Simulation, `BundleSchemeHandler.swift`, `MainFlutterWindow.swift`, `GameViewController.swift`, `START_GAME_MAC.command`, `START_GAME_IOS.command`, `README.md`, `artworks/README.md` und `docs/graphic_designer_briefing.md` bereinigt sowie Kommentar-Trennleisten (`# ====`) und Box-Drawing-Zeichen im `<pre>`-Strukturbaum auf reines ASCII umgestellt.
+  - **Mittelpunkte & Inline-Bullets (`|`, `-`):** UI-Trennzeichen in `App.tsx`, `WelcomeScreen.tsx`, `CampaignHud.tsx`, `CitizenSimulation.tsx`, `DesignerAssetExplorer.tsx`, `PlatformExportHub.tsx`, `RulesMissionView.tsx`, `InteractiveTutorialDock.tsx`, `DilemmaPanel.tsx`, `GameResultModal.tsx`, `TrajectoryChart.tsx`, `ConsoleLogOverlayTab.tsx`, `HandDrawnFrame.tsx` sowie Flutter-Screens (`welcome_screen.dart`, `game_board_screen.dart`) durch strukturelle Trennelemente (1px Hairline-Divider, `flex`-Abstände, semantische `<ul>`/`<li>`-Listen in `PlatformExportHub.tsx`, `|` bzw. `:`) ersetzt.
+  - **Gedankenstriche, Ellipsen, Anführungszeichen, Dimensionen & ASCII-Bäume:** Geviert-/Halbgeviertstriche (`-`, `-`), Einzelzeichen-Ellipsen (`...` -> `...`), typografische Anführungszeichen (`"`/`"`), Pfeile (`->`) und Multiplikationszeichen (`x` -> `x` in Pixel-Angaben) in Web-UI, Simulation, `BundleSchemeHandler.swift`, `MainFlutterWindow.swift`, `GameViewController.swift`, `START_GAME_MAC.command`, `START_GAME_IOS.command`, `README.md`, `artworks/README.md` und `docs/graphic_designer_briefing.md` bereinigt sowie Kommentar-Trennleisten (`# ====`) und Box-Drawing-Zeichen im `<pre>`-Strukturbaum auf reines ASCII umgestellt.
 - **Verifikation:** Regex-Komplettscan auf Unicode-/Symbol-Muster (`0` Restfunde), `npm run lint` (`tsc --noEmit`), Vite-Build (`web/dist/`), bitgleicher Abgleich (`diff -qr`) in `platforms/macos/Runner/WebBundle` und `platforms/ios/Runner/WebBundle`, XML-/Plist-/XIB-Validierung, `bash -n` und Dev-Server-Prüfung (`HTTP 200`) durchgeführt.
 
 ---
@@ -28,8 +53,8 @@
 ## 2026-12-01
 
 ### Minimalistisches App-Icon für macOS, iOS/iPadOS & Web (Obsidian + Amber-Orange-Ring)
-- **`platforms/macos/Runner/Assets.xcassets/AppIcon.appiconset/` & `launchers/GenerationZukunft.app/Contents/Resources/AppIcon.icns`:** Auf Nutzerwunsch zum minimalistischen Kreis-Ring in der Sekundärfarbe Amber-Orange auf dunklem Apple-Dark-Mode-Obsidian-Tiefenverlauf zurückgeführt, ohne Säulen oder Liniengrafiken. Alle 10 macOS-Größen (`16x16` bis `512x512@2x` inkl. `icon_1024.png`) sowie `AppIcon.icns` (`ic07`–`ic10`) besitzen ein echtes Apple-HIG-Squircle (`824×824` auf `1024×1024` transparentem RGBA-Canvas) mit feinem Specular-Rim und Dock-Schatten.
-- **`platforms/ios/Runner/Assets.xcassets/AppIcon.appiconset/icon_1024.png`:** Vollflächiges, opakes `1024×1024`-RGB-PNG (`PNG24`, ohne Alphakanal) mit identischem Obsidian-Verlauf und zentriertem Amber-Orange-Ring für volle Xcode-/iOS-Kompatibilität.
+- **`platforms/macos/Runner/Assets.xcassets/AppIcon.appiconset/` & `launchers/GenerationZukunft.app/Contents/Resources/AppIcon.icns`:** Auf Nutzerwunsch zum minimalistischen Kreis-Ring in der Sekundärfarbe Amber-Orange auf dunklem Apple-Dark-Mode-Obsidian-Tiefenverlauf zurückgeführt, ohne Säulen oder Liniengrafiken. Alle 10 macOS-Größen (`16x16` bis `512x512@2x` inkl. `icon_1024.png`) sowie `AppIcon.icns` (`ic07`-`ic10`) besitzen ein echtes Apple-HIG-Squircle (`824x824` auf `1024x1024` transparentem RGBA-Canvas) mit feinem Specular-Rim und Dock-Schatten.
+- **`platforms/ios/Runner/Assets.xcassets/AppIcon.appiconset/icon_1024.png`:** Vollflächiges, opakes `1024x1024`-RGB-PNG (`PNG24`, ohne Alphakanal) mit identischem Obsidian-Verlauf und zentriertem Amber-Orange-Ring für volle Xcode-/iOS-Kompatibilität.
 - **`index.html`:** Inline-SVG-Favicon synchron auf das minimalistische Obsidian- & Amber-Orange-Ring-Motiv umgestellt.
 - **Verifikation:** `npm run lint` (`tsc --noEmit`), Vite-Build (`web/dist/`), bitgleicher `WebBundle`-Abgleich (`diff -qr`) nach `platforms/macos/Runner/WebBundle` und `platforms/ios/Runner/WebBundle`, Asset-/`Contents.json`-/`Info.plist`-/XIB-Validierung sowie HTTP-200-Prüfung auf Port 3000 durchgeführt.
 
@@ -42,10 +67,10 @@
   - `MainFlutterWindow.awakeFromNib()` ruft nun zuerst `super.awakeFromNib()` auf und weist `MacGameViewController` sauber zu.
   - `MacGameViewController` nutzt einen echten Backing-`NSView`-Container mit AutoLayout-Constraints statt `self.view = webView` direkt.
   - Die Erstellung und das Laden von `WKWebView` wurden aus `awakeFromNib()`/`viewDidLoad()` auf **`viewDidAppear()` + `DispatchQueue.main.async`** (mit `startBootIfNeeded()`-Absicherung in `AppDelegate`) verlagert, sodass die WebView erst nach dem `makeKeyAndOrderFront` auf einer aktiven Fensterfläche initialisiert wird; `LocalBundleHTTPServer.restartIfNeeded()` startet nicht-blockierend auf `DispatchQueue.global(qos: .userInitiated)`.
-  - Natives AppKit-Lade-/Status- und Retry-Overlay in einer sichtbaren `#161617`-Bento-Card (`NSProgressIndicator`, Status-Label, „Erneut laden“-Button) verhindert stumme schwarze Fenster beim Boot oder bei Fehlern; frühe `0,35 s`-Post-`didFinish`-Mount-Prüfung (`reportFailureIfEmpty: false` gegen vorzeitiges Abbrechen langsamer Starts), Alpha-Guard in `hideNativeOverlay()`, `NSLog`-Startdiagnose, Watchdog (`2,5 s`/`3,5 s`) und Terminations-Limit (`webContentTerminationCount`) verhindern Endlos-Reload-Schleifen und schalten bei Bedarf (z. B. `NSURLErrorDomain -1004`) sofort auf `loadInlinedFallback` um.
+  - Natives AppKit-Lade-/Status- und Retry-Overlay in einer sichtbaren `#161617`-Bento-Card (`NSProgressIndicator`, Status-Label, "Erneut laden"-Button) verhindert stumme schwarze Fenster beim Boot oder bei Fehlern; frühe `0,35 s`-Post-`didFinish`-Mount-Prüfung (`reportFailureIfEmpty: false` gegen vorzeitiges Abbrechen langsamer Starts), Alpha-Guard in `hideNativeOverlay()`, `NSLog`-Startdiagnose, Watchdog (`2,5 s`/`3,5 s`) und Terminations-Limit (`webContentTerminationCount`) verhindern Endlos-Reload-Schleifen und schalten bei Bedarf (z. B. `NSURLErrorDomain -1004`) sofort auf `loadInlinedFallback` um.
 - **`platforms/shared/BundleSchemeHandler.swift` & `platforms/ios/Runner/GameViewController.swift`:** `buildInlinedAppHTML(webRoot:)` entfernt gebündelte `<script src="./assets/...">`-Tags aus `<head>` und bettet selbstständige Produktions-Bundles als klassisches `<script>` (ohne `type="module"`/`crossorigin`, sofern keine Top-Level-ES-Imports/Exports genutzt werden) direkt vor `</body>` ein, sodass `#root` bereits im DOM existiert und `WKWebView` unter `app://` keine ES-Modul-/CORS-Blockade auslöst; `0,35 s`-Mount-Guard und Overlay-Alpha-Guard analog in `GameViewController.swift` ergänzt.
 - **`econo=me`-App-Name & macOS Dock-Icon:**
-  - `platforms/macos/Runner/Assets.xcassets/AppIcon.appiconset/` & `platforms/ios/Runner/Assets.xcassets/AppIcon.appiconset/`: Einheitliches App-Icon passend zum Apple-Dark-Mode-Design neu gestaltet (Obsidian-Tiefenverlauf mit Amber-/Sky-Glow, zweigeteilter Vitalwert-Ring und 3-Säulen-/Wachstums-Emblem). Für macOS als echtes HIG-Squircle (`824×824` auf transparentem `1024×1024`-RGBA-Canvas inkl. Specular-Rim & Dock-Schatten) in allen 10 Größen (`16x16` bis `512x512@2x`), für iOS/iPadOS als vollflächiges opakes `1024×1024`-RGB-PNG ohne Alphakanal, für `launchers/GenerationZukunft.app/Contents/Resources/AppIcon.icns` (mit `CFBundleIconFile = AppIcon` in `Info.plist`) sowie als synchrones Inline-SVG-Favicon in `index.html`.
+  - `platforms/macos/Runner/Assets.xcassets/AppIcon.appiconset/` & `platforms/ios/Runner/Assets.xcassets/AppIcon.appiconset/`: Einheitliches App-Icon passend zum Apple-Dark-Mode-Design neu gestaltet (Obsidian-Tiefenverlauf mit Amber-/Sky-Glow, zweigeteilter Vitalwert-Ring und 3-Säulen-/Wachstums-Emblem). Für macOS als echtes HIG-Squircle (`824x824` auf transparentem `1024x1024`-RGBA-Canvas inkl. Specular-Rim & Dock-Schatten) in allen 10 Größen (`16x16` bis `512x512@2x`), für iOS/iPadOS als vollflächiges opakes `1024x1024`-RGB-PNG ohne Alphakanal, für `launchers/GenerationZukunft.app/Contents/Resources/AppIcon.icns` (mit `CFBundleIconFile = AppIcon` in `Info.plist`) sowie als synchrones Inline-SVG-Favicon in `index.html`.
   - `GenerationZukunft_macOS.xcodeproj`, `Runner.xcscheme`, `AppInfo.xcconfig`, `Info.plist`, `MainMenu.xib` & `launchers/`: Produkt-/Bundle- und Dock-Name auf **`econo=me`** (`econo=me.app`, `CFBundleName = econo=me`, `CFBundleDisplayName = econo=me`) umgestellt bei explizit beibehaltenem Swift-Modulnamen `PRODUCT_MODULE_NAME = Runner` für die XIB-Auflösung.
 - **`platforms/macos/Runner/AppDelegate.swift`:** Aktivierung der App, `makeKeyAndOrderFront`, Fallback-Trigger für `startBootIfNeeded()` sowie `applicationShouldHandleReopen` für erneutes Öffnen über das Dock ergänzt.
 - **`platforms/macos/Runner/Info.plist`, `DebugProfile.entitlements` & `Release.entitlements`:** `NSAppTransportSecurity` um `NSAllowsArbitraryLoadsInWebContent` sowie explizite `NSExceptionDomains` (`127.0.0.1`, `localhost`) und `NSLocalNetworkUsageDescription` erweitert; `com.apple.security.cs.allow-jit` und `com.apple.security.cs.allow-unsigned-executable-memory` für Debug und Release (Standard-Konfiguration) ergänzt.
@@ -63,9 +88,9 @@
 ## 2026-11-29
 
 ### UI/UX-Erweiterung: Interaktives Live-Tutorial auf der echten Spielseite
-- **`web/src/components/game/InteractiveTutorialDock.tsx`:** Neues animiertes Tutorial-Dock (`motion/react`, `AnimatePresence`, `MotionConfig reducedMotion="user"`) mit 5 geführten Schritten direkt auf der vollständigen Spielseite (`Steuerzentrale`, `Die 4 Vitalwert-Ringe`, `Jahres-Dilemma`, `Reformkarten`, `Langzeit-Prognose`), klickbaren Fortschritts-Segmenten und Tastatursteuerung (`←` / `→` / `Esc`).
-- **`web/src/components/GameChallengeScreen.tsx`:** Alle Spielbereiche (`CampaignHud`, die 4 `AppleRadialGauge`-Ringe, `DilemmaPanel`, `ReformCardDeck`, `TrajectoryChart`) werden als reale Gesamtseite dargestellt, fokussierte Bereiche per Spotlight-Rahmen animiert hervorgehoben und automatisch zentriert gescrollt (`scrollIntoView`), während inaktive Bereiche sanft abdimmen. Beim Start in Runde 1 blenden Spotlight-Rahmen und Tutorial-Dock nahtlos aus (`opacity`/`transform`) und geben das Spielfeld ohne Seitenwechsel sofort für Jahr 2026 frei.
-- **`web/src/components/WelcomeScreen.tsx` & `web/src/App.tsx`:** Alte statische Text-Tutorialseite entfernt; „Live-Tutorial starten“ wechselt direkt auf das echte Spielfeld mit aktiviertem `tutorialActive`-Modus (`onFinishTutorial` → nahtloser Übergang in Runde 1).
+- **`web/src/components/game/InteractiveTutorialDock.tsx`:** Neues animiertes Tutorial-Dock (`motion/react`, `AnimatePresence`, `MotionConfig reducedMotion="user"`) mit 5 geführten Schritten direkt auf der vollständigen Spielseite (`Steuerzentrale`, `Die 4 Vitalwert-Ringe`, `Jahres-Dilemma`, `Reformkarten`, `Langzeit-Prognose`), klickbaren Fortschritts-Segmenten und Tastatursteuerung (`<-` / `->` / `Esc`).
+- **`web/src/components/GameChallengeScreen.tsx`:** Alle Spielbereiche (`CampaignHud`, die 4 `AppleRadialGauge`-Ringe, `DilemmaPanel`, `ReformCardDeck`, `TrajectoryChart`) werden als reale Gesamtseite dargestellt, fokussierte Bereiche per Spotlight-Rahmen animiert hervorgehoben und automatisch zentriert gescrollt (`scrollIntoView`), während inaktive Bereiche sanft abdimmen. Beim Start in Runde 1 blenden Spotlight-Rahmen und Tutorial-Dock direkt aus (`opacity`/`transform`) und geben das Spielfeld ohne Seitenwechsel sofort für Jahr 2026 frei.
+- **`web/src/components/WelcomeScreen.tsx` & `web/src/App.tsx`:** Alte statische Text-Tutorialseite entfernt; "Live-Tutorial starten" wechselt direkt auf das echte Spielfeld mit aktiviertem `tutorialActive`-Modus (`onFinishTutorial` -> direkter Übergang in Runde 1).
 - **Verifikation:** `npm run lint` (`tsc --noEmit`), Vite-Production-Build (`web/dist/`) sowie bitgleicher Abgleich (`diff -qr`) in `platforms/ios/Runner/WebBundle` und `platforms/macos/Runner/WebBundle` geprüft.
 
 ---
@@ -73,14 +98,14 @@
 ## 2026-11-27
 
 ### GitHub-Commits (Chronologisch)
-- **`6475376`** *(refactor(macos): add iOS support to Xcode project)* — `MainFlutterWindow` in `MacGameViewController` refaktoriert und das iOS-Target/Scheme **`Runner-iOS`** direkt in `macos/Runner.xcodeproj` integriert (`Runner-iOS.xcscheme`, `START_GAME_IOS.command`, `.github/workflows/main.yml`).
-- **`8800d93`** *(refactor(ios/macos): rewrite local HTTP server and update app branding)* — `NWListener` in `macos/Shared/BundleSchemeHandler.swift` und `ios/Runner/BundleSchemeHandler.swift` durch einen synchron bindenden POSIX-BSD-Socket-Loopback-Server (`LocalBundleHTTPServer` auf `127.0.0.1`) ersetzt, um `WKWebView`-CORS- und ES-Modul-Probleme (schwarzer Bildschirm) endgültig zu beseitigen; `WKUIDelegate` ergänzt; macOS-Menüs/Info.plist auf „Generation Zukunft“ umgestellt; WebBundle-Assets aktualisiert.
-- **`0e52c5b`** *(Update project.pbxproj)* — Xcode-Projektdatei `macos/Runner.xcodeproj/project.pbxproj` auf `objectVersion = 56` aktualisiert und das Signatur-Team `DEVELOPMENT_TEAM = Y4K9X2HCX2` für `Runner` und `Runner-iOS` (Debug & Release) eingetragen.
+- **`6475376`** *(refactor(macos): add iOS support to Xcode project)* - `MainFlutterWindow` in `MacGameViewController` refaktoriert und das iOS-Target/Scheme **`Runner-iOS`** direkt in `macos/Runner.xcodeproj` integriert (`Runner-iOS.xcscheme`, `START_GAME_IOS.command`, `.github/workflows/main.yml`).
+- **`8800d93`** *(refactor(ios/macos): rewrite local HTTP server and update app branding)* - `NWListener` in `macos/Shared/BundleSchemeHandler.swift` und `ios/Runner/BundleSchemeHandler.swift` durch einen synchron bindenden POSIX-BSD-Socket-Loopback-Server (`LocalBundleHTTPServer` auf `127.0.0.1`) ersetzt, um `WKWebView`-CORS- und ES-Modul-Probleme (schwarzer Bildschirm) endgültig zu beseitigen; `WKUIDelegate` ergänzt; macOS-Menüs/Info.plist auf "Generation Zukunft" umgestellt; WebBundle-Assets aktualisiert.
+- **`0e52c5b`** *(Update project.pbxproj)* - Xcode-Projektdatei `macos/Runner.xcodeproj/project.pbxproj` auf `objectVersion = 56` aktualisiert und das Signatur-Team `DEVELOPMENT_TEAM = Y4K9X2HCX2` für `Runner` und `Runner-iOS` (Debug & Release) eingetragen.
 
 ### Weitere lokale Optimierungen & Bugfixes (Workspace)
 - **WebBundle- & Xcode-Härtung:**
   - `macos/Shared/BundleSchemeHandler.swift` & `ios/Runner/BundleSchemeHandler.swift`: Pfadabgrenzung im Loopback-Server und Scheme-Handler auf exakten `rootPath`- bzw. `rootPath + "/"`-Abgleich verschärft.
-  - `macos/Runner/MainFlutterWindow.swift` & `ios/Runner/GameViewController.swift`: `WKUIDelegate`-Handling, `autoresizingMask`, `minSize = 960×640` (macOS) und robustere `2,5s`-`#root`-Readiness-Prüfung mit sauberem `components(separatedBy: "::")` ergänzt.
+  - `macos/Runner/MainFlutterWindow.swift` & `ios/Runner/GameViewController.swift`: `WKUIDelegate`-Handling, `autoresizingMask`, `minSize = 960x640` (macOS) und robustere `2,5s`-`#root`-Readiness-Prüfung mit sauberem `components(separatedBy: "::")` ergänzt.
   - `macos/Runner/Info.plist`: `CFBundleDisplayName` auf `Generation Zukunft` gesetzt.
   - `START_GAME_IOS.command`: Automatische Erkennung bereits gebooteter sowie beliebiger iPhone-Simulatoren plus `simctl bootstatus -b` vor App-Installation und Start ergänzt.
   - `.github/workflows/main.yml`: WebBundle-Synchronisation für sowohl `macos/Runner/WebBundle` als auch `ios/Runner/WebBundle` im CI-Workflow hinterlegt.
@@ -104,7 +129,7 @@
     - `vite.config.ts`: `build.target` auf `['es2020', 'safari15']` (passend zu `IPHONEOS_DEPLOYMENT_TARGET = 15.0`) gesetzt und `web/dist/` neu in beide `WebBundle`-Ordner synchronisiert.
     - `platforms/ios/Runner/Info.plist`: `NSAppTransportSecurity` um `NSAllowsArbitraryLoadsInWebContent`, `NSAllowsLocalNetworking` sowie explizite `NSExceptionDomains` (`127.0.0.1`, `localhost`) erweitert.
     - `platforms/ios/Runner/SceneDelegate.swift`: `@objc(SceneDelegate)` für zuverlässige Runtime-Auflösung des `UIApplicationSceneManifest` auf iOS-Geräten ergänzt.
-    - `platforms/shared/BundleSchemeHandler.swift`: `LocalBundleHTTPServer` gehärtet (`SIGPIPE` ignoriert, `SO_NOSIGPIPE`, `TCP_NODELAY`, `SO_RCVTIMEO`/`SO_SNDTIMEO`, `EINTR`/`EAGAIN`-Schleifen in `recv`/`sendAll`, `shutdown(SHUT_WR)` vor `close`, stabiler Portbereich `41735–41750` für persistentes `localStorage`, Health-Check & Auto-Restart); `buildInlinedAppHTML(webRoot:)` für autarke Offline-Wiederherstellung ohne Loopback-Socket sowie HTML-Escaping im `errorGuardJS` ergänzt.
+    - `platforms/shared/BundleSchemeHandler.swift`: `LocalBundleHTTPServer` gehärtet (`SIGPIPE` ignoriert, `SO_NOSIGPIPE`, `TCP_NODELAY`, `SO_RCVTIMEO`/`SO_SNDTIMEO`, `EINTR`/`EAGAIN`-Schleifen in `recv`/`sendAll`, `shutdown(SHUT_WR)` vor `close`, stabiler Portbereich `41735-41750` für persistentes `localStorage`, Health-Check & Auto-Restart); `buildInlinedAppHTML(webRoot:)` für autarke Offline-Wiederherstellung ohne Loopback-Socket sowie HTML-Escaping im `errorGuardJS` ergänzt.
     - `platforms/ios/Runner/GameViewController.swift` & `platforms/macos/Runner/MainFlutterWindow.swift`: Unabhängiger `DispatchWorkItem`-Readiness-Watchdog, automatischer Inline-Fallback (`loadInlinedFallback`), `UIApplication.willEnterForegroundNotification`-Server-Wiederherstellung und `webViewWebContentProcessDidTerminate`-Auto-Reload integriert.
     - **Watchdog-/SIGKILL-Entkopplung (`GameViewController.swift`, `Info.plist`, `GenerationZukunft_iOS.xcodeproj`):** `WKWebView`-Initialisierung und Start von `LocalBundleHTTPServer` aus `viewDidLoad()`/`scene(_:willConnectTo:)` herausgenommen (`viewDidAppear` + Hintergrund-GCD-Queue), um Launch-Watchdog-Abbrüche (`0x8badf00d` / `SIGKILL`) auszuschließen; natives Lade-Overlay mit Retry-Button (`setupNativeOverlayUI`) gegen leere schwarze Bildschirme ergänzt; `didEnterBackgroundNotification`-Server-Stopp und Terminations-Zähler (`webContentTerminationCount`) gegen Endlos-Reloads eingebaut; `Info.plist` auf `$(MARKETING_VERSION)`/`$(CURRENT_PROJECT_VERSION)` umgestellt und `WebKit.framework` explizit gelinkt.
   - **Root-Wiederherstellung für GitHub-Reiter (`LICENSE.md`, `README.md`, `Protocoll.md`):**
@@ -119,76 +144,76 @@
 ## 2026-11-26
 
 ### GitHub-Commits (Chronologisch)
-- **`ca5f6e6`** *(build: update web production assets)* — Produktions-Web-Assets neu gebaut und im Repository aktualisiert.
-- **`9ad8d75`** *(chore(macos): improve launcher scripts and MIME support)* — macOS-Launcher-Skripte verbessert und MIME-Typ-Unterstützung für ausgelieferte Web-Assets erweitert.
-- **`15c5472`** *(fix(macos): ensure launcher script persists in foreground)* — `START_GAME_MAC.command` so umgebaut, dass der Server-Prozess aktiv im Vordergrund bleibt (kein sofortiges `[Prozess beendet]` mehr) und `npm install` automatisch bei fehlendem `vite` greift.
-- **`9ec6798`** *(chore: ignore Xcode workspace files)* — `.gitignore` erweitert, um flüchtige Xcode-Workspace- und User-Dateien (`xcuserdata/`, `project.xcworkspace/`) auszuschließen.
-- **`9a81b36`** *(ci: add GitHub Actions workflow for web and macOS)* — `.github/workflows/main.yml` für automatisches Linting, Web-Build und macOS-Xcode-Builds inklusive Artefakt-Upload eingerichtet.
-- **`761c136`** *(chore(build): update macOS launch scripts and project settings)* — Verzeichnisstruktur bereinigt/abgeflacht (Flutter/Assets/Root-Starter vereinheitlicht), Startskripte (`START_GAME_MAC.command`, `GenerationZukunft.app`) und Xcode-Projektkonfigurationen überarbeitet.
-- **`efea65b`** *(feat: implement local HTTP server for WKWebView)* — Lokalen Loopback-HTTP-Server in `BundleSchemeHandler.swift` für macOS und iOS eingeführt, um ES-Module, CSS und `localStorage` in `WKWebView` nativ zu laden; macOS-Entitlements (`Release.entitlements`), Window-Management und Plattform-Starter (`START_GAME_MAC.command`, `START_GAME_IOS.command`, `START_GAME_WINDOWS.bat`, `build_windows_portable.ps1`) angepasst.
+- **`ca5f6e6`** *(build: update web production assets)* - Produktions-Web-Assets neu gebaut und im Repository aktualisiert.
+- **`9ad8d75`** *(chore(macos): improve launcher scripts and MIME support)* - macOS-Launcher-Skripte verbessert und MIME-Typ-Unterstützung für ausgelieferte Web-Assets erweitert.
+- **`15c5472`** *(fix(macos): ensure launcher script persists in foreground)* - `START_GAME_MAC.command` so umgebaut, dass der Server-Prozess aktiv im Vordergrund bleibt (kein sofortiges `[Prozess beendet]` mehr) und `npm install` automatisch bei fehlendem `vite` greift.
+- **`9ec6798`** *(chore: ignore Xcode workspace files)* - `.gitignore` erweitert, um flüchtige Xcode-Workspace- und User-Dateien (`xcuserdata/`, `project.xcworkspace/`) auszuschließen.
+- **`9a81b36`** *(ci: add GitHub Actions workflow for web and macOS)* - `.github/workflows/main.yml` für automatisches Linting, Web-Build und macOS-Xcode-Builds inklusive Artefakt-Upload eingerichtet.
+- **`761c136`** *(chore(build): update macOS launch scripts and project settings)* - Verzeichnisstruktur bereinigt/abgeflacht (Flutter/Assets/Root-Starter vereinheitlicht), Startskripte (`START_GAME_MAC.command`, `GenerationZukunft.app`) und Xcode-Projektkonfigurationen überarbeitet.
+- **`efea65b`** *(feat: implement local HTTP server for WKWebView)* - Lokalen Loopback-HTTP-Server in `BundleSchemeHandler.swift` für macOS und iOS eingeführt, um ES-Module, CSS und `localStorage` in `WKWebView` nativ zu laden; macOS-Entitlements (`Release.entitlements`), Window-Management und Plattform-Starter (`START_GAME_MAC.command`, `START_GAME_IOS.command`, `START_GAME_WINDOWS.bat`, `build_windows_portable.ps1`) angepasst.
 
 ---
 
 ## 2026-11-25
 
 ### GitHub-Commits (Chronologisch)
-- **`393e83b`** *(docs: simplify graphic designer briefing)* — `graphic_designer_briefing.md` verschlankt und für Grafik-Zulieferungen klarer strukturiert.
-- **`5e2bc05`** *(fix 3,8)* — Anpassungen in `macos/Runner.xcodeproj/project.pbxproj` und `macos/Runner/Base.lproj/MainMenu.xib` für die macOS-Xcode-Kompatibilität.
-- **`09b46ae`** *(Update license from MIT to PolyForm Noncommercial 1.0.0)* — Lizenzwechsel von MIT auf **PolyForm Noncommercial 1.0.0**.
-- **`6e59e31`** *(Add LICENSE.md file)* — Lizenzdatei `LICENSE.md` hinzugefügt.
-- **`f990fcf`** *(Update LICENSE.md with new copyright notice)* — Copyright-Hinweis in `LICENSE.md` aktualisiert.
-- **`91faa82`** *(Update README with license and section heading changes)* — `README.md` an die neue Lizenz und aktualisierte Abschnittsüberschriften angepasst.
-- **`8edc93a`** *(Change commercial use contact email in README)* — Kontaktadresse für kommerzielle Anfragen in `README.md` aktualisiert.
+- **`393e83b`** *(docs: simplify graphic designer briefing)* - `graphic_designer_briefing.md` verschlankt und für Grafik-Zulieferungen klarer strukturiert.
+- **`5e2bc05`** *(fix 3,8)* - Anpassungen in `macos/Runner.xcodeproj/project.pbxproj` und `macos/Runner/Base.lproj/MainMenu.xib` für die macOS-Xcode-Kompatibilität.
+- **`09b46ae`** *(Update license from MIT to PolyForm Noncommercial 1.0.0)* - Lizenzwechsel von MIT auf **PolyForm Noncommercial 1.0.0**.
+- **`6e59e31`** *(Add LICENSE.md file)* - Lizenzdatei `LICENSE.md` hinzugefügt.
+- **`f990fcf`** *(Update LICENSE.md with new copyright notice)* - Copyright-Hinweis in `LICENSE.md` aktualisiert.
+- **`91faa82`** *(Update README with license and section heading changes)* - `README.md` an die neue Lizenz und aktualisierte Abschnittsüberschriften angepasst.
+- **`8edc93a`** *(Change commercial use contact email in README)* - Kontaktadresse für kommerzielle Anfragen in `README.md` aktualisiert.
 
 ---
 
 ## 2026-11-24
 
 ### GitHub-Commits (Chronologisch)
-- **`8786e52`** *(feat: add early log capture for webview2)* — Frühe Log-Erfassung (`__EARLY_LOGS__`) für die WebView-Diagnose integriert.
-- **`ff5095b`** *(bh)* — Aktualisierung von Xcode-Metadaten (`UserInterfaceState.xcuserstate` und `Runner-iOS.xcscheme`).
-- **`9f0c4eb`** *(unnötiger ballast)* — Nicht benötigte Screenshot-/Testdateien aus `WebBundle/assets/aistudio/` entfernt.
-- **`b36104a`** *(Remove synchronization note from README)* — Synchronisationshinweis aus `README.md` entfernt.
-- **`7dc5113`** *(refactor(windows): improve build automation and stability)* — Windows-Build-Skript und Desktop-Stabilität verbessert.
-- **`d7d6ba2`** *(refactor: simplify project and update assets)* — Projektstruktur vereinfacht und WebBundle-/Asset-Dateien aktualisiert.
-- **`f1a5073`** *(Update UserInterfaceState.xcuserstate)* — Xcode-Benutzeroberflächenstatus aktualisiert.
-- **`cece7a8`** *(Merge branch 'main' of https://github.com/Appligamer/rentenreform_game_JAG)* — Branch-Zusammenführung auf `main`.
-- **`0fc8008`** *(fix: update font loading and assets)* — Schriftarten-Laden und Asset-Referenzen korrigiert.
-- **`b98ad74`** *(Create UserInterfaceState.xcuserstate)* — Xcode-Workspace-Zustandsdatei angelegt.
-- **`7eb57e4`** *(chore: update gitignore and remove IDE user data)* — `.gitignore` gepflegt und IDE-Benutzerdaten entfernt.
-- **`eed16f6`** *(docs(windows): simplify portable build process)* — Dokumentation für den portablen Windows-Build vereinfacht.
-- **`ba35869`** *(chore: add favicon support and update build docs)* — Favicon-Unterstützung (`index.html`) und Build-Dokumentation ergänzt.
-- **`1d13bb9`** *(chore: add MIT license and improve build script)* — Lizenzdatei ergänzt und Build-Skript weiter verbessert.
+- **`8786e52`** *(feat: add early log capture for webview2)* - Frühe Log-Erfassung (`__EARLY_LOGS__`) für die WebView-Diagnose integriert.
+- **`ff5095b`** *(bh)* - Aktualisierung von Xcode-Metadaten (`UserInterfaceState.xcuserstate` und `Runner-iOS.xcscheme`).
+- **`9f0c4eb`** *(unnötiger ballast)* - Nicht benötigte Screenshot-/Testdateien aus `WebBundle/assets/aistudio/` entfernt.
+- **`b36104a`** *(Remove synchronization note from README)* - Synchronisationshinweis aus `README.md` entfernt.
+- **`7dc5113`** *(refactor(windows): improve build automation and stability)* - Windows-Build-Skript und Desktop-Stabilität verbessert.
+- **`d7d6ba2`** *(refactor: simplify project and update assets)* - Projektstruktur vereinfacht und WebBundle-/Asset-Dateien aktualisiert.
+- **`f1a5073`** *(Update UserInterfaceState.xcuserstate)* - Xcode-Benutzeroberflächenstatus aktualisiert.
+- **`cece7a8`** *(Merge branch 'main' of https://github.com/Appligamer/rentenreform_game_JAG)* - Branch-Zusammenführung auf `main`.
+- **`0fc8008`** *(fix: update font loading and assets)* - Schriftarten-Laden und Asset-Referenzen korrigiert.
+- **`b98ad74`** *(Create UserInterfaceState.xcuserstate)* - Xcode-Workspace-Zustandsdatei angelegt.
+- **`7eb57e4`** *(chore: update gitignore and remove IDE user data)* - `.gitignore` gepflegt und IDE-Benutzerdaten entfernt.
+- **`eed16f6`** *(docs(windows): simplify portable build process)* - Dokumentation für den portablen Windows-Build vereinfacht.
+- **`ba35869`** *(chore: add favicon support and update build docs)* - Favicon-Unterstützung (`index.html`) und Build-Dokumentation ergänzt.
+- **`1d13bb9`** *(chore: add MIT license and improve build script)* - Lizenzdatei ergänzt und Build-Skript weiter verbessert.
 
 ---
 
 ## 2026-11-20
 
 ### GitHub-Commits (Chronologisch)
-- **`6425e30`** *(feat: update simulation logic and card architecture)* — Simulationslogik (Rentenmathematik, Balance-Engine, Schwierigkeitsgrade) und Reformkarten-Architektur erweitert.
-- **`a473726`** *(Create launch.json)* — VS-Code-Startkonfiguration (`.vscode/launch.json`) erstellt.
-- **`b06fcf2`** *(feat(ios): initialize native iOS runner project)* — Natives iOS-Runner-Projekt (`ios/Runner.xcodeproj`, `GameViewController.swift`, `BundleSchemeHandler.swift`) initialisiert.
-- **`bf79056`** *(fix)* — Xcode-Workspace- und Scheme-Dateien für macOS korrigiert (`Runner.xcscheme`).
-- **`e1f6064`** *(build: update documentation and Windows configuration)* — Projektdokumentation und Windows-Konfiguration aktualisiert.
-- **`66f35c0`** *(Update UserInterfaceState.xcuserstate)* — Xcode-UI-Status aktualisiert.
-- **`845db69`** *(Update UserInterfaceState.xcuserstate)* — Xcode-UI-Status aktualisiert.
-- **`c984077`** *(feat(ios): implement SceneDelegate and add CORS support)* — `SceneDelegate.swift` für iOS-Lifecycle ergänzt und CORS-Header im Bundle-Handler implementiert.
-- **`6796c81`** *(Update UserInterfaceState.xcuserstate)* — Xcode-UI-Status aktualisiert.
+- **`6425e30`** *(feat: update simulation logic and card architecture)* - Simulationslogik (Rentenmathematik, Balance-Engine, Schwierigkeitsgrade) und Reformkarten-Architektur erweitert.
+- **`a473726`** *(Create launch.json)* - VS-Code-Startkonfiguration (`.vscode/launch.json`) erstellt.
+- **`b06fcf2`** *(feat(ios): initialize native iOS runner project)* - Natives iOS-Runner-Projekt (`ios/Runner.xcodeproj`, `GameViewController.swift`, `BundleSchemeHandler.swift`) initialisiert.
+- **`bf79056`** *(fix)* - Xcode-Workspace- und Scheme-Dateien für macOS korrigiert (`Runner.xcscheme`).
+- **`e1f6064`** *(build: update documentation and Windows configuration)* - Projektdokumentation und Windows-Konfiguration aktualisiert.
+- **`66f35c0`** *(Update UserInterfaceState.xcuserstate)* - Xcode-UI-Status aktualisiert.
+- **`845db69`** *(Update UserInterfaceState.xcuserstate)* - Xcode-UI-Status aktualisiert.
+- **`c984077`** *(feat(ios): implement SceneDelegate and add CORS support)* - `SceneDelegate.swift` für iOS-Lifecycle ergänzt und CORS-Header im Bundle-Handler implementiert.
+- **`6796c81`** *(Update UserInterfaceState.xcuserstate)* - Xcode-UI-Status aktualisiert.
 
 ---
 
 ## 2026-10-21
 
 ### GitHub-Commits (Chronologisch)
-- **`027e187`** *(feat: implement core game loop and UI styling)* — Kern-Spielschleife, Jahresdilemmata, Bürger-Lebenslauf und Apple-Dark-Mode-UI (`#000000` / `#161617`) umgesetzt.
-- **`29a14c5`** *(fix(macos): correct typo in MainMenu.xib)* — Tippfehler in `MainMenu.xib` behoben.
-- **`2beb734`** *(chore(macos): initialize main menu configuration)* — macOS-Hauptmenü (`MainMenu.xib`) initialisiert.
-- **`6c69ef0`** *(chore(macos): update MainMenu XIB configuration)* — macOS-`MainMenu.xib`-Konfiguration aktualisiert.
+- **`027e187`** *(feat: implement core game loop and UI styling)* - Kern-Spielschleife, Jahresdilemmata, Bürger-Lebenslauf und Apple-Dark-Mode-UI (`#000000` / `#161617`) umgesetzt.
+- **`29a14c5`** *(fix(macos): correct typo in MainMenu.xib)* - Tippfehler in `MainMenu.xib` behoben.
+- **`2beb734`** *(chore(macos): initialize main menu configuration)* - macOS-Hauptmenü (`MainMenu.xib`) initialisiert.
+- **`6c69ef0`** *(chore(macos): update MainMenu XIB configuration)* - macOS-`MainMenu.xib`-Konfiguration aktualisiert.
 
 ---
 
 ## 2026-10-20
 
 ### GitHub-Commits (Chronologisch)
-- **`8c906e8`** *(Initial commit)* — Erstes Initial-Commit des Repositories `rentenreform_game_JAG`.
-- **`86da6d3`** *(feat: initialize project structure for pension simulation)* — Grundstruktur des plattformübergreifenden Rentensimulations-Projekts (`pension_game_simulation`) mit Web-/TypeScript- und Flutter-/Desktop-Basis aufgebaut.
+- **`8c906e8`** *(Initial commit)* - Erstes Initial-Commit des Repositories `rentenreform_game_JAG`.
+- **`86da6d3`** *(feat: initialize project structure for pension simulation)* - Grundstruktur des plattformübergreifenden Rentensimulations-Projekts (`pension_game_simulation`) mit Web-/TypeScript- und Flutter-/Desktop-Basis aufgebaut.

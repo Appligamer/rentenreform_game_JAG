@@ -1,6 +1,6 @@
 import { AnnualDilemma } from '../types';
 
-export const ANNUAL_DILEMMAS: Record<number, AnnualDilemma> = {
+const ANNUAL_DILEMMAS: Record<number, AnnualDilemma> = {
   2026: {
     year: 2026,
     isMilestone: true,

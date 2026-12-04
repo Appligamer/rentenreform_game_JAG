@@ -64,7 +64,7 @@ export interface GameMetrics {
   difficulty: DifficultyLevel;
 }
 
-export interface DilemmaConsequences {
+interface DilemmaConsequences {
   contributionRateDelta?: number; // Strukturell wirksam über Folgejahre (abgeschwächt) + Soforteffekt
   pensionLevelDelta?: number;
   generationCapitalDeltaMrd?: number;

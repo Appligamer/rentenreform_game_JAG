@@ -36,6 +36,7 @@ echo Starte lokales Desktop-Fenster...
 set "PS_SCRIPT=%TEMP%\gz_launcher_%RANDOM%_%RANDOM%.ps1"
 > "%PS_SCRIPT%" echo $ErrorActionPreference = 'SilentlyContinue'
 >> "%PS_SCRIPT%" echo $root = [System.IO.Path]::GetFullPath($env:GZ_WEB_DIR)
+>> "%PS_SCRIPT%" echo $rootWithSep = $root.TrimEnd('\') + '\'
 >> "%PS_SCRIPT%" echo $listener = $null
 >> "%PS_SCRIPT%" echo $port = 41735
 >> "%PS_SCRIPT%" echo foreach ($p in 41735..41760) {
@@ -82,7 +83,7 @@ set "PS_SCRIPT=%TEMP%\gz_launcher_%RANDOM%_%RANDOM%.ps1"
 >> "%PS_SCRIPT%" echo       $rawPath = [Uri]::UnescapeDataString($ctx.Request.Url.AbsolutePath).TrimStart('/')
 >> "%PS_SCRIPT%" echo       if ([string]::IsNullOrEmpty($rawPath)) { $rawPath = 'index.html' }
 >> "%PS_SCRIPT%" echo       $candidate = [System.IO.Path]::GetFullPath((Join-Path $root ($rawPath -replace '/', '\')))
->> "%PS_SCRIPT%" echo       if (-not $candidate.StartsWith($root, [System.StringComparison]::OrdinalIgnoreCase) -or -not (Test-Path $candidate -PathType Leaf)) {
+>> "%PS_SCRIPT%" echo       if (-not ($candidate.Equals($root, [System.StringComparison]::OrdinalIgnoreCase) -or $candidate.StartsWith($rootWithSep, [System.StringComparison]::OrdinalIgnoreCase)) -or -not (Test-Path $candidate -PathType Leaf)) {
 >> "%PS_SCRIPT%" echo         if ($rawPath -like 'artworks/*' -or $rawPath -like 'assets/*') { $ctx.Response.StatusCode = 404; $ctx.Response.Close(); continue }
 >> "%PS_SCRIPT%" echo         $candidate = Join-Path $root 'index.html'
 >> "%PS_SCRIPT%" echo       }

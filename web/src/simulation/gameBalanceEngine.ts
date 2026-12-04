@@ -13,7 +13,7 @@ import {
 import { getDifficultyConfig } from './difficultyConfig';
 import { PensionMathEngine } from './pensionEngine';
 
-export interface TurnResolutionResult {
+interface TurnResolutionResult {
   nextMacro: MacroState;
   nextMetrics: GameMetrics;
   nextModifiers: PolicyModifiers;
@@ -34,7 +34,7 @@ export function createInitialMetrics(difficulty: DifficultyLevel): GameMetrics {
   };
 }
 
-export function evaluateGameStatus(
+function evaluateGameStatus(
   nextMacro: MacroState,
   nextMetrics: GameMetrics,
   difficulty: DifficultyLevel

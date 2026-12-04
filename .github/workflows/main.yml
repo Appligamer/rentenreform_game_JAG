@@ -28,10 +28,14 @@ jobs:
 
       - name: Validate macOS & iOS shell scripts
         run: |
-          bash -n launchers/START_GAME_MAC.command
-          bash -n launchers/START_GAME_IOS.command
-          bash -n launchers/run_game_mac.sh
-          bash -n launchers/GenerationZukunft.app/Contents/MacOS/GenerationZukunft
+          for script in \
+            launchers/START_GAME_MAC.command \
+            launchers/START_GAME_IOS.command \
+            launchers/run_game_mac.sh \
+            launchers/GenerationZukunft.app/Contents/MacOS/GenerationZukunft; do
+            bash -n "$script"
+            test -x "$script"
+          done
 
       - name: TypeScript lint check
         run: npm run lint

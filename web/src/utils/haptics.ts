@@ -1,5 +1,5 @@
 // Haptisches Feedback: Navigator Vibrate API (Web/Android) + Apple WKWebView Swift Bridge (iOS/iPadOS/macOS)
-export type HapticStyle =
+type HapticStyle =
   | 'selection'
   | 'light'
   | 'medium'

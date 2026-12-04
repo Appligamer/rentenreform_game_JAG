@@ -543,6 +543,8 @@ final class BundleSchemeHandler: NSObject, WKURLSchemeHandler {
       .replacingOccurrences(of: "&", with: "&amp;")
       .replacingOccurrences(of: "<", with: "&lt;")
       .replacingOccurrences(of: ">", with: "&gt;")
+      .replacingOccurrences(of: "\"", with: "&quot;")
+      .replacingOccurrences(of: "'", with: "&#39;")
     return """
     <!doctype html>
     <html lang="de">
@@ -587,7 +589,9 @@ final class BundleSchemeHandler: NSObject, WKURLSchemeHandler {
         return String(str)
           .replace(/&/g, '&amp;')
           .replace(/</g, '&lt;')
-          .replace(/>/g, '&gt;');
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
       }
       function showErr(msg) {
         var root = document.getElementById('root');

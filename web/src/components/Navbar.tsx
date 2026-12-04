@@ -292,24 +292,26 @@ export const Navbar: React.FC<NavbarProps> = ({
               </h3>
             </div>
             <p className="text-xs text-[#86868b] mb-4">
-              Team-Code eingeben oder Cmd/Ctrl+Shift+D drücken.
+              Team-Kürzel <code className="text-amber-300 font-mono">ECONOME2026</code> eingeben oder Cmd/Ctrl+Shift+D drücken.
             </p>
 
             <form onSubmit={handlePasscodeSubmit}>
               <label htmlFor="dev-passcode-input" className="sr-only">
-                Entwickler-Code
+                Entwickler-Kürzel
               </label>
               <input
                 id="dev-passcode-input"
-                type="password"
-                placeholder="Code eingeben (ECONOME2026)..."
+                type="text"
+                autoComplete="off"
+                spellCheck={false}
+                placeholder="Team-Kürzel eingeben..."
                 value={passcodeInput}
                 onChange={(e) => {
                   setPasscodeInput(e.target.value);
                   setPasscodeError(false);
                 }}
                 autoFocus
-                className="w-full px-3 py-2 text-xs font-mono bg-black rounded-lg border border-white/20 text-white placeholder-white/30 focus:outline-none focus:border-amber-400 mb-2"
+                className="w-full px-3 py-2 text-xs font-mono bg-black rounded-lg border border-white/20 text-white placeholder-white/40 focus:outline-none focus:border-amber-400 mb-2"
               />
               {passcodeError && (
                 <p role="alert" className="text-[11px] text-red-400 mb-3">

@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { DESIGNER_ASSET_SPECS } from '../data/designerSpecsData';
 import { HandDrawnFrame } from './HandDrawnFrame';
 import { Copy, Check, FileText } from 'lucide-react';
+import { copyTextToClipboard } from '../utils/clipboard';
 
 export const DesignerAssetExplorer: React.FC = () => {
   const [filter, setFilter] = useState<string>('all');
@@ -24,24 +25,7 @@ export const DesignerAssetExplorer: React.FC = () => {
 
   const copyToClipboard = async (text: string, id: string) => {
     setCopyError(null);
-    let ok = false;
-    try {
-      if (navigator.clipboard?.writeText) {
-        await navigator.clipboard.writeText(text);
-        ok = true;
-      } else {
-        const ta = document.createElement('textarea');
-        ta.value = text;
-        ta.style.position = 'fixed';
-        ta.style.opacity = '0';
-        document.body.appendChild(ta);
-        ta.select();
-        ok = document.execCommand('copy');
-        document.body.removeChild(ta);
-      }
-    } catch {
-      ok = false;
-    }
+    const ok = await copyTextToClipboard(text);
 
     if (resetTimerRef.current !== null) {
       window.clearTimeout(resetTimerRef.current);
@@ -81,7 +65,7 @@ export const DesignerAssetExplorer: React.FC = () => {
             type="button"
             onClick={() =>
               void copyToClipboard(
-                'Siehe artworks/README.md und graphic_designer_briefing.md im Projekt-Hauptordner.',
+                'Siehe artworks/README.md und docs/graphic_designer_briefing.md im Projekt-Hauptordner.',
                 'full_doc'
               )
             }

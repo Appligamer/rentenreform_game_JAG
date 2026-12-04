@@ -341,7 +341,7 @@ export const HandDrawnFrame: React.FC<HandDrawnFrameProps> = ({
               </p>
             </div>
 
-            <div className="flex items-center justify-between pt-2 border-t border-white/5 text-[10px] text-[#6e6e73] font-mono">
+            <div className="flex items-center justify-between pt-2 border-t border-white/5 text-[10px] text-[#8e8e93] font-mono">
               <span>Optional (Ersatzgrafik aktiv)</span>
               <span className="truncate max-w-[160px]">{normalizedKey.split('/').pop()}</span>
             </div>

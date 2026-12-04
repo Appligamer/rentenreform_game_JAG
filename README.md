@@ -63,10 +63,10 @@ Plattformübergreifendes Simulations- und Strategiespiel zur deutschen Rentenver
 
 
 <details open>
-<summary><strong>Aktueller Stand (2026-11-30) - Vollständiges Protokoll öffnen: <a href="Protocoll.md">Protocoll.md</a></strong></summary>
+<summary><strong>Aktueller Stand (2026-12-04) - Vollständiges Protokoll öffnen: <a href="Protocoll.md">Protocoll.md</a></strong></summary>
 
 - **macOS Boot-Fix, `econo=me`-Dock-Name & Icon:** `WKWebView`-Start auf `viewDidAppear()` + Hintergrund-Queue verlagert, sichtbare `#161617`-Lade-/Retry-Card, Offline-Inline-Fallback (`<script>` vor `</body>`), vollständige macOS-AppIcons (`16x16` bis `512x512@2x`), Dock-/App-Name `econo=me`, `WebKit.framework`-Link, ATS/LocalNetwork und JIT-Entitlements ergänzt.
-- **Interaktives Live-Tutorial:** Geführte, mit `motion` animierte Spotlight-Tour direkt über die gesamte Spielseite (`CampaignHud`, 4 Vitalwert-Ringe, Dilemma, Reformkarten, Prognose-Chart) mit nahtlosem Ausblenden beim Start in Runde 1 (`2026`).
+- **Interaktives Live-Tutorial:** Geführte, mit `motion` animierte Spotlight-Tour direkt über die gesamte Spielseite (`CampaignHud`, 4 Vitalwert-Ringe, Dilemma, Reformkarten, Prognose-Chart) mit sanftem Ausblenden beim Start in Runde 1 (`2026`).
 - **Xcode-Projekte strikt getrennt:** `GenerationZukunft_macOS.xcodeproj` (macOS-only, Schema `Runner`) und `GenerationZukunft_iOS.xcodeproj` (iOS & iPadOS 15.0+, Schema `GenerationZukunft_iOS`).
 - **iPhone-11- & Watchdog-/SIGKILL-Fix:** `WKWebView`-Start und `LocalBundleHTTPServer` auf `viewDidAppear` + Hintergrund-GCD-Queue verlagert; natives Lade-/Retry-Overlay, ATS-Ausnahmen, `es2020`/`safari15`-Build-Target, gehärteter Socket-Server und Offline-Inline-Fallback integriert.
 - **Root-Dateien:** `LICENSE.md` (PolyForm Noncommercial License 1.0.0), `README.md` und `Protocoll.md` direkt im Hauptverzeichnis.
@@ -96,7 +96,7 @@ Das Skript **`scripts\build_windows_portable.ps1`** automatisiert jeden Release-
 - Liest die Versionsnummer automatisch aus `package.json` (und baut bei installiertem `node_modules` automatisch neu via `npm run build`, sonst über das aktuelle `WebBundle`).
 - Bettet das komplette Spiel, das mehrstufige App-Icon (`platforms\windows\runner\resources\app_icon.ico`, `16x16` bis `256x256`, inkl. `favicon.ico` für die Windows-Taskleiste), das Windows-Manifest und die Produkt-Metadaten in **eine einzige autarke `GenerationZukunft.exe`** ein.
 - **Signiert automatisch (SHA-256 Authenticode):**
-  1. Wenn du ein offizielles Code-Signing-Zertifikat besitzt (`code-signing.pfx` im Hauptordner/in `scripts\`, per `-PfxPath`, oder installiert im Windows-Zertifikatsspeicher), signiert das Skript automatisch damit inkl. Timestamp (`http://timestamp.digicert.com`).
+  1. Wenn du ein offizielles Code-Signing-Zertifikat besitzt (`code-signing.pfx` im Hauptordner/in `scripts\`, per `-PfxPath`, oder installiert im Windows-Zertifikatsspeicher), signiert das Skript automatisch damit inkl. Timestamp (`https://timestamp.digicert.com`).
   2. Falls (noch) kein offizielles Zertifikat vorhanden ist, erstellt und nutzt das Skript automatisch ein lokales Code-Signing-Zertifikat (`CN=Jacob Glathe (Generation Zukunft Local)`) für deinen PC.
 
 #### Ausführung in Windows PowerShell:
@@ -105,9 +105,9 @@ cd "$HOME\rentenreform_game_JAG"
 powershell -ExecutionPolicy Bypass -File scripts\build_windows_portable.ps1
 ```
 
-*(Mit eigenem offiziellen Zertifikat:)*
+*(Mit eigenem offiziellen Zertifikat - Passwortabfrage erfolgt sicher interaktiv:)*
 ```powershell
-powershell -ExecutionPolicy Bypass -File scripts\build_windows_portable.ps1 -PfxPath "C:\Pfad\mein_cert.pfx" -PfxPassword "DEIN_PASSWORT"
+powershell -ExecutionPolicy Bypass -File scripts\build_windows_portable.ps1 -PfxPath "C:\Pfad\mein_cert.pfx"
 ```
 
 #### Ergebnis im Ordner `dist_windows\`:

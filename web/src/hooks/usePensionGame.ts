@@ -1,4 +1,4 @@
-import { useState, useCallback, useRef } from 'react';
+import { useState, useCallback, useRef, useEffect } from 'react';
 import {
   DecisionCard,
   DifficultyLevel,
@@ -37,13 +37,24 @@ export function usePensionGame() {
   const [toasts, setToasts] = useState<ToastNotice[]>([]);
 
   const toastIdRef = useRef(1);
+  const toastTimersRef = useRef<Set<number>>(new Set());
+
+  useEffect(() => {
+    const timers = toastTimersRef.current;
+    return () => {
+      timers.forEach((timerId) => window.clearTimeout(timerId));
+      timers.clear();
+    };
+  }, []);
 
   const pushToast = useCallback((message: string, type: ToastNotice['type'] = 'info') => {
     const id = toastIdRef.current++;
     setToasts((prev) => [...prev.slice(-2), { id, message, type }]);
-    window.setTimeout(() => {
+    const timerId = window.setTimeout(() => {
+      toastTimersRef.current.delete(timerId);
       setToasts((prev) => prev.filter((t) => t.id !== id));
     }, 4200);
+    toastTimersRef.current.add(timerId);
   }, []);
 
   const dismissToast = useCallback((id: number) => {
