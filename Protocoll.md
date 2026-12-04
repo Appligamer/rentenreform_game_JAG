@@ -28,6 +28,10 @@
 - **Flutter-Parität & Controller-Extraktion (`platforms/flutter/`):**
   - `pubspec.yaml` von ungenutzten Abhängigkeiten (`cupertino_icons`, `fl_chart`, `provider`, `intl`) bereinigt; `score_history.dart` um sequenzielle Schreibqueue für `scores.json` ergänzt.
   - Simulationszustand & Balance-Logik in `lib/simulation/game_board_controller.dart` ausgelagert, Schwellwerte/Marktboost an `web/src/simulation/gameBalanceEngine.ts` angeglichen, `mounted`-Guard in `game_board_screen.dart` ergänzt und starres `childAspectRatio: 0.90` durch flexibles Row-Layout ersetzt.
+- **Nachbesserung aus Abschluss-Audit & WebBundle-Sync:**
+  - `platforms/flutter/lib/simulation/game_board_controller.dart` & `platforms/flutter/lib/ui/screens/game_board_screen.dart`: Manuellen Slider-Zusatzkredit (`_manualExtraCredit`, `sliderExtraCredit` auf `[0.0, 30.0]` geclampt) sauber vom Karten-Bonus (`_cardExtraCredit`) getrennt, um `Slider`-Range-Assertions zu verhindern; vorzeitige Doppel-Addition von `card.deltaGenerationFundMrd` auf `_state.generationCapitalFund` in `playCard()` entfernt (Parität mit `web/src/simulation/gameBalanceEngine.ts`).
+  - `web/src/App.tsx`: Ungenutzten Default-Import `React` entfernt (`tsc --noEmit --noUnusedLocals --noUnusedParameters` fehlerfrei).
+  - Web-Production-Build (`npm run build`) ausgeführt und `web/dist/` bitgleich (`diff -qr` Exit `0`) nach `platforms/macos/Runner/WebBundle` und `platforms/ios/Runner/WebBundle` synchronisiert.
 
 ---
 

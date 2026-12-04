@@ -36,7 +36,8 @@ class GameBoardController extends ChangeNotifier {
   GameStatus _status = GameStatus.playing;
   String? _statusMessage;
 
-  double _extraCredit = 0.0;
+  double _manualExtraCredit = 0.0;
+  double _cardExtraCredit = 0.0;
   double _retirementAgeShift = 0.0;
   double _structuralContributionDelta = 0.0;
   double _structuralPensionLevelDelta = 0.0;
@@ -64,7 +65,8 @@ class GameBoardController extends ChangeNotifier {
   int get score => _score;
   GameStatus get status => _status;
   String? get statusMessage => _statusMessage;
-  double get extraCredit => _extraCredit;
+  double get extraCredit => _manualExtraCredit + _cardExtraCredit;
+  double get sliderExtraCredit => _manualExtraCredit.clamp(0.0, 30.0);
   bool get forceHaltelinie => _forceHaltelinie;
 
   void initCampaign(DifficultyLevel level) {
@@ -83,7 +85,8 @@ class GameBoardController extends ChangeNotifier {
     _score = 100;
     _status = GameStatus.playing;
     _statusMessage = null;
-    _extraCredit = 0.0;
+    _manualExtraCredit = 0.0;
+    _cardExtraCredit = 0.0;
     _retirementAgeShift = 0.0;
     _structuralContributionDelta = 0.0;
     _structuralPensionLevelDelta = 0.0;
@@ -104,7 +107,7 @@ class GameBoardController extends ChangeNotifier {
 
   void setExtraCredit(double value) {
     if (_status != GameStatus.playing) return;
-    _extraCredit = value;
+    _manualExtraCredit = value.clamp(0.0, 30.0);
     notifyListeners();
   }
 
@@ -146,7 +149,7 @@ class GameBoardController extends ChangeNotifier {
 
     final nextState = PensionEngine.stepNextYear(
       current: _state,
-      extraCapitalCredit: _extraCredit,
+      extraCapitalCredit: extraCredit,
       marketReturnOverride: marketReturn,
       loanInterestRatePercent: cfg.loanInterestRate,
       extraRetirementAgeMonths: _retirementAgeShift,
@@ -200,7 +203,8 @@ class GameBoardController extends ChangeNotifier {
         .round();
     _score += addedScore;
 
-    _extraCredit = 0.0;
+    _manualExtraCredit = 0.0;
+    _cardExtraCredit = 0.0;
     _oneTimeFederalSubsidyDelta = 0.0;
     if (_marketBoostYearsRemaining > 0) {
       _marketBoostYearsRemaining -= 1;
@@ -253,7 +257,7 @@ class GameBoardController extends ChangeNotifier {
     _playedCardIds.add(card.id);
     _politicalCapital = max(0, _politicalCapital - card.politicalCapitalCost);
     _score += 85;
-    _extraCredit += card.deltaGenerationFundMrd;
+    _cardExtraCredit += card.deltaGenerationFundMrd;
     _retirementAgeShift += card.deltaRetirementAge;
     _structuralContributionDelta = double.parse(
       (_structuralContributionDelta + card.deltaContributionRate)
@@ -275,15 +279,6 @@ class GameBoardController extends ChangeNotifier {
       _marketBoostYearsRemaining =
           max(_marketBoostYearsRemaining, card.marketBoostYears);
       _marketBoostPercent = max(_marketBoostPercent, card.marketBoostPercent);
-    }
-
-    if (card.deltaGenerationFundMrd > 0) {
-      _state = _state.copyWith(
-        generationCapitalFund: double.parse(
-          (_state.generationCapitalFund + card.deltaGenerationFundMrd)
-              .toStringAsFixed(1),
-        ),
-      );
     }
 
     notifyListeners();

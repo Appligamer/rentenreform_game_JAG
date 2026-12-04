@@ -397,7 +397,7 @@ class _GameBoardScreenState extends State<GameBoardScreen> {
             style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600),
           ),
           Slider(
-            value: _controller.extraCredit,
+            value: _controller.sliderExtraCredit.clamp(0.0, 30.0),
             min: 0,
             max: 30,
             divisions: 6,

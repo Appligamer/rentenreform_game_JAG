@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { usePensionGame } from './hooks/usePensionGame';
 import { getDifficultyConfig } from './simulation/difficultyConfig';
 import { calculateAwardTier } from './simulation/gameBalanceEngine';
