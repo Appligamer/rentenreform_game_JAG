@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite --port=3000 --host=0.0.0.0",
     "build": "vite build",
+    "build:sync": "bash scripts/build-web-and-sync.sh",
     "preview": "vite preview",
     "clean": "rm -rf web/dist",
     "lint": "tsc --noEmit"

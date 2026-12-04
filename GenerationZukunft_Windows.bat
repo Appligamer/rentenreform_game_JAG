@@ -3,30 +3,26 @@ setlocal enabledelayedexpansion
 cd /d "%~dp0"
 title econo=me - Generation Zukunft (Renten-Simulation)
 
-:: 1. Falls bereits nativ kompilierte Release-EXE existiert -> direkt starten
+:: 1. Falls bereits kompilierte Release-EXE existiert -> direkt starten
 if exist "GenerationZukunft.exe" (
     start "" "GenerationZukunft.exe"
     exit /b 0
 )
-if exist "dist_windows\GenerationZukunft.exe" (
-    start "" "dist_windows\GenerationZukunft.exe"
+if exist "dist\windows\GenerationZukunft.exe" (
+    start "" "dist\windows\GenerationZukunft.exe"
     exit /b 0
 )
-if exist "dist_windows\GenerationZukunft_Windows\GenerationZukunft.exe" (
-    start "" "dist_windows\GenerationZukunft_Windows\GenerationZukunft.exe"
-    exit /b 0
-)
-if exist "platforms\flutter\build\windows\x64\runner\Release\pension_game_simulation.exe" (
-    start "" "platforms\flutter\build\windows\x64\runner\Release\pension_game_simulation.exe"
+if exist "dist\windows\GenerationZukunft_Windows\GenerationZukunft.exe" (
+    start "" "dist\windows\GenerationZukunft_Windows\GenerationZukunft.exe"
     exit /b 0
 )
 
-:: 2. Offline Standalone-Modus ueber eingebettetes WebBundle (benoetigt KEIN Node.js oder Flutter)
+:: 2. Offline Standalone-Modus ueber eingebettetes WebBundle (benoetigt KEIN Node.js)
 set "WEB_DIR="
 if exist "WebBundle\index.html" set "WEB_DIR=%CD%\WebBundle"
 if not defined WEB_DIR if exist "web\dist\index.html" set "WEB_DIR=%CD%\web\dist"
-if not defined WEB_DIR if exist "platforms\macos\Runner\WebBundle\index.html" set "WEB_DIR=%CD%\platforms\macos\Runner\WebBundle"
-if not defined WEB_DIR if exist "platforms\ios\Runner\WebBundle\index.html" set "WEB_DIR=%CD%\platforms\ios\Runner\WebBundle"
+if not defined WEB_DIR if exist "targets\macos\Resources\WebBundle\index.html" set "WEB_DIR=%CD%\targets\macos\Resources\WebBundle"
+if not defined WEB_DIR if exist "targets\ios\Resources\WebBundle\index.html" set "WEB_DIR=%CD%\targets\ios\Resources\WebBundle"
 
 if not defined WEB_DIR goto :try_dev
 
@@ -107,15 +103,6 @@ start "" /min powershell -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden 
 exit /b 0
 
 :try_dev
-:: 3. Entwickler-Modus (Flutter oder Node.js)
-where flutter >nul 2>nul
-if %errorlevel% equ 0 if exist "platforms\flutter\pubspec.yaml" (
-    pushd platforms\flutter
-    flutter run -d windows
-    popd
-    exit /b 0
-)
-
 where npm >nul 2>nul
 if %errorlevel% equ 0 if exist "package.json" (
     if not exist "node_modules\.bin\vite.cmd" (
@@ -128,7 +115,7 @@ if %errorlevel% equ 0 if exist "package.json" (
     exit /b 0
 )
 
-echo [FEHLER] Weder Release-EXE, WebBundle noch Flutter/Node gefunden.
-echo Tipp: Fuehre auf Windows .\scripts\build_windows_portable.ps1 aus, um GenerationZukunft.exe zu erzeugen.
+echo [FEHLER] Weder Release-EXE, WebBundle noch Node.js gefunden.
+echo Tipp: Fuehre auf Windows .\scripts\windows\build_windows_exe.ps1 aus, um GenerationZukunft.exe zu erzeugen.
 pause
 exit /b 1

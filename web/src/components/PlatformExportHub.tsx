@@ -33,8 +33,8 @@ export const PlatformExportHub: React.FC = () => {
     }
   };
 
-  const macCommand = `./launchers/START_GAME_MAC.command`;
-  const winCommand = `powershell -ExecutionPolicy Bypass -File scripts\\build_windows_portable.ps1`;
+  const macCommand = `./scripts/macos/start_dev_mac.command`;
+  const winCommand = `powershell -ExecutionPolicy Bypass -File scripts\\windows\\build_windows_exe.ps1`;
   const fullGitSyncCmd = `cd ~ && rm -rf rentenreform_game_JAG && git clone https://github.com/Appligamer/rentenreform_game_JAG.git rentenreform_game_JAG && cd rentenreform_game_JAG && (open GenerationZukunft_macOS.xcodeproj 2>/dev/null || open .)`;
 
   return (
@@ -64,7 +64,7 @@ export const PlatformExportHub: React.FC = () => {
                 <div>
                   <h3 className="text-base font-bold text-white">Apple macOS Starter</h3>
                   <span className="text-xs text-amber-400 font-mono">
-                    START_GAME_MAC.command &amp; .app
+                    start_dev_mac.command &amp; native .app
                   </span>
                 </div>
               </div>
@@ -74,7 +74,8 @@ export const PlatformExportHub: React.FC = () => {
             </div>
 
             <p className="text-xs text-[#86868b] leading-relaxed mb-4">
-              Startet über <code className="text-white font-mono text-[11px]">GenerationZukunft_macOS.xcodeproj</code> oder das enthaltene Offline-WebBundle im Desktop-Fenster.
+              Startet über <code className="text-white font-mono text-[11px]">GenerationZukunft_macOS.xcodeproj</code>,{' '}
+              <code className="text-white font-mono text-[11px]">dist/macos/GenerationZukunft.app</code> oder das enthaltene Offline-WebBundle im Desktop-Fenster.
             </p>
 
             <div className="p-3.5 rounded-xl bg-black border border-white/10 font-mono text-xs text-amber-400 mb-4 flex items-center justify-between">
@@ -100,8 +101,8 @@ export const PlatformExportHub: React.FC = () => {
           </div>
 
           <ul className="text-[11px] text-[#8e8e93] list-disc list-inside space-y-1">
-            <li>Doppelklick auf <strong className="text-white">launchers/START_GAME_MAC.command</strong> im Finder.</li>
-            <li>Alternativ: <strong className="text-white">launchers/GenerationZukunft.app</strong> direkt starten.</li>
+            <li>Doppelklick auf <strong className="text-white">scripts/macos/start_dev_mac.command</strong> im Finder.</li>
+            <li>Natives Universal-Bundle bauen: <strong className="text-white">bash scripts/macos/build_macos_app.sh</strong>.</li>
           </ul>
         </div>
 
@@ -126,7 +127,7 @@ export const PlatformExportHub: React.FC = () => {
 
             <p className="text-xs text-[#86868b] leading-relaxed mb-4">
               Erzeugt mit Windows-Bordmitteln die eigenständige{' '}
-              <code className="text-white font-mono text-[11px]">dist_windows\GenerationZukunft.exe</code>{' '}
+              <code className="text-white font-mono text-[11px]">dist\windows\GenerationZukunft.exe</code>{' '}
               oder startet direkt per{' '}
               <code className="text-white font-mono text-[11px]">GenerationZukunft_Windows.bat</code>.
             </p>
@@ -209,14 +210,20 @@ export const PlatformExportHub: React.FC = () => {
 |-- GenerationZukunft_Windows.bat        # Windows 1-Klick-Starter
 |-- GenerationZukunft_macOS.xcodeproj    # Apple macOS Xcode Projekt
 |-- GenerationZukunft_iOS.xcodeproj      # Apple iOS Xcode Projekt
-|-- launchers/
-|   |-- START_GAME_MAC.command           # Apple macOS 1-Klick-Starter
-|   |-- START_GAME_IOS.command           # Apple iOS Simulator Starter
-|   \\-- GenerationZukunft.app            # macOS App-Bundle
-|-- scripts/build_windows_portable.ps1   # Erzeugt Windows-EXE & ZIP
+|-- targets/
+|   |-- apple-shared/                    # WKWebView HTTP-Loopback & Haptics
+|   |-- macos/                           # Natives AppKit-Fenster & WebBundle
+|   |-- ios/                             # Natives UIKit-Target & WebBundle
+|   \\-- windows/                         # C#-EXE-Host, Manifest & App-Icon
+|-- scripts/
+|   |-- build-web-and-sync.sh            # Web-Build + Bit-Paritaet macOS/iOS
+|   |-- macos/build_macos_app.sh         # Erzeugt dist/macos/GenerationZukunft.app
+|   |-- macos/start_dev_mac.command      # Apple macOS 1-Klick-Starter
+|   |-- ios/start_simulator_ios.command  # Apple iOS Simulator Starter
+|   \\-- windows/build_windows_exe.ps1    # Erzeugt dist/windows/GenerationZukunft.exe
 |-- web/src/                             # TypeScript / React Simulation & UI
 |-- artworks/                            # Optionale Artworks
-|-- platforms/                           # Native macOS & iOS Runner + WebBundle
+|-- archive/flutter_prototype/           # Archivierter Flutter-/C++-Prototyp
 \\-- docs/graphic_designer_briefing.md    # Grafik-Briefing`}
         </pre>
       </div>

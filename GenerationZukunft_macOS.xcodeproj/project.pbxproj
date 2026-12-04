@@ -7,19 +7,18 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		335B24FC2FF7D7FE00323100 /* MainFlutterWindow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 335B24FB2FF7D7FE00323100 /* MainFlutterWindow.swift */; };
+		335B24FC2FF7D7FE00323100 /* MainWindowController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 335B24FB2FF7D7FE00323100 /* MainWindowController.swift */; };
 		335B24FE2FF7D7FE00323100 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 335B24FD2FF7D7FE00323100 /* AppDelegate.swift */; };
 		335B25002FF7D7FE00323100 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 335B24FF2FF7D7FE00323100 /* Assets.xcassets */; };
 		335B25032FF7D7FE00323100 /* MainMenu.xib in Resources */ = {isa = PBXBuildFile; fileRef = 335B25012FF7D7FE00323100 /* MainMenu.xib */; };
-		33A11A122FF8000200123456 /* GeneratedPluginRegistrant.swift in Sources */ = {isa = PBXBuildFile; fileRef = 33A11A112FF8000200123456 /* GeneratedPluginRegistrant.swift */; };
 		440000012FF8000100123456 /* BundleSchemeHandler.swift in Sources */ = {isa = PBXBuildFile; fileRef = 440000032FF8000100123456 /* BundleSchemeHandler.swift */; };
 		440000022FF8000100123456 /* WebBundle in Resources */ = {isa = PBXBuildFile; fileRef = 440000042FF8000100123456 /* WebBundle */; };
 		440000062FF8000100123456 /* WebKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 440000072FF8000100123456 /* WebKit.framework */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
-		335B24F12FF7D7FE00323100 /* econo=me.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "econo=me.app"; sourceTree = BUILT_PRODUCTS_DIR; };
-		335B24FB2FF7D7FE00323100 /* MainFlutterWindow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainFlutterWindow.swift; sourceTree = "<group>"; };
+		335B24F12FF7D7FE00323100 /* GenerationZukunft.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = GenerationZukunft.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		335B24FB2FF7D7FE00323100 /* MainWindowController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainWindowController.swift; sourceTree = "<group>"; };
 		335B24FD2FF7D7FE00323100 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		335B24FF2FF7D7FE00323100 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		335B25022FF7D7FE00323100 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.xib; name = Base; path = Base.lproj/MainMenu.xib; sourceTree = "<group>"; };
@@ -30,9 +29,6 @@
 		33A11A042FF8000100123456 /* Debug.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Debug.xcconfig; sourceTree = "<group>"; };
 		33A11A052FF8000100123456 /* Release.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Release.xcconfig; sourceTree = "<group>"; };
 		33A11A062FF8000100123456 /* Warnings.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Warnings.xcconfig; sourceTree = "<group>"; };
-		33A11A112FF8000200123456 /* GeneratedPluginRegistrant.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GeneratedPluginRegistrant.swift; sourceTree = "<group>"; };
-		33A11A132FF8000200123456 /* Flutter-Debug.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = "Flutter-Debug.xcconfig"; sourceTree = "<group>"; };
-		33A11A142FF8000200123456 /* Flutter-Release.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = "Flutter-Release.xcconfig"; sourceTree = "<group>"; };
 		440000032FF8000100123456 /* BundleSchemeHandler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BundleSchemeHandler.swift; sourceTree = "<group>"; };
 		440000042FF8000100123456 /* WebBundle */ = {isa = PBXFileReference; lastKnownFileType = folder; path = WebBundle; sourceTree = "<group>"; };
 		440000072FF8000100123456 /* WebKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WebKit.framework; path = System/Library/Frameworks/WebKit.framework; sourceTree = SDKROOT; };
@@ -53,9 +49,8 @@
 		335B24EA2FF7D7FE00323100 = {
 			isa = PBXGroup;
 			children = (
-				335B24FA2FF7D7FE00323100 /* Runner */,
+				335B24FA2FF7D7FE00323100 /* macOS */,
 				440000052FF8000100123456 /* Shared */,
-				33A11A102FF8000200123456 /* Flutter */,
 				440000082FF8000100123456 /* Frameworks */,
 				335B24F22FF7D7FE00323100 /* Products */,
 			);
@@ -64,26 +59,50 @@
 		335B24F22FF7D7FE00323100 /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				335B24F12FF7D7FE00323100 /* econo=me.app */,
+				335B24F12FF7D7FE00323100 /* GenerationZukunft.app */,
 			);
 			name = Products;
 			sourceTree = "<group>";
 		};
-		335B24FA2FF7D7FE00323100 /* Runner */ = {
+		335B24FA2FF7D7FE00323100 /* macOS */ = {
+			isa = PBXGroup;
+			children = (
+				33A11A082FF8000100123456 /* App */,
+				33A11A092FF8000100123456 /* Resources */,
+				33A11A0A2FF8000100123456 /* Entitlements */,
+				33A11A072FF8000100123456 /* Configs */,
+			);
+			name = macOS;
+			path = targets/macos;
+			sourceTree = "<group>";
+		};
+		33A11A082FF8000100123456 /* App */ = {
 			isa = PBXGroup;
 			children = (
 				335B24FD2FF7D7FE00323100 /* AppDelegate.swift */,
-				335B24FB2FF7D7FE00323100 /* MainFlutterWindow.swift */,
+				335B24FB2FF7D7FE00323100 /* MainWindowController.swift */,
+				335B25012FF7D7FE00323100 /* MainMenu.xib */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		33A11A092FF8000100123456 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
 				335B24FF2FF7D7FE00323100 /* Assets.xcassets */,
 				440000042FF8000100123456 /* WebBundle */,
-				335B25012FF7D7FE00323100 /* MainMenu.xib */,
 				335B25042FF7D7FE00323100 /* Info.plist */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		33A11A0A2FF8000100123456 /* Entitlements */ = {
+			isa = PBXGroup;
+			children = (
 				33A11A012FF8000100123456 /* DebugProfile.entitlements */,
 				33A11A022FF8000100123456 /* Release.entitlements */,
-				33A11A072FF8000100123456 /* Configs */,
 			);
-			name = Runner;
-			path = platforms/macos/Runner;
+			path = Entitlements;
 			sourceTree = "<group>";
 		};
 		33A11A072FF8000100123456 /* Configs */ = {
@@ -97,24 +116,13 @@
 			path = Configs;
 			sourceTree = "<group>";
 		};
-		33A11A102FF8000200123456 /* Flutter */ = {
-			isa = PBXGroup;
-			children = (
-				33A11A112FF8000200123456 /* GeneratedPluginRegistrant.swift */,
-				33A11A132FF8000200123456 /* Flutter-Debug.xcconfig */,
-				33A11A142FF8000200123456 /* Flutter-Release.xcconfig */,
-			);
-			name = Flutter;
-			path = platforms/macos/Flutter;
-			sourceTree = "<group>";
-		};
 		440000052FF8000100123456 /* Shared */ = {
 			isa = PBXGroup;
 			children = (
 				440000032FF8000100123456 /* BundleSchemeHandler.swift */,
 			);
 			name = Shared;
-			path = platforms/shared;
+			path = targets/apple-shared;
 			sourceTree = "<group>";
 		};
 		440000082FF8000100123456 /* Frameworks */ = {
@@ -128,9 +136,9 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		335B24F02FF7D7FE00323100 /* Runner */ = {
+		335B24F02FF7D7FE00323100 /* GenerationZukunft_macOS */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = 335B25072FF7D7FE00323100 /* Build configuration list for PBXNativeTarget "Runner" */;
+			buildConfigurationList = 335B25072FF7D7FE00323100 /* Build configuration list for PBXNativeTarget "GenerationZukunft_macOS" */;
 			buildPhases = (
 				335B24ED2FF7D7FE00323100 /* Sources */,
 				335B24EE2FF7D7FE00323100 /* Frameworks */,
@@ -140,9 +148,9 @@
 			);
 			dependencies = (
 			);
-			name = Runner;
-			productName = Runner;
-			productReference = 335B24F12FF7D7FE00323100 /* econo=me.app */;
+			name = GenerationZukunft_macOS;
+			productName = GenerationZukunft;
+			productReference = 335B24F12FF7D7FE00323100 /* GenerationZukunft.app */;
 			productType = "com.apple.product-type.application";
 		};
 /* End PBXNativeTarget section */
@@ -174,7 +182,7 @@
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
-				335B24F02FF7D7FE00323100 /* Runner */,
+				335B24F02FF7D7FE00323100 /* GenerationZukunft_macOS */,
 			);
 		};
 /* End PBXProject section */
@@ -197,9 +205,8 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				335B24FC2FF7D7FE00323100 /* MainFlutterWindow.swift in Sources */,
+				335B24FC2FF7D7FE00323100 /* MainWindowController.swift in Sources */,
 				335B24FE2FF7D7FE00323100 /* AppDelegate.swift in Sources */,
-				33A11A122FF8000200123456 /* GeneratedPluginRegistrant.swift in Sources */,
 				440000012FF8000100123456 /* BundleSchemeHandler.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -225,7 +232,7 @@
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CLANG_ANALYZER_NONNULL = YES;
-				CODE_SIGN_ENTITLEMENTS = platforms/macos/Runner/DebugProfile.entitlements;
+				CODE_SIGN_ENTITLEMENTS = targets/macos/Entitlements/DebugProfile.entitlements;
 				CODE_SIGN_IDENTITY = "-";
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
@@ -243,11 +250,11 @@
 					"$(inherited)",
 				);
 				GENERATE_INFOPLIST_FILE = NO;
-				INFOPLIST_FILE = platforms/macos/Runner/Info.plist;
+				INFOPLIST_FILE = targets/macos/Resources/Info.plist;
 				MACOSX_DEPLOYMENT_TARGET = 12.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.appligamer.rentenreformGameJAG;
-				PRODUCT_MODULE_NAME = Runner;
-				PRODUCT_NAME = "econo=me";
+				PRODUCT_MODULE_NAME = GenerationZukunft_macOS;
+				PRODUCT_NAME = GenerationZukunft;
 				SDKROOT = macosx;
 				SUPPORTED_PLATFORMS = macosx;
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
@@ -263,7 +270,7 @@
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CLANG_ANALYZER_NONNULL = YES;
-				CODE_SIGN_ENTITLEMENTS = platforms/macos/Runner/Release.entitlements;
+				CODE_SIGN_ENTITLEMENTS = targets/macos/Entitlements/Release.entitlements;
 				CODE_SIGN_IDENTITY = "-";
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
@@ -275,11 +282,11 @@
 				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				GCC_NO_COMMON_BLOCKS = YES;
 				GENERATE_INFOPLIST_FILE = NO;
-				INFOPLIST_FILE = platforms/macos/Runner/Info.plist;
+				INFOPLIST_FILE = targets/macos/Resources/Info.plist;
 				MACOSX_DEPLOYMENT_TARGET = 12.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.appligamer.rentenreformGameJAG;
-				PRODUCT_MODULE_NAME = Runner;
-				PRODUCT_NAME = "econo=me";
+				PRODUCT_MODULE_NAME = GenerationZukunft_macOS;
+				PRODUCT_NAME = GenerationZukunft;
 				SDKROOT = macosx;
 				SUPPORTED_PLATFORMS = macosx;
 				SWIFT_COMPILATION_MODE = wholemodule;
@@ -340,7 +347,7 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		335B25072FF7D7FE00323100 /* Build configuration list for PBXNativeTarget "Runner" */ = {
+		335B25072FF7D7FE00323100 /* Build configuration list for PBXNativeTarget "GenerationZukunft_macOS" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				335B25052FF7D7FE00323100 /* Debug */,

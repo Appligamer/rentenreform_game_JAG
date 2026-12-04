@@ -1,0 +1,6 @@
+PRODUCT_NAME = GenerationZukunft
+PRODUCT_MODULE_NAME = GenerationZukunft_macOS
+PRODUCT_BUNDLE_IDENTIFIER = com.appligamer.rentenreformGameJAG
+PRODUCT_COPYRIGHT = Copyright (c) 2026 Jacob Glathe & Team. All rights reserved.
+MARKETING_VERSION = 1.0.0
+CURRENT_PROJECT_VERSION = 1

@@ -1,7 +1,6 @@
-# Einheitliche Zeilenenden & Schutz ausführbarer macOS-/Shell-Skripte
+# Einheitliche Zeilenenden & Schutz ausfuehrbarer macOS-/Shell-Skripte
 * text=auto
 *.command text eol=lf
 *.sh text eol=lf
-launchers/GenerationZukunft.app/Contents/MacOS/* text eol=lf
 *.bat text eol=crlf
 *.ps1 text eol=crlf

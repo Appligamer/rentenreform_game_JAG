@@ -43,25 +43,41 @@
 		550000302FF8000100123456 = {
 			isa = PBXGroup;
 			children = (
-				550000312FF8000100123456 /* Runner */,
+				550000312FF8000100123456 /* iOS */,
 				550000332FF8000100123456 /* Shared */,
 				550000342FF8000100123456 /* Frameworks */,
 				550000322FF8000100123456 /* Products */,
 			);
 			sourceTree = "<group>";
 		};
-		550000312FF8000100123456 /* Runner */ = {
+		550000312FF8000100123456 /* iOS */ = {
+			isa = PBXGroup;
+			children = (
+				550000352FF8000100123456 /* App */,
+				550000362FF8000100123456 /* Resources */,
+			);
+			name = iOS;
+			path = targets/ios;
+			sourceTree = "<group>";
+		};
+		550000352FF8000100123456 /* App */ = {
 			isa = PBXGroup;
 			children = (
 				550000102FF8000100123456 /* AppDelegate.swift */,
 				550000162FF8000100123456 /* SceneDelegate.swift */,
 				550000112FF8000100123456 /* GameViewController.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		550000362FF8000100123456 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
 				550000132FF8000100123456 /* Assets.xcassets */,
 				550000142FF8000100123456 /* WebBundle */,
 				550000152FF8000100123456 /* Info.plist */,
 			);
-			name = Runner;
-			path = platforms/ios/Runner;
+			path = Resources;
 			sourceTree = "<group>";
 		};
 		550000322FF8000100123456 /* Products */ = {
@@ -78,7 +94,7 @@
 				550000122FF8000100123456 /* BundleSchemeHandler.swift */,
 			);
 			name = Shared;
-			path = platforms/shared;
+			path = targets/apple-shared;
 			sourceTree = "<group>";
 		};
 		550000342FF8000100123456 /* Frameworks */ = {
@@ -184,7 +200,7 @@
 				ENABLE_TESTABILITY = YES;
 				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				GENERATE_INFOPLIST_FILE = NO;
-				INFOPLIST_FILE = platforms/ios/Runner/Info.plist;
+				INFOPLIST_FILE = targets/ios/Resources/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -216,7 +232,7 @@
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				GENERATE_INFOPLIST_FILE = NO;
-				INFOPLIST_FILE = platforms/ios/Runner/Info.plist;
+				INFOPLIST_FILE = targets/ios/Resources/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",

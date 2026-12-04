@@ -26,13 +26,13 @@ jobs:
       - name: Install dependencies
         run: npm install --no-audit --no-fund
 
-      - name: Validate macOS & iOS shell scripts
+      - name: Validate macOS, iOS & sync shell scripts
         run: |
           for script in \
-            launchers/START_GAME_MAC.command \
-            launchers/START_GAME_IOS.command \
-            launchers/run_game_mac.sh \
-            launchers/GenerationZukunft.app/Contents/MacOS/GenerationZukunft; do
+            scripts/build-web-and-sync.sh \
+            scripts/macos/build_macos_app.sh \
+            scripts/macos/start_dev_mac.command \
+            scripts/ios/start_simulator_ios.command; do
             bash -n "$script"
             test -x "$script"
           done
@@ -65,20 +65,24 @@ jobs:
           name: generation-zukunft-web-dist
           path: web/dist
 
-      - name: Sync WebBundle into macOS and iOS Runners
+      - name: Sync WebBundle into macOS and iOS Targets
         run: |
-          rm -rf platforms/macos/Runner/WebBundle platforms/ios/Runner/WebBundle
-          mkdir -p platforms/macos/Runner/WebBundle platforms/ios/Runner/WebBundle
-          cp -R web/dist/. platforms/macos/Runner/WebBundle/
-          cp -R web/dist/. platforms/ios/Runner/WebBundle/
+          rm -rf targets/macos/Resources/WebBundle targets/ios/Resources/WebBundle
+          mkdir -p targets/macos/Resources/WebBundle targets/ios/Resources/WebBundle
+          cp -R web/dist/. targets/macos/Resources/WebBundle/
+          cp -R web/dist/. targets/ios/Resources/WebBundle/
+          diff -qr web/dist targets/macos/Resources/WebBundle
+          diff -qr web/dist targets/ios/Resources/WebBundle
 
-      - name: Build macOS app with Xcode (macOS-only)
+      - name: Build macOS app with Xcode (Universal Binary)
         run: |
           xcodebuild \
             -project GenerationZukunft_macOS.xcodeproj \
-            -scheme Runner \
+            -scheme GenerationZukunft_macOS \
             -configuration Release \
             -derivedDataPath build/macos-derived \
+            ARCHS="arm64 x86_64" \
+            ONLY_ACTIVE_ARCH=NO \
             CODE_SIGN_IDENTITY="-" \
             CODE_SIGNING_REQUIRED=NO \
             CODE_SIGNING_ALLOWED=NO \
@@ -99,9 +103,9 @@ jobs:
 
       - name: Package macOS .app artifact
         run: |
-          APP_PATH="$(find build/macos-derived/Build/Products/Release -maxdepth 1 -name '*.app' | head -n 1)"
-          if [ -z "$APP_PATH" ] || [ ! -d "$APP_PATH" ]; then
-            echo "Error: Built macOS .app bundle not found."
+          APP_PATH="build/macos-derived/Build/Products/Release/GenerationZukunft.app"
+          if [ ! -d "$APP_PATH" ]; then
+            echo "Error: Built GenerationZukunft.app bundle not found."
             exit 1
           fi
           mkdir -p artifacts
@@ -132,13 +136,13 @@ jobs:
       - name: Build GenerationZukunft.exe
         shell: powershell
         run: |
-          .\scripts\build_windows_portable.ps1 -SkipSign
+          .\scripts\windows\build_windows_exe.ps1 -SkipSign
 
       - name: Upload Windows .exe & Portable ZIP
         uses: actions/upload-artifact@v4
         with:
           name: generation-zukunft-windows-exe
           path: |
-            dist_windows/GenerationZukunft.exe
-            dist_windows/GenerationZukunft_Windows_Portable.zip
+            dist/windows/GenerationZukunft.exe
+            dist/windows/GenerationZukunft_Windows_Portable.zip
           retention-days: 14
