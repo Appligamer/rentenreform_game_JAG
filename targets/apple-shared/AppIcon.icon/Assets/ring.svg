@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="ringGrad" x1="512" y1="206" x2="512" y2="818" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffb533"/>
+      <stop offset="100%" stop-color="#f08800"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#ringGrad)" fill-rule="evenodd" d="M512 206A306 306 0 1 0 512 818A306 306 0 1 0 512 206ZM512 297A215 215 0 1 1 512 727A215 215 0 1 1 512 297Z"/>
+</svg>

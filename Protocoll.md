@@ -6,6 +6,21 @@
 
 ---
 
+## 2026-12-07
+
+### Dynamische Apple-Farbsteuerung fuer macOS & iOS AppIcon (`AppIcon.icon`)
+- **Gemeinsames Icon-Composer-Bundle (`targets/apple-shared/AppIcon.icon`):**
+  - `targets/apple-shared/AppIcon.icon/icon.json` und vektorielle Vordergrund-Ebene `targets/apple-shared/AppIcon.icon/Assets/ring.svg` (ohne fest eingebrannte Squircle-Maske oder harte Schlagschatten) angelegt (`"supported-platforms": { "squares": "shared" }`, `"glass": true`, `"specular": true`, `"translucency"`, Obsidian-`fill` und `dark`-Spezialisierung).
+  - Ermoeglicht Apple Liquid Glass / dynamische Icon-Darstellung unter macOS und iOS fuer **Standard**, **Dunkel**, **Transparent (Clear)** sowie **Eingefaerbt (Tinted, z. B. Rot oder beliebige Nutzerfarben)**.
+- **Xcode-Integration & Bereinigung:**
+  - `GenerationZukunft_macOS.xcodeproj/project.pbxproj` und `GenerationZukunft_iOS.xcodeproj/project.pbxproj` mit `AppIcon.icon` (`lastKnownFileType = folder.iconcomposer.icon`) im `Shared`-Group-Verbund und der `Resources`-Build-Phase verdrahtet.
+  - `targets/macos/App/AppDelegate.swift`: Statische Laufzeit-Zuweisung `NSApp.applicationIconImage = icon` entfernt, damit macOS das dynamisch getoente/transparente Dock- und App-Switcher-Icon direkt ueber `CFBundleIconName = AppIcon` steuert.
+  - Kollidierende Legacy-`AppIcon.appiconset`-Ordner aus `targets/macos/Resources/Assets.xcassets/` und `targets/ios/Resources/Assets.xcassets/` entfernt, damit `actool` in Xcode 26 konfliktfrei `AppIcon.icon` inkl. Rueckwaertskompatibilitaet kompiliert.
+- **WebBundle-Sync & Verifikation:**
+  - `scripts/build-web-and-sync.sh`, `npm run lint` (`tsc --noEmit`), Vite-Production-Build, `diff -qr` (`web/dist`, `targets/macos/Resources/WebBundle`, `targets/ios/Resources/WebBundle`), JSON-/SVG-/XML-/Plist-/XIB-/PBXProj-Checks sowie `bash -n` geprueft (`xcodebuild`/`actool` mangels macOS-Umgebung lokal nicht ausfuehrbar, fuer macOS-Build/CI vorbereitet).
+
+---
+
 ## 2026-12-04
 
 ### Systematische Behebung aller Audit-Befunde (HOCH, MITTEL, NIEDRIG)

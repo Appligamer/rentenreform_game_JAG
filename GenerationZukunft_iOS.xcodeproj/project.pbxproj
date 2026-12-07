@@ -14,6 +14,7 @@
 		550000052FF8000100123456 /* WebBundle in Resources */ = {isa = PBXBuildFile; fileRef = 550000142FF8000100123456 /* WebBundle */; };
 		550000062FF8000100123456 /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 550000162FF8000100123456 /* SceneDelegate.swift */; };
 		550000072FF8000100123456 /* WebKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 550000172FF8000100123456 /* WebKit.framework */; };
+		550000082FF8000100123456 /* AppIcon.icon in Resources */ = {isa = PBXBuildFile; fileRef = 550000182FF8000100123456 /* AppIcon.icon */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -26,6 +27,7 @@
 		550000152FF8000100123456 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		550000162FF8000100123456 /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneDelegate.swift; sourceTree = "<group>"; };
 		550000172FF8000100123456 /* WebKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WebKit.framework; path = System/Library/Frameworks/WebKit.framework; sourceTree = SDKROOT; };
+		550000182FF8000100123456 /* AppIcon.icon */ = {isa = PBXFileReference; lastKnownFileType = folder.iconcomposer.icon; path = AppIcon.icon; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -92,6 +94,7 @@
 			isa = PBXGroup;
 			children = (
 				550000122FF8000100123456 /* BundleSchemeHandler.swift */,
+				550000182FF8000100123456 /* AppIcon.icon */,
 			);
 			name = Shared;
 			path = targets/apple-shared;
@@ -166,6 +169,7 @@
 			files = (
 				550000042FF8000100123456 /* Assets.xcassets in Resources */,
 				550000052FF8000100123456 /* WebBundle in Resources */,
+				550000082FF8000100123456 /* AppIcon.icon in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

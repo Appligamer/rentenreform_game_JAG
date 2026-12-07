@@ -14,6 +14,7 @@
 		440000012FF8000100123456 /* BundleSchemeHandler.swift in Sources */ = {isa = PBXBuildFile; fileRef = 440000032FF8000100123456 /* BundleSchemeHandler.swift */; };
 		440000022FF8000100123456 /* WebBundle in Resources */ = {isa = PBXBuildFile; fileRef = 440000042FF8000100123456 /* WebBundle */; };
 		440000062FF8000100123456 /* WebKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 440000072FF8000100123456 /* WebKit.framework */; };
+		4400000A2FF8000100123456 /* AppIcon.icon in Resources */ = {isa = PBXBuildFile; fileRef = 440000092FF8000100123456 /* AppIcon.icon */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -32,6 +33,7 @@
 		440000032FF8000100123456 /* BundleSchemeHandler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BundleSchemeHandler.swift; sourceTree = "<group>"; };
 		440000042FF8000100123456 /* WebBundle */ = {isa = PBXFileReference; lastKnownFileType = folder; path = WebBundle; sourceTree = "<group>"; };
 		440000072FF8000100123456 /* WebKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WebKit.framework; path = System/Library/Frameworks/WebKit.framework; sourceTree = SDKROOT; };
+		440000092FF8000100123456 /* AppIcon.icon */ = {isa = PBXFileReference; lastKnownFileType = folder.iconcomposer.icon; path = AppIcon.icon; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -120,6 +122,7 @@
 			isa = PBXGroup;
 			children = (
 				440000032FF8000100123456 /* BundleSchemeHandler.swift */,
+				440000092FF8000100123456 /* AppIcon.icon */,
 			);
 			name = Shared;
 			path = targets/apple-shared;
@@ -195,6 +198,7 @@
 				335B25002FF7D7FE00323100 /* Assets.xcassets in Resources */,
 				335B25032FF7D7FE00323100 /* MainMenu.xib in Resources */,
 				440000022FF8000100123456 /* WebBundle in Resources */,
+				4400000A2FF8000100123456 /* AppIcon.icon in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

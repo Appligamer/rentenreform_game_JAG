@@ -7,9 +7,6 @@ class AppDelegate: NSObject, NSApplicationDelegate {
   }
 
   func applicationDidFinishLaunching(_ notification: Notification) {
-    if let icon = NSImage(named: "AppIcon") ?? NSImage(named: NSImage.applicationIconName) {
-      NSApp.applicationIconImage = icon
-    }
     NSApp.activate(ignoringOtherApps: true)
     NSApp.windows.forEach { window in
       window.makeKeyAndOrderFront(nil)
