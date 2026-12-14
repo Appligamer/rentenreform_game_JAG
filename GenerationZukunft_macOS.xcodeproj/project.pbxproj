@@ -78,6 +78,17 @@
 			path = targets/macos;
 			sourceTree = "<group>";
 		};
+		33A11A072FF8000100123456 /* Configs */ = {
+			isa = PBXGroup;
+			children = (
+				33A11A032FF8000100123456 /* AppInfo.xcconfig */,
+				33A11A042FF8000100123456 /* Debug.xcconfig */,
+				33A11A052FF8000100123456 /* Release.xcconfig */,
+				33A11A062FF8000100123456 /* Warnings.xcconfig */,
+			);
+			path = Configs;
+			sourceTree = "<group>";
+		};
 		33A11A082FF8000100123456 /* App */ = {
 			isa = PBXGroup;
 			children = (
@@ -107,17 +118,6 @@
 			path = Entitlements;
 			sourceTree = "<group>";
 		};
-		33A11A072FF8000100123456 /* Configs */ = {
-			isa = PBXGroup;
-			children = (
-				33A11A032FF8000100123456 /* AppInfo.xcconfig */,
-				33A11A042FF8000100123456 /* Debug.xcconfig */,
-				33A11A052FF8000100123456 /* Release.xcconfig */,
-				33A11A062FF8000100123456 /* Warnings.xcconfig */,
-			);
-			path = Configs;
-			sourceTree = "<group>";
-		};
 		440000052FF8000100123456 /* Shared */ = {
 			isa = PBXGroup;
 			children = (
@@ -125,7 +125,7 @@
 				440000092FF8000100123456 /* AppIcon.icon */,
 			);
 			name = Shared;
-			path = targets/apple-shared;
+			path = "targets/apple-shared";
 			sourceTree = "<group>";
 		};
 		440000082FF8000100123456 /* Frameworks */ = {
@@ -255,6 +255,7 @@
 				);
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = targets/macos/Resources/Info.plist;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.educational-games";
 				MACOSX_DEPLOYMENT_TARGET = 12.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.appligamer.rentenreformGameJAG;
 				PRODUCT_MODULE_NAME = GenerationZukunft_macOS;
@@ -287,6 +288,7 @@
 				GCC_NO_COMMON_BLOCKS = YES;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = targets/macos/Resources/Info.plist;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.educational-games";
 				MACOSX_DEPLOYMENT_TARGET = 12.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.appligamer.rentenreformGameJAG;
 				PRODUCT_MODULE_NAME = GenerationZukunft_macOS;

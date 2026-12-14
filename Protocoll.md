@@ -182,7 +182,7 @@
 
 ### GitHub-Commits (Chronologisch)
 - **`393e83b`** *(docs: simplify graphic designer briefing)* - `graphic_designer_briefing.md` verschlankt und für Grafik-Zulieferungen klarer strukturiert.
-- **`5e2bc05`** *(fix 3,8)* - Anpassungen in `macos/Runner.xcodeproj/project.pbxproj` und `macos/Runner/Base.lproj/MainMenu.xib` für die macOS-Xcode-Kompatibilität.
+- **`5e2bc05`** *(fix 3,8)* - Anpassungen in `macos/Runner.xcodeproj/project.pbxproj` und `macos/Runner/Base.lproj/MainMenu.xib` für  die macOS-Xcode-Kompatibilität.
 - **`09b46ae`** *(Update license from MIT to PolyForm Noncommercial 1.0.0)* - Lizenzwechsel von MIT auf **PolyForm Noncommercial 1.0.0**.
 - **`6e59e31`** *(Add LICENSE.md file)* - Lizenzdatei `LICENSE.md` hinzugefügt.
 - **`f990fcf`** *(Update LICENSE.md with new copyright notice)* - Copyright-Hinweis in `LICENSE.md` aktualisiert.
