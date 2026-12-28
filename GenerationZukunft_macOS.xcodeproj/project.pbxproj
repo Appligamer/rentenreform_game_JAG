@@ -238,6 +238,7 @@
 				CLANG_ANALYZER_NONNULL = YES;
 				CODE_SIGN_ENTITLEMENTS = targets/macos/Entitlements/DebugProfile.entitlements;
 				CODE_SIGN_IDENTITY = "-";
+				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "-";
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
 				COPY_PHASE_STRIP = NO;
@@ -255,6 +256,7 @@
 				);
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = targets/macos/Resources/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = Econo;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.educational-games";
 				MACOSX_DEPLOYMENT_TARGET = 12.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.appligamer.rentenreformGameJAG;
@@ -277,6 +279,7 @@
 				CLANG_ANALYZER_NONNULL = YES;
 				CODE_SIGN_ENTITLEMENTS = targets/macos/Entitlements/Release.entitlements;
 				CODE_SIGN_IDENTITY = "-";
+				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "-";
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
 				COPY_PHASE_STRIP = NO;
@@ -288,6 +291,7 @@
 				GCC_NO_COMMON_BLOCKS = YES;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = targets/macos/Resources/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = Econo;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.educational-games";
 				MACOSX_DEPLOYMENT_TARGET = 12.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.appligamer.rentenreformGameJAG;
