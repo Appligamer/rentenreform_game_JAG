@@ -120,9 +120,12 @@ powershell -ExecutionPolicy Bypass -File scripts\windows\build_windows_exe.ps1 -
 ```
 
 #### Ergebnis im Ordner `dist\windows\`:
-- **`dist\windows\GenerationZukunft.exe`** -> Eine einzige, eigenständige `.exe`-Datei (mit App-Icon in Explorer & Taskleiste, ohne externe `.dll`-Ordner).
-- **`dist\windows\GenerationZukunft_Windows_Portable.zip`** -> Versandfertige ZIP-Datei (inkl. `GenerationZukunft_Windows.bat` und `WebBundle`).
-- **`dist\windows\GenerationZukunft_Windows_Setup.exe`** -> Optionaler Inno-Setup-Installer (sofern Inno Setup 6 installiert ist).
+- **`dist\windows\GenerationZukunft.exe`** -> Eine einzige, eigenständige `.exe`-Datei (mit App-Icon in Explorer & Taskleiste, `TcpListener`-Loopback-Server ohne Admin-Rechte, `--self-test`-geprüft).
+- **`dist\windows\GenerationZukunft_Windows_Portable.zip`** -> Versandfertige ZIP-Datei (inkl. `GenerationZukunft.exe`, `GenerationZukunft_Windows.bat` und `README_WINDOWS.txt`).
+- **`dist\windows\GenerationZukunft_Windows_Setup.exe`** -> Inno-Setup-Installer (automatisch in GitHub Releases bzw. lokal sofern Inno Setup 6 installiert ist).
+- **`dist\windows\SHA256SUMS.txt`** -> SHA-256-Prüfsummen aller erzeugten Windows-Artefakte.
+
+*(Für ein automatisches GitHub Release inkl. Windows-`.exe`, Installer, macOS-`.app.zip` und `SHA256SUMS.txt` genügt das Setzen und Pushen eines Versions-Tags wie `v1.1.0` — die Release-Notes liegen unter [`docs/RELEASE_NOTES_v1.1.0.md`](docs/RELEASE_NOTES_v1.1.0.md).)*
 
 ---
 
@@ -137,9 +140,9 @@ powershell -ExecutionPolicy Bypass -File scripts\windows\build_windows_exe.ps1 -
 ---
 
 ### Bei späteren Updates (Zukünftige Versionen bauen)
-1. Versionsnummer in `package.json` erhöhen (z. B. `"version": "1.1.0"`).
+1. Versionsnummer in `package.json`, `targets/macos/Configs/AppInfo.xcconfig` und `GenerationZukunft_iOS.xcodeproj/project.pbxproj` erhöhen (aktuell **`1.1.0`**).
 2. `npm run build:sync` ausführen (baut `web/dist` und spiegelt bitgleich in die macOS- und iOS-`WebBundle`-Ordner).
-3. `powershell -ExecutionPolicy Bypass -File scripts\windows\build_windows_exe.ps1` (Windows) bzw. `bash scripts/macos/build_macos_app.sh` (macOS) ausführen.
+3. `powershell -ExecutionPolicy Bypass -File scripts\windows\build_windows_exe.ps1` (Windows) bzw. `bash scripts/macos/build_macos_app.sh` (macOS) ausführen — oder ein Git-Tag `vX.Y.Z` pushen, damit GitHub Actions automatisch alle Artefakte baut und das Release veröffentlicht.
 
 ---
 

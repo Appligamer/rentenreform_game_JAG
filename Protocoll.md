@@ -55,6 +55,22 @@
 - **Dezimalkomma in `marketNote` (`web/src/simulation/gameBalanceEngine.ts`):** Rendite-Ausgabe in beiden `marketNote`-Strings auf deutsches Komma (`9,8 %`) umgestellt.
 - **WebBundle-Paritaet:** Production-Build per `npm run build:sync` nach `compile_applet`/`lint_applet` neu erzeugt, sodass `web/dist`, `targets/macos/Resources/WebBundle` und `targets/ios/Resources/WebBundle` wieder bitgleich sind.
 
+### Windows-EXE Perfektionierung & Release-Vorbereitung (`v1.1.0`)
+- **Windows-Host (`targets/windows/src/LauncherHost.cs`, strenges C# 5.0):**
+  - `HttpListener` durch `TcpListener(IPAddress.Loopback, 0)` mit `ThreadPool` und `Semaphore(16)` ersetzt (keine `http.sys`-Admin-/ACL-Fehler auf Schul- und Behoerden-PCs, keine Port-Engpaesse).
+  - HTTP-Parser mit Header-Limit (`65536` Bytes, `431`), Socket-Timeouts, `GET`/`HEAD`/`OPTIONS` (`405`), Traversal-Schutz (`400`), `X-Content-Type-Options: nosniff` und SPA-Fallback gehaertet.
+  - Atomares Entpacken in versionierte `AppFiles_<hash>`-Ordner (Staging `AppFiles_tmp_*` + Best-Effort-Bereinigung alter Ordner) gegen Virenscanner-Dateisperren.
+  - Chromium-/Edge-Handoff-Erkennung ueber Profil-`lockfile` verhindert vorzeitiges Beenden des lokalen Servers; Brave als dritter App-Browser ergaenzt; Fehlerprotokoll unter `%LOCALAPPDATA%\GenerationZukunft\startup.log`.
+  - Headless-Modus `--self-test` (mit optionalem `--self-test-report`) prueft das eingebettete `WebBundle`, `GET`/`HEAD`/`POST`/`404`/Path-Traversal und SPA-Fallback direkt auf der kompilierten `.exe`.
+- **Windows-Manifest, Builder & Batch-Starter (`targets/windows/resources/app.manifest`, `scripts/windows/build_windows_exe.ps1`, `GenerationZukunft_Windows.bat`):**
+  - `app.manifest`: `PerMonitorV2`-DPI-Awareness und `longPathAware` ergaenzt.
+  - `build_windows_exe.ps1` (`CRLF`): rekursives Kopieren von `assets/`, Vollstaendigkeitspruefung, UTF-8 ohne BOM fuer Manifest/`AssemblyInfo.cs`, `AssemblyInformationalVersion`, `/langversion:5`, `/utf8output`, PE-Header-Check (`MZ`), ehrliche Pruefung von `$sig.Status`, automatischer `--self-test`-Aufruf auf der finalen `.exe`, `README_WINDOWS.txt` im portablen ZIP, gehaertete Inno-Setup-Erkennung (inkl. Exit-Code-Check) sowie `SHA256SUMS.txt`.
+  - `GenerationZukunft_Windows.bat` (`CRLF`): fehlendes Quoting um `--user-data-dir` fuer Benutzerordner mit Leerzeichen behoben und Chromium-App-Flags angeglichen.
+- **Release-Automation & Versionierung (`v1.1.0`):**
+  - `.github/workflows/main.yml`: Tag-Trigger (`v*`), Inno-Setup-Bereitstellung, Artefakt-Verifikation inkl. `SHA256SUMS.txt` sowie automatischer `release`-Job (`softprops/action-gh-release@v2`, `permissions: contents: write`) fuer Windows-`.exe`, portables ZIP, Setup-EXE und macOS-`.app.zip`.
+  - Version einheitlich auf `1.1.0` (Build `2`) in `package.json`, `targets/macos/Configs/AppInfo.xcconfig` und `GenerationZukunft_iOS.xcodeproj/project.pbxproj` angehoben.
+  - Release Notes unter `docs/RELEASE_NOTES_v1.1.0.md` angelegt und `README.md` auf den automatisierten Release-Prozess aktualisiert.
+
 ---
 
 ## 2026-12-07

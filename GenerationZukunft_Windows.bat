@@ -63,7 +63,7 @@ set "PS_SCRIPT=%TEMP%\gz_launcher_%RANDOM%_%RANDOM%.ps1"
 >> "%PS_SCRIPT%" echo $browser = $browserCandidates ^| Where-Object { Test-Path $_ } ^| Select-Object -First 1
 >> "%PS_SCRIPT%" echo $proc = $null
 >> "%PS_SCRIPT%" echo if ($browser) {
->> "%PS_SCRIPT%" echo   $proc = Start-Process -FilePath $browser -ArgumentList "--app=$url", "--user-data-dir=$profileDir", '--window-size=1280,840', '--no-first-run' -PassThru
+>> "%PS_SCRIPT%" echo   $proc = Start-Process -FilePath $browser -ArgumentList "--app=$url", "`"--user-data-dir=$profileDir`"", '--window-size=1280,840', '--no-first-run', '--no-default-browser-check', '--disable-features=Translate' -PassThru
 >> "%PS_SCRIPT%" echo } else {
 >> "%PS_SCRIPT%" echo   Start-Process $url
 >> "%PS_SCRIPT%" echo }
