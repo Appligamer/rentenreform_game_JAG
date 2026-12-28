@@ -360,6 +360,7 @@ export const GameChallengeScreen: React.FC<GameChallengeScreenProps> = ({
         <InteractiveTutorialDock
           active={tutorialActive}
           stepIndex={tutorialStep}
+          targetYear={targetYear}
           onSelectStep={setTutorialStep}
           onNext={() =>
             setTutorialStep((prev) => Math.min(TUTORIAL_TOUR_STEPS.length - 1, prev + 1))

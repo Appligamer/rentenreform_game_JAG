@@ -45,9 +45,15 @@
   - `resolveTurn` / `evaluateGameStatus` werten `targetYear = 2026 + totalRounds` dynamisch aus; `CampaignHud`, `TrajectoryChart` (dynamische X-Achse & Ticks), `GameResultModal` und `WelcomeScreen` (inkl. optionaler Felder `totalRounds`/`targetYear` in `SavedRunScore`) zeigen Zieljahr und Rundenanzahl neben dem Score an.
   - `pensionEngine.ts` und `gameBalanceEngine.ts`: `2026-2045` bleibt unveraendert; ab `2046` stabilisiert sich der gesetzliche Nach-2039-Gleitpfad auf `47,1 %` (passend zum `retireeBaseline`-Erwartungswert), sodass auch 20- bis 40-Runden-Kampagnen ohne Dilemmata nach 2044 gewinnbar bleiben.
 - **Build & Abschluss-Diagnose:**
-  - `npm run build:sync` (`web/dist`: `index.html` 2,20 kB, CSS 60,91 kB, JS 806,73 kB) bitgleich nach `targets/macos/Resources/WebBundle` und `targets/ios/Resources/WebBundle` synchronisiert (`diff -qr` fehlerfrei).
+  - `npm run build:sync` (`web/dist`: `index.html` 2,20 kB, CSS 60,91 kB, JS 806,94 kB) bitgleich nach `targets/macos/Resources/WebBundle` und `targets/ios/Resources/WebBundle` synchronisiert (`diff -qr` fehlerfrei).
   - Simulationslauf verifiziert: `10` Runden (`2036`, `victory`, Score `1209`), `19` Runden (`2045`, `victory`, Score `2608`), `40` Runden (`2066`, `victory`, Score `7900`).
   - Vollstaendige Diagnose (Rechte, `bash -n`, CRLF/LF, `diff -qr`, `tsc --noEmit --noUnusedLocals --noUnusedParameters`, XML/Plist/JSON/XIB/Scheme, Unicode-/Security-Scans, `compile_applet` & `lint_applet`) ohne Fehler bestanden.
+
+### Nachbesserung aus erneuter Diagnose
+- **Skriptrechte & Zeilenumbrueche:** `chmod 755` (`+x`) fuer `scripts/build-web-and-sync.sh`, `scripts/macos/build_macos_app.sh`, `scripts/macos/start_dev_mac.command` und `scripts/ios/start_simulator_ios.command` wiederhergestellt; `GenerationZukunft_Windows.bat` (`125` CRLF) und `scripts/windows/build_windows_exe.ps1` (`308` CRLF) auf `CRLF` zurueckgesetzt.
+- **Dynamisches Zieljahr in Hinweistexten (`InteractiveTutorialDock.tsx`, `RulesMissionView.tsx`, `WelcomeScreen.tsx`, `GameChallengeScreen.tsx`, `App.tsx`):** Statische `2045`-Texte auf den eingestellten `targetYear`-Wert umgestellt.
+- **Dezimalkomma in `marketNote` (`web/src/simulation/gameBalanceEngine.ts`):** Rendite-Ausgabe in beiden `marketNote`-Strings auf deutsches Komma (`9,8 %`) umgestellt.
+- **WebBundle-Paritaet:** Production-Build per `npm run build:sync` nach `compile_applet`/`lint_applet` neu erzeugt, sodass `web/dist`, `targets/macos/Resources/WebBundle` und `targets/ios/Resources/WebBundle` wieder bitgleich sind.
 
 ---
 

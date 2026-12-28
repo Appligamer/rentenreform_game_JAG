@@ -283,17 +283,18 @@ export function resolveTurn(params: {
   const boostOverrodeShock =
     Boolean(shock) && modifiers.marketBoostYearsRemaining > 0 && marketReturn > (shock?.returnPercent ?? -Infinity);
 
+  const marketReturnText = marketReturn.toFixed(1).replace('.', ',');
   const feedback: TurnFeedback = {
     year: nextMacro.year,
     headline: option
       ? `${macro.year}: '${option.label}' beschlossen.`
       : `Haushaltsjahr ${nextMacro.year} fortgeschrieben.`,
     marketNote: boostOverrodeShock
-      ? `KI- & Tech-Boom federt '${shock!.label}' ab (angewandte Rendite ${marketReturn.toFixed(1)} %)`
+      ? `KI- & Tech-Boom federt '${shock!.label}' ab (angewandte Rendite ${marketReturnText} %)`
       : shock
       ? shock.label
       : modifiers.marketBoostYearsRemaining > 0
-      ? `KI- & Tech-Boom hebt Fondsrendite auf ${marketReturn.toFixed(1)} %`
+      ? `KI- & Tech-Boom hebt Fondsrendite auf ${marketReturnText} %`
       : undefined,
     severity,
   };

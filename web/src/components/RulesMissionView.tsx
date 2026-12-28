@@ -3,7 +3,11 @@ import { DIFFICULTY_CONFIGS } from '../simulation/difficultyConfig';
 import { DifficultyLevel } from '../types';
 import { AlertTriangle, Heart, ShieldCheck, Trophy, Zap } from 'lucide-react';
 
-export const RulesMissionView: React.FC = () => {
+interface RulesMissionViewProps {
+  targetYear?: number;
+}
+
+export const RulesMissionView: React.FC<RulesMissionViewProps> = ({ targetYear = 2045 }) => {
   const levels: DifficultyLevel[] = ['normal', 'hard', 'hardcore'];
 
   return (
@@ -18,7 +22,7 @@ export const RulesMissionView: React.FC = () => {
           Mission & Spielregeln: Generation Zukunft
         </h1>
         <p className="text-sm text-[#86868b] mt-1.5 leading-relaxed">
-          Steuere die deutsche Rentenversicherung von 2026 bis 2045 durch den Ruhestand der
+          Steuere die deutsche Rentenversicherung von 2026 bis {targetYear} durch den Ruhestand der
           Babyboomer-Jahrgänge. Halte Beitragssatz, Rentenniveau und Staatskasse im Gleichgewicht.
         </p>
       </div>
@@ -92,11 +96,11 @@ export const RulesMissionView: React.FC = () => {
       <section className="p-6 rounded-2xl apple-glass space-y-3">
         <h2 className="text-base font-bold text-white flex items-center gap-2">
           <Trophy className="w-4 h-4 text-amber-400" />
-          <span>Siegbedingung (Jahr 2045 erreichen)</span>
+          <span>Siegbedingung (Jahr {targetYear} erreichen)</span>
         </h2>
         <p className="text-xs text-[#86868b] leading-relaxed">
-          Wer das Jahr 2045 erreicht, meistert den demografischen Flaschenhals. Für die{' '}
-          <strong className="text-amber-400">Gold-Auszeichnung</strong> müssen bis 2045 ein
+          Wer das Jahr {targetYear} erreicht, meistert den demografischen Flaschenhals. Für die{' '}
+          <strong className="text-amber-400">Gold-Auszeichnung</strong> müssen bis {targetYear} ein
           Beitragssatz unter 21,2 %, ein Generationenkapital von über 180 Mrd. €, ein Rentenniveau
           von mind. 47,5 % und eine durchschnittliche Zufriedenheit ab 55 % erreicht werden.
         </p>

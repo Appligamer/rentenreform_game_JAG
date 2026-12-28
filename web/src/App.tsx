@@ -174,6 +174,7 @@ export default function App() {
         {showWelcome ? (
           <WelcomeScreen
             scores={scoreHistory}
+            targetYear={targetYear}
             onStartGame={handleStartFromWelcome}
             onStartTutorial={handleStartTutorial}
             onClearScores={handleClearScores}
@@ -218,7 +219,7 @@ export default function App() {
 
             {currentTab === 'citizen' && <CitizenSimulation macro={game.macro} />}
 
-            {currentTab === 'rules' && <RulesMissionView />}
+            {currentTab === 'rules' && <RulesMissionView targetYear={targetYear} />}
 
             {devMode && currentTab === 'briefing' && <DesignerAssetExplorer />}
 

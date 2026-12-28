@@ -75,6 +75,7 @@ export const TUTORIAL_TOUR_STEPS: TutorialTourStep[] = [
 interface InteractiveTutorialDockProps {
   active: boolean;
   stepIndex: number;
+  targetYear?: number;
   onSelectStep: (index: number) => void;
   onNext: () => void;
   onPrev: () => void;
@@ -87,12 +88,19 @@ const DOCK_FOCUS =
 export const InteractiveTutorialDock: React.FC<InteractiveTutorialDockProps> = ({
   active,
   stepIndex,
+  targetYear = 2045,
   onSelectStep,
   onNext,
   onPrev,
   onFinish,
 }) => {
-  const step = TUTORIAL_TOUR_STEPS[stepIndex] ?? TUTORIAL_TOUR_STEPS[0];
+  const rawStep = TUTORIAL_TOUR_STEPS[stepIndex] ?? TUTORIAL_TOUR_STEPS[0];
+  const yearText = String(targetYear);
+  const step: TutorialTourStep = {
+    ...rawStep,
+    headline: rawStep.headline.replace(/2045/g, yearText),
+    hint: rawStep.hint.replace(/2045/g, yearText),
+  };
   const isFirst = stepIndex === 0;
   const isLast = stepIndex === TUTORIAL_TOUR_STEPS.length - 1;
 

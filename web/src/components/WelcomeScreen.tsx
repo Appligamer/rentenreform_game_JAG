@@ -15,6 +15,7 @@ import { hapticEngine } from '../utils/haptics';
 
 interface WelcomeScreenProps {
   scores: SavedRunScore[];
+  targetYear?: number;
   onStartGame: () => void;
   onStartTutorial: () => void;
   onClearScores: () => void;
@@ -59,6 +60,7 @@ function getStatusText(entry: SavedRunScore): { label: string; colorClass: strin
 
 export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({
   scores,
+  targetYear = 2045,
   onStartGame,
   onStartTutorial,
   onClearScores,
@@ -84,7 +86,7 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({
 
           <p className="text-sm sm:text-base text-[#a1a1a6] max-w-2xl leading-relaxed">
             Steuere die deutsche Rentenversicherung von{' '}
-            <strong className="text-white">2026 bis 2045</strong>. Halte Beitragssatz, Rentenniveau
+            <strong className="text-white">2026 bis {targetYear}</strong>. Halte Beitragssatz, Rentenniveau
             und Rücklage im Gleichgewicht.
           </p>
         </div>
