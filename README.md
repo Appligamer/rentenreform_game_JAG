@@ -1,6 +1,6 @@
 # Generation Zukunft - Renten-Simulation (`econo=me`)
 
-Plattformübergreifendes Simulations- und Strategiespiel zur deutschen Rentenversicherung, dem **Rentenpaket II (Haltelinie 48 %)** und dem **Generationenkapital (Aktienrente)**, entwickelt von **Jacob Glathe & Team** für **macOS**, **iOS/iPadOS**, **Windows** und **Web**.
+Plattformübergreifendes Simulations- und Strategiespiel zur deutschen Rentenversicherung, dem **Rentenpaket II (Haltelinie 48 %)** und dem **Generationenkapital (Aktienrente)**, entwickelt von **Jacob Glathe & Team** für **macOS**, **iOS/iPadOS**, **Android**, **Windows** und **Web**.
 
 <p>
   <a href="Protocoll.md">
@@ -19,6 +19,10 @@ Plattformübergreifendes Simulations- und Strategiespiel zur deutschen Rentenver
   &nbsp;&nbsp;&nbsp;
   <a href="GenerationZukunft_iOS.xcodeproj">
     <img src="https://img.shields.io/badge/iOS_%26_iPadOS-Xcode-27272a?style=for-the-badge&labelColor=18181b&logo=apple&logoColor=ffffff" height="28" alt="iOS und iPadOS Xcode" />
+  </a>
+  &nbsp;&nbsp;&nbsp;
+  <a href="#android-apk-erstellen-android-60-15">
+    <img src="https://img.shields.io/badge/Android-APK_(API_23--35)-27272a?style=for-the-badge&labelColor=18181b&logo=android&logoColor=3ddc84" height="28" alt="Android APK Build" />
   </a>
   &nbsp;&nbsp;&nbsp;
   <a href="#windows-eine-versandfertige-signierte-exe-erstellen-schritt-für-schritt">
@@ -50,11 +54,12 @@ Plattformübergreifendes Simulations- und Strategiespiel zur deutschen Rentenver
 | **Lizenz** | [`LICENSE.md`](LICENSE.md) | **PolyForm Noncommercial 1.0.0** (nur nicht-kommerzielle Nutzung; Kontakt: `jcob.glathe@gmail.com`) |
 | **macOS App (Xcode)** | [`GenerationZukunft_macOS.xcodeproj`](GenerationZukunft_macOS.xcodeproj) | Natives AppKit-macOS-Projekt (Schema `GenerationZukunft_macOS`, macOS 12.0+, Team `Y4K9X2HCX2`) |
 | **iOS & iPadOS (Xcode)** | [`GenerationZukunft_iOS.xcodeproj`](GenerationZukunft_iOS.xcodeproj) | Natives UIKit-iPhone/iPad-Projekt (Schema `GenerationZukunft_iOS`, iOS 15.0+, `TARGETED_DEVICE_FAMILY = 1,2`) |
+| **Android APK (Gradle)** | [`targets/android/`](targets/android) & [`scripts/android/build_android_apk.sh`](scripts/android/build_android_apk.sh) | Natives Kotlin-WebView-Projekt (Android 6.0 bis 15 / API 23-35, `WebViewAssetLoader`, komplett offline) |
 | **Windows 1-Klick-Starter** | [`GenerationZukunft_Windows.bat`](GenerationZukunft_Windows.bat) | Direkter Windows-Starter (nutzt `dist\windows\GenerationZukunft.exe`, WebBundle oder Vite-Dev) |
 | **Windows .exe Builder** | [`scripts/windows/build_windows_exe.ps1`](scripts/windows/build_windows_exe.ps1) | Erzeugt autarke `dist/windows/GenerationZukunft.exe` aus [`targets/windows/`](targets/windows) |
 | **Web-Simulation** | [`web/src/`](web/src) | React + TypeScript + Tailwind Simulationskern (Web-Build nach [`web/dist/`](web/dist)) |
-| **Plattform-Targets** | [`targets/`](targets) | Native Targets: [`targets/apple-shared/`](targets/apple-shared), [`targets/macos/`](targets/macos), [`targets/ios/`](targets/ios), [`targets/windows/`](targets/windows) |
-| **Build- & Start-Skripte** | [`scripts/`](scripts) | `build-web-and-sync.sh`, `macos/build_macos_app.sh`, `macos/start_dev_mac.command`, `ios/start_simulator_ios.command`, `windows/build_windows_exe.ps1` |
+| **Plattform-Targets** | [`targets/`](targets) | Native Targets: [`targets/apple-shared/`](targets/apple-shared), [`targets/macos/`](targets/macos), [`targets/ios/`](targets/ios), [`targets/android/`](targets/android), [`targets/windows/`](targets/windows) |
+| **Build- & Start-Skripte** | [`scripts/`](scripts) | `build-web-and-sync.sh`, `macos/build_macos_app.sh`, `macos/start_dev_mac.command`, `ios/start_simulator_ios.command`, `android/build_android_apk.sh`, `windows/build_windows_exe.ps1` |
 | **Grafik & Artworks** | [`artworks/`](artworks) & [`docs/graphic_designer_briefing.md`](docs/graphic_designer_briefing.md) | Grafik-Slots (`HandDrawnFrame`) & Designer-Briefing |
 | **Archiv** | [`archive/flutter_prototype/`](archive/flutter_prototype) | Historischer Flutter-/C++-Desktop-Prototyp (nicht mehr aktiver Build-Pfad) |
 
@@ -63,11 +68,11 @@ Plattformübergreifendes Simulations- und Strategiespiel zur deutschen Rentenver
 ## Entwicklungsprotokoll (`Protocoll.md`)
 
 <details open>
-<summary><strong>Aktueller Stand (2026-12-04) - Vollständiges Protokoll öffnen: <a href="Protocoll.md">Protocoll.md</a></strong></summary>
+<summary><strong>Aktueller Stand (2026-12-28, Release v1.1.0) - Vollständiges Protokoll öffnen: <a href="Protocoll.md">Protocoll.md</a></strong></summary>
 
-- **Saubere Ziel-Ordnerstruktur & 4 klare Plattform-Artefakte (`targets/` & `scripts/`):** Historische `platforms/`-/`launchers/`-Ebenen abgelöst (`archive/flutter_prototype/`); saubere Trennung in `targets/macos/` (reine AppKit-App mit `MainWindow`, `NSToolbar`, `Cmd+R`/`Cmd+E`-Shortcuts & JSON-Export ohne Flutter-Abhängigkeit), `targets/ios/`, `targets/apple-shared/` und `targets/windows/` (`LauncherHost.cs` + `app.manifest` + `app_icon.ico`).
-- **Einheitliches Build- & Sync-Tooling:** `scripts/build-web-and-sync.sh` (auch `npm run build:sync`), `scripts/macos/build_macos_app.sh` (Universal Binary nach `dist/macos/GenerationZukunft.app`) und `scripts/windows/build_windows_exe.ps1` (nach `dist/windows/GenerationZukunft.exe`).
-- **Systematische Audit-Behebung & WebBundle-Parität:** Security-/Path-Härtung in Windows-, macOS- und iOS-Runnern, WCAG-AA-Kontrastanhebungen und bitgleiche Synchronität zwischen `web/dist/`, `targets/macos/Resources/WebBundle` und `targets/ios/Resources/WebBundle`.
+- **Einstellungsmenü, Runden-Rückmeldungs-Popup & variable Rundenzahl (10-40):** Dynamisches Zieljahr, Bevölkerungsreaktionen, konsistente `de-DE`-Formatierung und stabiler Nach-2039-Gleitpfad (`47,1 %` ab 2046).
+- **Natives Android-Target (`targets/android/`):** Offline-APK (`GenerationZukunft_Android.apk`) für **Android 6.0 bis 15 (API 23-35)** via `WebViewAssetLoader`, Adaptive + Legacy-PNG-Icons, Edge-to-Edge, Predictive Back, automatischem CI-Job und Release-Upload.
+- **Windows-EXE Perfektionierung & WebBundle-Parität:** `TcpListener`-Loopback-Server ohne Admin-Rechte, `--self-test`, `PerMonitorV2`-DPI-Awareness, `SHA256SUMS.txt`, `esbuild@^0.28.0`-Fix für `npm` sowie bitgleiche Synchronität zwischen `web/dist/`, macOS, iOS und Android (`npm run build:sync`).
 
 **[Komplette Historie ab 2026-10-20 in `Protocoll.md` lesen](Protocoll.md)**
 
@@ -94,6 +99,24 @@ Das Projekt enthält ein vorkompiliertes Offline-`WebBundle` und einen lokalen L
 4. **Schnellstart im Finder / Terminal:**
    - macOS Dev-/Offline-Starter: `scripts/macos/start_dev_mac.command`
    - iOS Simulator-Starter: `scripts/ios/start_simulator_ios.command`
+
+---
+
+## Android APK erstellen (Android 6.0-15)
+
+Das native Android-Projekt unter **`targets/android/`** (`com.appligamer.rentenreformgamejag`, `minSdk = 23`, `targetSdk = 35`) lädt das eingebettete `WebBundle` vollständig offline über Google **`WebViewAssetLoader`** (ohne `INTERNET`-Berechtigung, mit Adaptive Icon für Android 8+ / Monochrome für Android 13+, Legacy-PNG-Icons für Android 6-7.1, Edge-to-Edge-Insets und Predictive Back).
+
+1. **Automatisch per GitHub Actions (empfohlen):**
+   Beim Push eines Versions-Tags (`v*`) oder manuellem Start von **Actions -> Build Web, macOS, iOS, Android & Windows** wird `GenerationZukunft_Android.apk` automatisch gebaut und im Release veröffentlicht (inkl. `SHA256SUMS.txt`).
+   - Falls die GitHub-Secrets `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS` und `ANDROID_KEY_PASSWORD` gesetzt sind, wird mit dem Release-Keystore signiert; ansonsten entsteht eine direkt installierbare debug-signierte APK.
+2. **Lokal auf Linux/macOS (Java 17 + Android SDK + Gradle 8.9):**
+   ```bash
+   npm run build:sync
+   bash scripts/android/build_android_apk.sh
+   ```
+   Ergebnis: **`dist/android/GenerationZukunft_Android.apk`** und **`dist/android/SHA256SUMS.txt`** (optional `--debug` für einen Debug-Build).
+3. **Hinweis für ältere Android-Geräte (6.0-7.1):**
+   Sollte die vorinstallierte System-WebView zu alt für moderne JavaScript-Module sein, weist die App im Fehlerbildschirm direkt auf das Update von **Android System WebView / Chrome** im Play Store hin.
 
 ---
 
@@ -140,9 +163,9 @@ powershell -ExecutionPolicy Bypass -File scripts\windows\build_windows_exe.ps1 -
 ---
 
 ### Bei späteren Updates (Zukünftige Versionen bauen)
-1. Versionsnummer in `package.json`, `targets/macos/Configs/AppInfo.xcconfig` und `GenerationZukunft_iOS.xcodeproj/project.pbxproj` erhöhen (aktuell **`1.1.0`**).
-2. `npm run build:sync` ausführen (baut `web/dist` und spiegelt bitgleich in die macOS- und iOS-`WebBundle`-Ordner).
-3. `powershell -ExecutionPolicy Bypass -File scripts\windows\build_windows_exe.ps1` (Windows) bzw. `bash scripts/macos/build_macos_app.sh` (macOS) ausführen — oder ein Git-Tag `vX.Y.Z` pushen, damit GitHub Actions automatisch alle Artefakte baut und das Release veröffentlicht.
+1. Versionsnummer in `package.json`, `targets/macos/Configs/AppInfo.xcconfig`, `GenerationZukunft_iOS.xcodeproj/project.pbxproj` und `targets/android/app/build.gradle.kts` (`versionCode`) erhöhen (aktuell **`1.1.0`**).
+2. `npm run build:sync` ausführen (baut `web/dist` und spiegelt bitgleich in die macOS-, iOS- und Android-`WebBundle`-Ordner).
+3. `powershell -ExecutionPolicy Bypass -File scripts\windows\build_windows_exe.ps1` (Windows), `bash scripts/android/build_android_apk.sh` (Android) bzw. `bash scripts/macos/build_macos_app.sh` (macOS) ausführen — oder ein Git-Tag `vX.Y.Z` pushen, damit GitHub Actions automatisch alle Artefakte baut und das Release veröffentlicht.
 
 ---
 

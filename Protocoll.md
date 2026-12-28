@@ -72,6 +72,19 @@
   - Release Notes unter `docs/RELEASE_NOTES_v1.1.0.md` angelegt und `README.md` auf den automatisierten Release-Prozess aktualisiert.
 - **npm-`ERESOLVE`-Konflikt behoben (`package.json`):** `esbuild` von `^0.25.0` auf `^0.28.0` angehoben (passend zu `vite@8.4.6` und `tsx@4.23.16`), damit `npm install` unter Ubuntu und in GitHub Actions fehlerfrei durchlaeuft.
 
+### Natives Android-Target & APK-Release-Integration (`targets/android/`)
+- **Rueckwaertskompatibles Gradle/Kotlin-Projekt (`targets/android/`, ohne `web/src/`-Aenderungen):**
+  - `settings.gradle.kts`, `build.gradle.kts` (AGP `8.6.1`, Kotlin `1.9.24`), `gradle.properties`, `app/build.gradle.kts` (`com.appligamer.rentenreformgamejag`, `minSdk = 23` / Android 6.0 bis `targetSdk = 35` / Android 15, `compileSdk = 35`, `versionCode = 2`, `versionName` automatisch aus `package.json`, `buildConfig = true`, optionales Release-Keystore-Signing mit installierbarem Debug-Fallback) und `app/proguard-rules.pro`.
+  - `AndroidManifest.xml`: offline ohne `INTERNET`-Berechtigung, `enableOnBackInvokedCallback="true"`, `configChanges` fuer rotationsstabile Sitzungen und `allowBackup="true"`.
+  - `MainActivity.kt` & `activity_main.xml`: Google `WebViewAssetLoader` (`https://appassets.androidplatform.net/assets/web/index.html`), `#000000`-Dark-Mode, `WindowInsetsCompat`-Edge-to-Edge/Display-Cutout-Padding (`Build.VERSION.SDK_INT`-geschuetzt), `OnBackPressedCallback`, `shouldOverrideUrlLoading`-Fallback fuer API 23, exaktes/Subdomain-Matching fuer Google-Fonts-Offline-Stubs, `#root`-Bereitschaftspruefung inkl. Play-Store-Update-Hinweis fuer aeltere System-WebViews sowie `onRenderProcessGone`-Recovery.
+- **Icons fuer Android 6.0 bis 15 (`targets/android/app/src/main/res/`):**
+  - Adaptive Icon (`mipmap-anydpi-v26/`) und Monochrome Icon (`ic_launcher_monochrome.xml`) aus dem bestehenden `ring.svg`-Vektor abgeleitet; zusaetzlich 10 anti-aliased Legacy-PNG-Mipmaps (`mipmap-mdpi` bis `xxxhdpi`, quadratisch & rund) fuer Android 6.0-7.1 erzeugt.
+- **Sync, Build-Skript, CI/CD & Doku:**
+  - `scripts/build-web-and-sync.sh` spiegelt `web/dist/` zusaetzlich bitgleich nach `targets/android/app/src/main/assets/web/` inkl. `diff -qr`.
+  - `scripts/android/build_android_apk.sh` (`chmod 755`, `LF`) baut `dist/android/GenerationZukunft_Android.apk` samt `SHA256SUMS.txt`.
+  - `.github/workflows/main.yml`: Node `22` im `web`-Job, neuer `android`-Job (`ubuntu-latest`, Java 17, Android SDK, Gradle `8.9`, optionales Keystore-Secret) und Aufnahme von `GenerationZukunft_Android.apk` in den automatischen `release`-Job.
+  - `README.md` (Badges, Uebersichtstabelle, Stand `2026-12-28`, Android-Sektion) und `docs/RELEASE_NOTES_v1.1.0.md` aktualisiert.
+
 ---
 
 ## 2026-12-07

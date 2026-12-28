@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Generation Zukunft</string>
+    <string name="loading_status">Simulation wird vorbereitet...</string>
+    <string name="retry_label">Erneut laden</string>
+    <string name="webview_missing_error">Auf diesem Geraet fehlt eine kompatible Android System WebView. Bitte aktualisiere Android System WebView oder Chrome im Play Store.</string>
+</resources>

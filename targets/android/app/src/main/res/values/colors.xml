@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="gz_background">#000000</color>
+    <color name="gz_surface">#161617</color>
+    <color name="gz_amber">#F59E0B</color>
+    <color name="gz_text_primary">#F5F5F7</color>
+    <color name="gz_text_secondary">#86868B</color>
+</resources>
