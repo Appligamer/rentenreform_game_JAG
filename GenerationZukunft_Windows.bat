@@ -1,5 +1,5 @@
 @echo off
-setlocal enabledelayedexpansion
+setlocal
 cd /d "%~dp0"
 title econo=me - Generation Zukunft (Renten-Simulation)
 
@@ -76,11 +76,15 @@ set "PS_SCRIPT=%TEMP%\gz_launcher_%RANDOM%_%RANDOM%.ps1"
 >> "%PS_SCRIPT%" echo     try {
 >> "%PS_SCRIPT%" echo       $ctx = $pending.Result
 >> "%PS_SCRIPT%" echo       $pending = $listener.GetContextAsync()
+>> "%PS_SCRIPT%" echo       $method = $ctx.Request.HttpMethod.ToUpperInvariant()
+>> "%PS_SCRIPT%" echo       if ($method -ne 'GET' -and $method -ne 'HEAD') { $ctx.Response.StatusCode = 405; $ctx.Response.Close(); continue }
 >> "%PS_SCRIPT%" echo       $rawPath = [Uri]::UnescapeDataString($ctx.Request.Url.AbsolutePath).TrimStart('/')
+>> "%PS_SCRIPT%" echo       if ($rawPath.Contains('\') -or $rawPath.Contains([char]0)) { $ctx.Response.StatusCode = 400; $ctx.Response.Close(); continue }
 >> "%PS_SCRIPT%" echo       if ([string]::IsNullOrEmpty($rawPath)) { $rawPath = 'index.html' }
 >> "%PS_SCRIPT%" echo       $candidate = [System.IO.Path]::GetFullPath((Join-Path $root ($rawPath -replace '/', '\')))
 >> "%PS_SCRIPT%" echo       if (-not ($candidate.Equals($root, [System.StringComparison]::OrdinalIgnoreCase) -or $candidate.StartsWith($rootWithSep, [System.StringComparison]::OrdinalIgnoreCase)) -or -not (Test-Path $candidate -PathType Leaf)) {
->> "%PS_SCRIPT%" echo         if ($rawPath -like 'artworks/*' -or $rawPath -like 'assets/*') { $ctx.Response.StatusCode = 404; $ctx.Response.Close(); continue }
+>> "%PS_SCRIPT%" echo         $reqExt = [System.IO.Path]::GetExtension($rawPath)
+>> "%PS_SCRIPT%" echo         if ($rawPath -like 'artworks/*' -or $rawPath -like 'assets/*' -or -not [string]::IsNullOrEmpty($reqExt)) { $ctx.Response.StatusCode = 404; $ctx.Response.Close(); continue }
 >> "%PS_SCRIPT%" echo         $candidate = Join-Path $root 'index.html'
 >> "%PS_SCRIPT%" echo       }
 >> "%PS_SCRIPT%" echo       $ext = [System.IO.Path]::GetExtension($candidate).ToLower()
@@ -88,7 +92,7 @@ set "PS_SCRIPT=%TEMP%\gz_launcher_%RANDOM%_%RANDOM%.ps1"
 >> "%PS_SCRIPT%" echo       $ctx.Response.Headers['Cache-Control'] = 'no-cache'
 >> "%PS_SCRIPT%" echo       $bytes = [System.IO.File]::ReadAllBytes($candidate)
 >> "%PS_SCRIPT%" echo       $ctx.Response.ContentLength64 = $bytes.Length
->> "%PS_SCRIPT%" echo       $ctx.Response.OutputStream.Write($bytes, 0, $bytes.Length)
+>> "%PS_SCRIPT%" echo       if ($method -ne 'HEAD') { $ctx.Response.OutputStream.Write($bytes, 0, $bytes.Length) }
 >> "%PS_SCRIPT%" echo       $ctx.Response.Close()
 >> "%PS_SCRIPT%" echo     } catch {
 >> "%PS_SCRIPT%" echo       try { if ($ctx) { $ctx.Response.Abort() } } catch {}

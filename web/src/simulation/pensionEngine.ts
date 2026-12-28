@@ -5,10 +5,10 @@ import { GenerationCapitalEngine } from './generationCapitalEngine';
 /**
  * Kalibrierungsfaktoren für die Deutsche Rentenversicherung (2026):
  * - Erwerbstätige gesamt (45,5 Mio.) vs. beitragspflichtiges Entgeltvolumen (~84,6 % Anteil)
- * - Gesamtausgaben GRV inkl. KVdR, Reha und Hinterbliebenenrenten (~1,215x Standardrenten-Basis)
+ * - Gesamtausgaben GRV inkl. KVdR, Reha und Hinterbliebenenrenten (~1,1236x Standardrenten-Basis bei 42,52 EUR Rentenwert ab Juli 2026)
  * Damit startet 2026 exakt bei 18,6 % Beitragssatz und steigt ohne Reformen bis Mitte 2030er auf > 22,3 %.
  */
-const GRV_EXPENSE_CALIBRATION = 1.215;
+const GRV_EXPENSE_CALIBRATION = 1.1236;
 const EFFECTIVE_WAGE_SHARE = 0.846;
 
 export class PensionMathEngine {
@@ -23,7 +23,7 @@ export class PensionMathEngine {
       marketReturnPercent: 6.5,
       federalSubsidy: 112.0,
       averageGrossSalary: 45358,
-      currentPensionValue: 39.32,
+      currentPensionValue: 42.52,
       fundPayoutToGRV: 0.0,
     };
   }
@@ -34,7 +34,7 @@ export class PensionMathEngine {
       retirementShiftMonths: 0,
       structuralContributionDelta: 0,
       structuralPensionLevelDelta: 0,
-      recurringFederalSubsidyDeltaMrd: 0,
+      oneTimeFederalSubsidyStepMrd: 0,
       marketBoostYearsRemaining: 0,
       marketBoostPercent: 0,
       forceHaltelinie48: true,

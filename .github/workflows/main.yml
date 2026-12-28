@@ -52,7 +52,7 @@ jobs:
 
   apple:
     name: Apple macOS & iOS/iPadOS Xcode Builds
-    runs-on: macos-latest
+    runs-on: macos-26
     needs: web
 
     steps:

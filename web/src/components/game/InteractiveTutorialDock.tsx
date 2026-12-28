@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { AnimatePresence, MotionConfig, motion } from 'motion/react';
+import { AnimatePresence, motion } from 'motion/react';
 import {
   Activity,
   AlertTriangle,
@@ -123,9 +123,8 @@ export const InteractiveTutorialDock: React.FC<InteractiveTutorialDockProps> = (
   }, [active, isFirst, isLast, onFinish, onNext, onPrev]);
 
   return (
-    <MotionConfig reducedMotion="user">
-      <AnimatePresence>
-        {active && (
+    <AnimatePresence>
+      {active && (
           <motion.aside
             aria-label="Interaktives Spiel-Tutorial"
             initial={{ opacity: 0, y: 16 }}
@@ -260,6 +259,5 @@ export const InteractiveTutorialDock: React.FC<InteractiveTutorialDockProps> = (
           </motion.aside>
         )}
       </AnimatePresence>
-    </MotionConfig>
   );
 };

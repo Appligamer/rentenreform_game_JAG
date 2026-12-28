@@ -5,8 +5,8 @@ Erzeugt aus dem WebBundle eine signierte, eigenstaendige GenerationZukunft.exe, 
 param(
     [string]$PfxPath = "",
     [SecureString]$PfxSecurePassword = $null,
-    [string]$PfxPassword = "",
     [string]$CertThumbprint = "",
+    [switch]$CreateDevCert,
     [switch]$SkipSign
 )
 
@@ -55,24 +55,24 @@ if (-not (Test-Path (Join-Path $WebSource "index.html"))) {
     throw "Kein WebBundle gefunden. Bitte zuerst 'npm run build' ausfuehren."
 }
 
-$TargetWeb = Join-Path $BundleDir "WebBundle"
-$TargetAssets = Join-Path $TargetWeb "assets"
+$StagingWeb = Join-Path $OutDir "_web_staging"
+$TargetAssets = Join-Path $StagingWeb "assets"
 New-Item -ItemType Directory -Path $TargetAssets -Force | Out-Null
-Copy-Item -Path (Join-Path $WebSource "index.html") -Destination $TargetWeb -Force
+Copy-Item -Path (Join-Path $WebSource "index.html") -Destination $StagingWeb -Force
 $SourceAssets = Join-Path $WebSource "assets"
 if (Test-Path $SourceAssets) {
     Get-ChildItem -Path $SourceAssets -File | Copy-Item -Destination $TargetAssets -Force
 }
 $SourceArtworks = Join-Path $WebSource "artworks"
 if (Test-Path $SourceArtworks) {
-    Copy-Item -Path $SourceArtworks -Destination (Join-Path $TargetWeb "artworks") -Recurse -Force
+    Copy-Item -Path $SourceArtworks -Destination (Join-Path $StagingWeb "artworks") -Recurse -Force
 }
 if (Test-Path $ArtworksDir) {
     Get-ChildItem -Path $ArtworksDir -Recurse -File | Where-Object {
         $_.Extension -match '^\.(png|jpg|jpeg|webp|svg)$'
     } | ForEach-Object {
         $rel = $_.FullName.Substring($ArtworksDir.Length).TrimStart('\', '/')
-        $dest = Join-Path (Join-Path $TargetWeb "artworks") $rel
+        $dest = Join-Path (Join-Path $StagingWeb "artworks") $rel
         $destParent = Split-Path -Parent $dest
         if (-not (Test-Path $destParent)) { New-Item -ItemType Directory -Path $destParent -Force | Out-Null }
         Copy-Item -Path $_.FullName -Destination $dest -Force
@@ -101,12 +101,12 @@ if (-not (Test-Path $HostCsPath)) {
 Write-Host "[2/4] Kompiliere GenerationZukunft.exe v$AppVersion..." -ForegroundColor Cyan
 
 if (Test-Path $IconPath) {
-    Copy-Item -Path $IconPath -Destination (Join-Path $TargetWeb "favicon.ico") -Force
+    Copy-Item -Path $IconPath -Destination (Join-Path $StagingWeb "favicon.ico") -Force
 }
 
 $EmbeddedZip = Join-Path $OutDir "WebBundle.zip"
 if (Test-Path $EmbeddedZip) { Remove-Item -Force $EmbeddedZip }
-Compress-Archive -Path (Join-Path $TargetWeb "*") -DestinationPath $EmbeddedZip -Force
+Compress-Archive -Path (Join-Path $StagingWeb "*") -DestinationPath $EmbeddedZip -Force
 
 $ManifestPath = Join-Path $OutDir "app.manifest"
 if (Test-Path $ManifestTemplate) {
@@ -157,6 +157,7 @@ if ($LASTEXITCODE -ne 0 -or -not (Test-Path $SingleExePath)) {
     throw "Kompilierung von GenerationZukunft.exe fehlgeschlagen (Exit-Code $LASTEXITCODE)."
 }
 Remove-Item -Force $AssemblyInfoPath, $EmbeddedZip, $ManifestPath -ErrorAction SilentlyContinue
+if (Test-Path $StagingWeb) { Remove-Item -Recurse -Force $StagingWeb -ErrorAction SilentlyContinue }
 
 # 3. SHA-256 Code-Signatur (PFX / Zertifikatsspeicher / lokales Dev-Zertifikat)
 $SignMode = "NICHT_SIGNIERT"
@@ -177,14 +178,14 @@ function Invoke-SignExecutable {
         try {
             if ($PfxSecurePassword) {
                 $secPwd = $PfxSecurePassword
-            } elseif ($PfxPassword) {
-                Write-Warning "Hinweis: -PfxPassword als Klartext-Parameter ist unsicher; bevorzuge -PfxSecurePassword oder den interaktiven Prompt."
-                $secPwd = ConvertTo-SecureString $PfxPassword -AsPlainText -Force
-                $PfxPassword = $null
             } else {
                 $secPwd = Read-Host "PFX-Passwort eingeben" -AsSecureString
             }
-            $cert = New-Object System.Security.Cryptography.X509Certificates.X509Certificate2($PfxPath, $secPwd, [System.Security.Cryptography.X509Certificates.X509KeyStorageFlags]::Exportable)
+            $cert = New-Object System.Security.Cryptography.X509Certificates.X509Certificate2(
+                $PfxPath,
+                $secPwd,
+                [System.Security.Cryptography.X509Certificates.X509KeyStorageFlags]::DefaultKeySet
+            )
         } finally {
             if ($secPwd -and -not $PfxSecurePassword) { $secPwd.Dispose() }
         }
@@ -198,20 +199,31 @@ function Invoke-SignExecutable {
     }
 
     try {
-        if (-not $cert) {
+        if (-not $cert -and $CreateDevCert) {
             $isSelfSigned = $true
             $subject = "CN=Jacob Glathe (Generation Zukunft Local)"
             $cert = Get-ChildItem Cert:\CurrentUser\My -CodeSigningCert | Where-Object { $_.Subject -eq $subject } | Select-Object -First 1
             if (-not $cert) {
                 Write-Host "      Erstelle lokales Code-Signing-Zertifikat ($subject)..." -ForegroundColor DarkCyan
                 $cert = New-SelfSignedCertificate -Type CodeSigningCert -Subject $subject -CertStoreLocation "Cert:\CurrentUser\My" -NotAfter (Get-Date).AddYears(5)
+                $storeRoot = $null
+                $storePub = $null
                 try {
                     $storeRoot = New-Object System.Security.Cryptography.X509Certificates.X509Store("Root", "CurrentUser")
-                    $storeRoot.Open("ReadWrite"); $storeRoot.Add($cert); $storeRoot.Close()
+                    $storeRoot.Open("ReadWrite")
+                    $storeRoot.Add($cert)
                     $storePub = New-Object System.Security.Cryptography.X509Certificates.X509Store("TrustedPublisher", "CurrentUser")
-                    $storePub.Open("ReadWrite"); $storePub.Add($cert); $storePub.Close()
-                } catch {}
+                    $storePub.Open("ReadWrite")
+                    $storePub.Add($cert)
+                } catch {
+                    Write-Warning "Hinweis: Lokales Dev-Zertifikat konnte nicht in den Vertrauensspeicher importiert werden ($($_.Exception.Message))."
+                } finally {
+                    if ($storeRoot) { $storeRoot.Close(); $storeRoot.Dispose() }
+                    if ($storePub) { $storePub.Close(); $storePub.Dispose() }
+                }
             }
+        } elseif (-not $cert) {
+            Write-Host "      Kein Zertifikat angegeben (nutze -PfxPath, -CertThumbprint oder explizit -CreateDevCert)." -ForegroundColor DarkYellow
         }
 
         if ($cert) {

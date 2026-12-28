@@ -14,6 +14,8 @@ import AppKit
 final class LocalBundleHTTPServer {
   private let rootURL: URL
   private let lock = NSLock()
+  private let clientSemaphore = DispatchSemaphore(value: 16)
+  private let clientQueue = DispatchQueue(label: "de.generationzukunft.local-http", qos: .userInitiated, attributes: .concurrent)
   private var listenFD: Int32 = -1
   private var isRunning = false
   private(set) var port: UInt16 = 0
@@ -41,7 +43,7 @@ final class LocalBundleHTTPServer {
     guard FileManager.default.fileExists(atPath: indexURL.path) else {
       return nil
     }
-    self.rootURL = rootURL.standardizedFileURL
+    self.rootURL = rootURL.resolvingSymlinksInPath().standardizedFileURL
   }
 
   deinit {
@@ -173,8 +175,17 @@ final class LocalBundleHTTPServer {
         break
       }
 
-      DispatchQueue.global(qos: .userInitiated).async { [weak self] in
-        self?.handleClient(clientFD)
+      guard clientSemaphore.wait(timeout: .now() + .seconds(2)) == .success else {
+        Darwin.close(clientFD)
+        continue
+      }
+      clientQueue.async { [weak self] in
+        guard let self = self else {
+          Darwin.close(clientFD)
+          return
+        }
+        defer { self.clientSemaphore.signal() }
+        self.handleClient(clientFD)
       }
     }
   }
@@ -197,6 +208,7 @@ final class LocalBundleHTTPServer {
     var chunk = [UInt8](repeating: 0, count: 8192)
     let crlfEnd = Data([0x0D, 0x0A, 0x0D, 0x0A])
     let lfEnd = Data([0x0A, 0x0A])
+    var headerComplete = false
 
     while requestData.count < 65536 {
       let bytesRead = chunk.withUnsafeMutableBytes { rawBuf in
@@ -209,23 +221,39 @@ final class LocalBundleHTTPServer {
       if bytesRead == 0 { break }
       requestData.append(chunk, count: bytesRead)
       if requestData.range(of: crlfEnd) != nil || requestData.range(of: lfEnd) != nil {
+        headerComplete = true
         break
       }
     }
 
     guard !requestData.isEmpty else { return }
 
-    let raw = String(data: requestData, encoding: .utf8) ?? ""
+    if !headerComplete && requestData.count >= 65536 {
+      let tooLarge = Data("Request Header Fields Too Large".utf8)
+      sendResponse(statusCode: 431, statusText: "Request Header Fields Too Large", mimeType: "text/plain; charset=utf-8", body: tooLarge, headOnly: false, to: clientFD)
+      return
+    }
+
+    guard let raw = String(data: requestData, encoding: .utf8) else {
+      let badReq = Data("Bad Request".utf8)
+      sendResponse(statusCode: 400, statusText: "Bad Request", mimeType: "text/plain; charset=utf-8", body: badReq, headOnly: false, to: clientFD)
+      return
+    }
+
     let firstLine = raw.split(whereSeparator: { $0.isNewline }).first.map(String.init) ?? ""
     let parts = firstLine.split(separator: " ")
 
-    let method = parts.count >= 1 ? parts[0].uppercased() : "GET"
+    guard let methodPart = parts.first else {
+      let badReq = Data("Bad Request".utf8)
+      sendResponse(statusCode: 400, statusText: "Bad Request", mimeType: "text/plain; charset=utf-8", body: badReq, headOnly: false, to: clientFD)
+      return
+    }
+
+    let method = methodPart.uppercased()
     if method == "OPTIONS" {
       let optPayload = Data([
         "HTTP/1.1 204 No Content",
-        "Access-Control-Allow-Origin: *",
-        "Access-Control-Allow-Methods: GET, HEAD, OPTIONS",
-        "Access-Control-Allow-Headers: *",
+        "Allow: GET, HEAD, OPTIONS",
         "Connection: close",
         "",
         ""
@@ -234,10 +262,28 @@ final class LocalBundleHTTPServer {
       return
     }
 
+    guard method == "GET" || method == "HEAD" else {
+      let notAllowed = Data("Method Not Allowed".utf8)
+      sendResponse(statusCode: 405, statusText: "Method Not Allowed", mimeType: "text/plain; charset=utf-8", body: notAllowed, headOnly: false, to: clientFD)
+      return
+    }
+
     let rawTarget = parts.count >= 2 ? String(parts[1]) : "/"
     let noQuery = rawTarget.split(separator: "?", maxSplits: 1, omittingEmptySubsequences: false).first.map(String.init) ?? "/"
     let noHash = noQuery.split(separator: "#", maxSplits: 1, omittingEmptySubsequences: false).first.map(String.init) ?? "/"
-    var relativePath = noHash.removingPercentEncoding ?? noHash
+    guard let decodedPath = noHash.removingPercentEncoding else {
+      let badReq = Data("Bad Request".utf8)
+      sendResponse(statusCode: 400, statusText: "Bad Request", mimeType: "text/plain; charset=utf-8", body: badReq, headOnly: method == "HEAD", to: clientFD)
+      return
+    }
+
+    var relativePath = decodedPath
+    if relativePath.contains("\\") || relativePath.contains("\0") {
+      let badReq = Data("Bad Request".utf8)
+      sendResponse(statusCode: 400, statusText: "Bad Request", mimeType: "text/plain; charset=utf-8", body: badReq, headOnly: method == "HEAD", to: clientFD)
+      return
+    }
+
     while relativePath.hasPrefix("/") {
       relativePath.removeFirst()
     }
@@ -245,7 +291,7 @@ final class LocalBundleHTTPServer {
       relativePath = "index.html"
     }
 
-    let fileURL = rootURL.appendingPathComponent(relativePath).standardizedFileURL
+    let fileURL = rootURL.appendingPathComponent(relativePath).resolvingSymlinksInPath().standardizedFileURL
     let rootPath = rootURL.path
 
     var isDir: ObjCBool = false
@@ -259,6 +305,7 @@ final class LocalBundleHTTPServer {
     }
 
     if !relativePath.hasPrefix("artworks/"),
+       !relativePath.hasPrefix("assets/"),
        (relativePath as NSString).pathExtension.isEmpty,
        let indexData = try? Data(contentsOf: rootURL.appendingPathComponent("index.html")) {
       sendResponse(statusCode: 200, statusText: "OK", mimeType: "text/html; charset=utf-8", body: indexData, headOnly: method == "HEAD", to: clientFD)
@@ -277,20 +324,20 @@ final class LocalBundleHTTPServer {
     headOnly: Bool,
     to clientFD: Int32
   ) {
-    let header = [
+    var headers = [
       "HTTP/1.1 \(statusCode) \(statusText)",
       "Content-Type: \(mimeType)",
       "Content-Length: \(body.count)",
-      "Access-Control-Allow-Origin: *",
-      "Access-Control-Allow-Methods: GET, HEAD, OPTIONS",
-      "Access-Control-Allow-Headers: *",
       "Cache-Control: no-cache",
-      "Connection: close",
-      "",
-      ""
-    ].joined(separator: "\r\n")
+      "Connection: close"
+    ]
+    if statusCode == 405 {
+      headers.append("Allow: GET, HEAD, OPTIONS")
+    }
+    headers.append("")
+    headers.append("")
 
-    var payload = Data(header.utf8)
+    var payload = Data(headers.joined(separator: "\r\n").utf8)
     if !headOnly {
       payload.append(body)
     }
@@ -369,7 +416,7 @@ final class BundleSchemeHandler: NSObject, WKURLSchemeHandler {
 
     // Externe Google Fonts im Offline-Fallback entfernen, damit WebKit sofort rendert
     if let fontRegex = try? NSRegularExpression(
-      pattern: #"<link[^>]*fonts\.googleapis\.com[^>]*>"#,
+      pattern: #"<link[^>]*fonts\.(?:googleapis|gstatic)\.com[^>]*>"#,
       options: [.caseInsensitive]
     ) {
       let range = NSRange(html.startIndex..<html.endIndex, in: html)
@@ -452,9 +499,7 @@ final class BundleSchemeHandler: NSObject, WKURLSchemeHandler {
 
     if urlSchemeTask.request.httpMethod?.uppercased() == "OPTIONS" {
       let headers: [String: String] = [
-        "Access-Control-Allow-Origin": "*",
-        "Access-Control-Allow-Methods": "GET, HEAD, OPTIONS",
-        "Access-Control-Allow-Headers": "*"
+        "Allow": "GET, HEAD, OPTIONS"
       ]
       let response = HTTPURLResponse(
         url: requestURL,
@@ -468,6 +513,19 @@ final class BundleSchemeHandler: NSObject, WKURLSchemeHandler {
     }
 
     var relativePath = requestURL.path
+    if relativePath.contains("\\") || relativePath.contains("\0") {
+      let bad = Data("Bad Request".utf8)
+      let response = HTTPURLResponse(
+        url: requestURL,
+        statusCode: 400,
+        httpVersion: "HTTP/1.1",
+        headerFields: ["Content-Type": "text/plain; charset=utf-8"]
+      )!
+      urlSchemeTask.didReceive(response)
+      urlSchemeTask.didReceive(bad)
+      urlSchemeTask.didFinish()
+      return
+    }
     if relativePath.isEmpty || relativePath == "/" {
       relativePath = "/index.html"
     }
@@ -480,14 +538,19 @@ final class BundleSchemeHandler: NSObject, WKURLSchemeHandler {
       return
     }
 
-    let fileURL = root.appendingPathComponent(relativePath).standardizedFileURL
-    let rootPath = root.standardizedFileURL.path
+    let resolvedRoot = root.resolvingSymlinksInPath().standardizedFileURL
+    let fileURL = resolvedRoot.appendingPathComponent(relativePath).resolvingSymlinksInPath().standardizedFileURL
+    let rootPath = resolvedRoot.path
 
+    var isDir: ObjCBool = false
     guard (fileURL.path == rootPath || fileURL.path.hasPrefix(rootPath + "/")),
+          FileManager.default.fileExists(atPath: fileURL.path, isDirectory: &isDir),
+          !isDir.boolValue,
           let data = try? Data(contentsOf: fileURL) else {
       if !relativePath.hasPrefix("artworks/"),
+         !relativePath.hasPrefix("assets/"),
          (relativePath as NSString).pathExtension.isEmpty,
-         let indexData = try? Data(contentsOf: root.appendingPathComponent("index.html")) {
+         let indexData = try? Data(contentsOf: resolvedRoot.appendingPathComponent("index.html")) {
         sendResponse(data: indexData, mimeType: "text/html; charset=utf-8", url: requestURL, task: urlSchemeTask)
         return
       }
@@ -497,8 +560,7 @@ final class BundleSchemeHandler: NSObject, WKURLSchemeHandler {
         statusCode: 404,
         httpVersion: "HTTP/1.1",
         headerFields: [
-          "Content-Type": "text/plain; charset=utf-8",
-          "Access-Control-Allow-Origin": "*"
+          "Content-Type": "text/plain; charset=utf-8"
         ]
       )!
       urlSchemeTask.didReceive(response)
@@ -517,9 +579,6 @@ final class BundleSchemeHandler: NSObject, WKURLSchemeHandler {
     let headers: [String: String] = [
       "Content-Type": mimeType,
       "Content-Length": "\(data.count)",
-      "Access-Control-Allow-Origin": "*",
-      "Access-Control-Allow-Methods": "GET, HEAD, OPTIONS",
-      "Access-Control-Allow-Headers": "*",
       "Cache-Control": "no-cache"
     ]
     let response = HTTPURLResponse(
@@ -600,6 +659,11 @@ final class BundleSchemeHandler: NSObject, WKURLSchemeHandler {
       }
       window.addEventListener('error', function(e) {
         if (e && e.message) {
+          var isOpaqueScriptError = e.message === 'Script error.' && !e.filename && !e.lineno;
+          if (isOpaqueScriptError) {
+            pushEarly('warn', 'early-onerror', 'Opaker externer Skriptfehler abgefangen (Script error.)');
+            return;
+          }
           pushEarly('error', 'early-onerror', e.message + (e.filename ? ' (' + e.filename + ':' + e.lineno + ')' : ''));
           showErr(e.message);
         } else if (e && e.target && e.target.tagName) {
@@ -652,6 +716,14 @@ final class BundleSchemeHandler: NSObject, WKURLSchemeHandler {
 final class HapticBridge: NSObject, WKScriptMessageHandler {
   static let handlerName = "haptics"
 
+  #if os(iOS)
+  private let selectionGenerator = UISelectionFeedbackGenerator()
+  private let lightImpactGenerator = UIImpactFeedbackGenerator(style: .light)
+  private let mediumImpactGenerator = UIImpactFeedbackGenerator(style: .medium)
+  private let heavyImpactGenerator = UIImpactFeedbackGenerator(style: .heavy)
+  private let notificationGenerator = UINotificationFeedbackGenerator()
+  #endif
+
   func userContentController(
     _ userContentController: WKUserContentController,
     didReceive message: WKScriptMessage
@@ -670,37 +742,31 @@ final class HapticBridge: NSObject, WKScriptMessageHandler {
   }
 
   private func trigger(style: String) {
-    DispatchQueue.main.async {
+    DispatchQueue.main.async { [weak self] in
+      guard let self = self else { return }
       #if os(iOS)
       switch style {
       case "selection":
-        let generator = UISelectionFeedbackGenerator()
-        generator.prepare()
-        generator.selectionChanged()
+        self.selectionGenerator.prepare()
+        self.selectionGenerator.selectionChanged()
       case "light":
-        let generator = UIImpactFeedbackGenerator(style: .light)
-        generator.prepare()
-        generator.impactOccurred()
+        self.lightImpactGenerator.prepare()
+        self.lightImpactGenerator.impactOccurred()
       case "medium":
-        let generator = UIImpactFeedbackGenerator(style: .medium)
-        generator.prepare()
-        generator.impactOccurred()
+        self.mediumImpactGenerator.prepare()
+        self.mediumImpactGenerator.impactOccurred()
       case "heavy":
-        let generator = UIImpactFeedbackGenerator(style: .heavy)
-        generator.prepare()
-        generator.impactOccurred()
+        self.heavyImpactGenerator.prepare()
+        self.heavyImpactGenerator.impactOccurred()
       case "success":
-        let generator = UINotificationFeedbackGenerator()
-        generator.prepare()
-        generator.notificationOccurred(.success)
+        self.notificationGenerator.prepare()
+        self.notificationGenerator.notificationOccurred(.success)
       case "warning":
-        let generator = UINotificationFeedbackGenerator()
-        generator.prepare()
-        generator.notificationOccurred(.warning)
+        self.notificationGenerator.prepare()
+        self.notificationGenerator.notificationOccurred(.warning)
       case "error":
-        let generator = UINotificationFeedbackGenerator()
-        generator.prepare()
-        generator.notificationOccurred(.error)
+        self.notificationGenerator.prepare()
+        self.notificationGenerator.notificationOccurred(.error)
       default:
         break
       }

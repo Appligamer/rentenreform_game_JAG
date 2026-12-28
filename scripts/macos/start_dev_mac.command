@@ -46,6 +46,7 @@ done
 if [ -n "$NATIVE_APP" ]; then
     echo "  -> Starte kompilierte macOS App: $NATIVE_APP"
     open "$NATIVE_APP"
+    exit 0
 elif [ -d "/Applications/Xcode.app" ] && [ -d "GenerationZukunft_macOS.xcodeproj" ]; then
     echo "  -> Öffne GenerationZukunft_macOS.xcodeproj in Xcode (Cmd+R für natives macOS-Fenster)..."
     open "GenerationZukunft_macOS.xcodeproj"
@@ -128,9 +129,12 @@ if [ -n "$WEB_DIR" ] && command -v python3 >/dev/null 2>&1; then
 import socket
 for p in range(41735, 41760):
     with socket.socket() as s:
-        if s.connect_ex(("127.0.0.1", p)) != 0:
+        try:
+            s.bind(("127.0.0.1", p))
             print(p)
             break
+        except OSError:
+            continue
 ' 2>/dev/null || echo 41735)"
 
     echo "[3/3] Starte Offline-WebBundle ($WEB_DIR) im Vordergrund auf http://127.0.0.1:$PORT ..."

@@ -37,7 +37,7 @@ export function usePensionGame() {
   const [toasts, setToasts] = useState<ToastNotice[]>([]);
 
   const toastIdRef = useRef(1);
-  const toastTimersRef = useRef<Set<number>>(new Set());
+  const toastTimersRef = useRef<Map<number, number>>(new Map());
 
   useEffect(() => {
     const timers = toastTimersRef.current;
@@ -51,13 +51,18 @@ export function usePensionGame() {
     const id = toastIdRef.current++;
     setToasts((prev) => [...prev.slice(-2), { id, message, type }]);
     const timerId = window.setTimeout(() => {
-      toastTimersRef.current.delete(timerId);
+      toastTimersRef.current.delete(id);
       setToasts((prev) => prev.filter((t) => t.id !== id));
     }, 4200);
-    toastTimersRef.current.add(timerId);
+    toastTimersRef.current.set(id, timerId);
   }, []);
 
   const dismissToast = useCallback((id: number) => {
+    const timerId = toastTimersRef.current.get(id);
+    if (timerId !== undefined) {
+      window.clearTimeout(timerId);
+      toastTimersRef.current.delete(id);
+    }
     setToasts((prev) => prev.filter((t) => t.id !== id));
   }, []);
 

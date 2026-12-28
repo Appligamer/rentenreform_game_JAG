@@ -61,17 +61,21 @@ export const ConsoleLogOverlayTab: React.FC = () => {
       });
   }, [entries, filter, query]);
 
-  const envSnapshot = useMemo(() => {
-    if (typeof window === 'undefined') {
-      return { url: 'SSR', ua: 'Node', viewport: '-', rootChildren: 0, storageOk: false };
-    }
-    let storageOk = false;
+  const [storageOk, setStorageOk] = useState(false);
+
+  useEffect(() => {
     try {
       window.localStorage.setItem('__gz_probe__', '1');
       window.localStorage.removeItem('__gz_probe__');
-      storageOk = true;
+      setStorageOk(true);
     } catch {
-      storageOk = false;
+      setStorageOk(false);
+    }
+  }, []);
+
+  const envSnapshot = useMemo(() => {
+    if (typeof window === 'undefined') {
+      return { url: 'SSR', ua: 'Node', viewport: '-', rootChildren: 0, storageOk: false };
     }
     return {
       url: window.location.href,
@@ -80,7 +84,7 @@ export const ConsoleLogOverlayTab: React.FC = () => {
       rootChildren: document.getElementById('root')?.childElementCount ?? 0,
       storageOk,
     };
-  }, [entries.length]);
+  }, [entries, storageOk]);
 
   const handleCopyAll = async () => {
     const text = entries

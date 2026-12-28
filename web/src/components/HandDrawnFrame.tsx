@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useId, useState } from 'react';
 import { AVAILABLE_ARTWORKS } from 'virtual:available-artworks';
 import { PenTool } from 'lucide-react';
 
@@ -25,6 +25,12 @@ const EditorialVectorArtwork: React.FC<{ assetKey: string; title: string }> = ({
   assetKey,
   title,
 }) => {
+  const uid = useId();
+  const gkGlowId = `${uid}-gkGlow`;
+  const hlGlowId = `${uid}-hlGlow`;
+  const bullLineId = `${uid}-bullLine`;
+  const charBgId = `${uid}-charBg`;
+  const trophyBgId = `${uid}-trophyBg`;
   const filename = assetKey.split('/').pop() || '';
 
   if (filename.includes('generationenkapital')) {
@@ -36,13 +42,13 @@ const EditorialVectorArtwork: React.FC<{ assetKey: string; title: string }> = ({
         preserveAspectRatio="xMidYMid slice"
       >
         <defs>
-          <radialGradient id="gkGlow" cx="50%" cy="42%" r="60%">
+          <radialGradient id={gkGlowId} cx="50%" cy="42%" r="60%">
             <stop offset="0%" stopColor="#f59e0b" stopOpacity="0.28" />
             <stop offset="100%" stopColor="#09090b" stopOpacity="0" />
           </radialGradient>
         </defs>
         <rect width="240" height="130" fill="#0d0d10" />
-        <rect width="240" height="130" fill="url(#gkGlow)" />
+        <rect width="240" height="130" fill={`url(#${gkGlowId})`} />
         <path
           d="M24 102 L68 86 L108 92 L152 56 L188 44 L216 24"
           fill="none"
@@ -79,13 +85,13 @@ const EditorialVectorArtwork: React.FC<{ assetKey: string; title: string }> = ({
         preserveAspectRatio="xMidYMid slice"
       >
         <defs>
-          <radialGradient id="hlGlow" cx="50%" cy="35%" r="60%">
+          <radialGradient id={hlGlowId} cx="50%" cy="35%" r="60%">
             <stop offset="0%" stopColor="#38bdf8" stopOpacity="0.26" />
             <stop offset="100%" stopColor="#09090b" stopOpacity="0" />
           </radialGradient>
         </defs>
         <rect width="240" height="130" fill="#0c0e14" />
-        <rect width="240" height="130" fill="url(#hlGlow)" />
+        <rect width="240" height="130" fill={`url(#${hlGlowId})`} />
         <path
           d="M12 96 Q48 84 84 96 T156 96 T228 96"
           fill="none"
@@ -167,7 +173,7 @@ const EditorialVectorArtwork: React.FC<{ assetKey: string; title: string }> = ({
         preserveAspectRatio="xMidYMid slice"
       >
         <defs>
-          <linearGradient id="bullLine" x1="0%" y1="100%" x2="100%" y2="0%">
+          <linearGradient id={bullLineId} x1="0%" y1="100%" x2="100%" y2="0%">
             <stop offset="0%" stopColor="#38bdf8" />
             <stop offset="100%" stopColor="#34d399" />
           </linearGradient>
@@ -176,7 +182,7 @@ const EditorialVectorArtwork: React.FC<{ assetKey: string; title: string }> = ({
         <path
           d="M20 105 L66 84 L98 90 L146 46 L174 54 L214 22"
           fill="none"
-          stroke="url(#bullLine)"
+          stroke={`url(#${bullLineId})`}
           strokeWidth="3"
           strokeLinecap="round"
         />
@@ -223,12 +229,12 @@ const EditorialVectorArtwork: React.FC<{ assetKey: string; title: string }> = ({
         preserveAspectRatio="xMidYMid slice"
       >
         <defs>
-          <radialGradient id="charBg" cx="50%" cy="30%" r="70%">
+          <radialGradient id={charBgId} cx="50%" cy="30%" r="70%">
             <stop offset="0%" stopColor="#f59e0b" stopOpacity="0.22" />
             <stop offset="100%" stopColor="#121216" stopOpacity="1" />
           </radialGradient>
         </defs>
-        <rect width="120" height="120" fill="url(#charBg)" />
+        <rect width="120" height="120" fill={`url(#${charBgId})`} />
         <circle cx="60" cy="43" r="17" fill="#1e1e24" stroke="#f59e0b" strokeWidth="2" />
         <path
           d="M28 106 C28 80 42 68 60 68 C78 68 92 80 92 106"
@@ -249,12 +255,12 @@ const EditorialVectorArtwork: React.FC<{ assetKey: string; title: string }> = ({
         preserveAspectRatio="xMidYMid slice"
       >
         <defs>
-          <radialGradient id="trophyBg" cx="50%" cy="40%" r="65%">
+          <radialGradient id={trophyBgId} cx="50%" cy="40%" r="65%">
             <stop offset="0%" stopColor="#fbbf24" stopOpacity="0.3" />
             <stop offset="100%" stopColor="#111114" stopOpacity="1" />
           </radialGradient>
         </defs>
-        <rect width="120" height="120" fill="url(#trophyBg)" />
+        <rect width="120" height="120" fill={`url(#${trophyBgId})`} />
         <circle cx="60" cy="54" r="24" fill="#18181b" stroke="#fbbf24" strokeWidth="2.5" />
         <polygon
           points="60,38 64.5,48.5 76,49.5 67,57 69.8,68 60,62 50.2,68 53,57 44,49.5 55.5,48.5"
@@ -293,6 +299,11 @@ export const HandDrawnFrame: React.FC<HandDrawnFrameProps> = ({
   const [imageFailed, setImageFailed] = useState(false);
 
   const normalizedKey = normalizeAssetKey(assetPath);
+
+  useEffect(() => {
+    setImageLoaded(false);
+    setImageFailed(false);
+  }, [normalizedKey]);
   const hasRealFile = AVAILABLE_SET.has(normalizedKey);
   const imgSrc = `./${normalizedKey}`;
 

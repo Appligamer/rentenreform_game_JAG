@@ -220,7 +220,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 >
                   <span>Console Log</span>
                   {errorCount > 0 && (
-                    <span className="px-1.5 py-0.2 rounded bg-red-500/20 text-red-400 border border-red-500/30 font-mono text-[10px] tabular-nums">
+                    <span className="px-1.5 py-0.5 rounded bg-red-500/20 text-red-400 border border-red-500/30 font-mono text-[10px] tabular-nums">
                       {errorCount}
                     </span>
                   )}

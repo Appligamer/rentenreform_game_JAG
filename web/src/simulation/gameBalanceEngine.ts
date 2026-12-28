@@ -91,12 +91,14 @@ export function applyDecisionCardModifiers(
     structuralPensionLevelDelta: Number(
       (modifiers.structuralPensionLevelDelta + card.deltaPensionLevel).toFixed(2)
     ),
-    recurringFederalSubsidyDeltaMrd:
-      modifiers.recurringFederalSubsidyDeltaMrd + card.deltaFederalSubsidyMrd,
+    oneTimeFederalSubsidyStepMrd:
+      modifiers.oneTimeFederalSubsidyStepMrd + card.deltaFederalSubsidyMrd,
     marketBoostYearsRemaining: card.marketBoostYears
       ? Math.max(modifiers.marketBoostYearsRemaining, card.marketBoostYears)
       : modifiers.marketBoostYearsRemaining,
-    marketBoostPercent: card.marketBoostPercent ?? modifiers.marketBoostPercent,
+    marketBoostPercent: card.marketBoostPercent
+      ? Math.max(modifiers.marketBoostPercent, card.marketBoostPercent)
+      : modifiers.marketBoostPercent,
   };
 
   const nextMetrics: GameMetrics = {
@@ -150,7 +152,7 @@ export function resolveTurn(params: {
   const updatedRetirementShift =
     modifiers.retirementShiftMonths + (delta?.retirementAgeDeltaMonths ?? 0);
   const oneTimeSubsidyBump =
-    modifiers.recurringFederalSubsidyDeltaMrd + (delta?.federalSubsidyDeltaMrd ?? 0);
+    modifiers.oneTimeFederalSubsidyStepMrd + (delta?.federalSubsidyDeltaMrd ?? 0);
 
   const nextMacro = PensionMathEngine.stepYear(macro, {
     extraCapitalCreditMrd:
@@ -241,7 +243,7 @@ export function resolveTurn(params: {
   const nextModifiers: PolicyModifiers = {
     ...modifiers,
     extraCapitalCreditMrd: 0, // Einmal-Kredit verbraucht
-    recurringFederalSubsidyDeltaMrd: 0, // Einmal-Erhöhungsstufe im Bundeszuschuss verbucht
+    oneTimeFederalSubsidyStepMrd: 0, // Einmal-Erhöhungsstufe im Bundeszuschuss verbucht
     retirementShiftMonths: updatedRetirementShift,
     structuralContributionDelta: updatedStructuralRate,
     structuralPensionLevelDelta: updatedStructuralPension,
@@ -266,12 +268,17 @@ export function resolveTurn(params: {
       ? 'positive'
       : 'info';
 
+  const boostOverrodeShock =
+    Boolean(shock) && modifiers.marketBoostYearsRemaining > 0 && marketReturn > (shock?.returnPercent ?? -Infinity);
+
   const feedback: TurnFeedback = {
     year: nextMacro.year,
     headline: option
       ? `${macro.year}: '${option.label}' beschlossen.`
       : `Haushaltsjahr ${nextMacro.year} fortgeschrieben.`,
-    marketNote: shock
+    marketNote: boostOverrodeShock
+      ? `KI- & Tech-Boom federt '${shock!.label}' ab (angewandte Rendite ${marketReturn.toFixed(1)} %)`
+      : shock
       ? shock.label
       : modifiers.marketBoostYearsRemaining > 0
       ? `KI- & Tech-Boom hebt Fondsrendite auf ${marketReturn.toFixed(1)} %`

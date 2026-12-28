@@ -44,7 +44,7 @@ export const DECISION_CARDS: DecisionCard[] = [
   {
     id: 'card_retirement_68',
     title: 'Lebensarbeitszeit koppeln',
-    subtitle: '+12 Monate Eintrittsalter & -0,55 % Beitrag',
+    subtitle: '+12 Monate Eintrittsalter (demografische Entlastung)',
     description:
       'Schrittweise Anpassung der Regelaltersgrenze an die Lebenserwartung. Enorme Entlastung der Beitragszahler, aber unpopulär bei Senioren.',
     category: 'macro',
@@ -53,7 +53,7 @@ export const DECISION_CARDS: DecisionCard[] = [
       'Handzeichnung: Kalenderblatt, das nach vorne geblättert wird, daneben Wanderstock und Wegweiser in die Zukunft.',
     dimensions: '600 x 900 px (2:3 Ratio)',
     politicalCapitalCost: 30,
-    deltaContributionRate: -0.55,
+    deltaContributionRate: 0.0,
     deltaPensionLevel: 0.0,
     deltaGenerationFundMrd: 0,
     deltaRetirementAgeMonths: 12,

@@ -49,7 +49,7 @@ export interface PolicyModifiers {
   retirementShiftMonths: number; // Kumulierte Erhöhung Renteneintrittsalter (Monate)
   structuralContributionDelta: number; // Dauerhafte Entlastung/Belastung (%-Punkte)
   structuralPensionLevelDelta: number; // Dauerhafte Niveau-Verschiebung (%-Punkte)
-  recurringFederalSubsidyDeltaMrd: number; // Jährlicher Zusatz-Bundeszuschuss
+  oneTimeFederalSubsidyStepMrd: number; // Einmalige Erhöhungsstufe im Bundeszuschuss (wirkt über 3-%-Basis fort)
   marketBoostYearsRemaining: number; // Temporärer Rendite-Boost (z. B. Tech-Boom)
   marketBoostPercent: number;
   forceHaltelinie48: boolean;

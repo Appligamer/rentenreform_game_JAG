@@ -6,6 +6,35 @@
 
 ---
 
+## 2026-12-28
+
+### Behebung aller Audit-Befunde (HOCH & MITTEL)
+- **Ausfuehrungsrechte, Zeilenumbrueche & CI (`.github/workflows/main.yml`, `scripts/*`, `GenerationZukunft_Windows.bat`):**
+  - `chmod +x` (`0755`) fuer `scripts/build-web-and-sync.sh`, `scripts/macos/build_macos_app.sh`, `scripts/macos/start_dev_mac.command` und `scripts/ios/start_simulator_ios.command` gesetzt.
+  - `GenerationZukunft_Windows.bat` und `scripts/windows/build_windows_exe.ps1` gemaess `.gitattributes` auf `CRLF` konvertiert.
+  - `.github/workflows/main.yml`: macOS-Runner fuer `AppIcon.icon` (Xcode 26+) auf `macos-26` gepinnt.
+- **Apple macOS & iOS Haertung (`targets/ios/Resources/Info.plist`, `targets/macos/Entitlements/*`, `targets/apple-shared/BundleSchemeHandler.swift`, `GenerationZukunft_iOS.xcscheme`):**
+  - `CFBundleIconName = AppIcon` explizit in `targets/ios/Resources/Info.plist` ergaenzt; `<BuildableProductRunnable>` in `ProfileAction` von `GenerationZukunft_iOS.xcscheme` nachgezogen.
+  - `Release.entitlements` mit App Sandbox (`true`), `files.user-selected.read-write` (fuer `NSSavePanel`) und ohne `allow-unsigned-executable-memory` von `DebugProfile.entitlements` getrennt.
+  - `BundleSchemeHandler.swift`: `DispatchSemaphore(value: 16)`-Limit fuer Client-Sockets, `Access-Control-Allow-Origin: *` entfernt, HTTP-Methoden auf `GET`/`HEAD`/`OPTIONS` (`405`), UTF-8-/Pfad-Checks (`400`), Header-Limit (`431`), `resolvingSymlinksInPath()` + `!isDir`-Pruefung, `fonts.gstatic.com`-Stripping im Offline-Fallback, opakes `"Script error."`-Handling als `warn` sowie Wiederverwendung der iOS-`HapticBridge`-Generatoren.
+  - `scripts/macos/start_dev_mac.command`: `exit 0` nach Start der kompilierten macOS-App (kein Doppelstart) und Socket-`bind`-Check bei der Portwahl.
+- **Windows-Launcher & EXE-Packaging (`GenerationZukunft_Windows.bat`, `scripts/windows/build_windows_exe.ps1`, `targets/windows/src/LauncherHost.cs`):**
+  - `GenerationZukunft_Windows.bat`: `enabledelayedexpansion` entfernt (Pfade mit `!`), `HEAD`/`405`/`400`/`404`-Handling nachgezogen. Der Fallback-HTTP-Server per PowerShell blieb bewusst erhalten, damit der Windows-Starter auch ohne vorherige `.exe`-Kompilierung funktioniert.
+  - `build_windows_exe.ps1`: Klartext-`-PfxPassword` und `Exportable`-Flag entfernt, Self-Signed-Zertifikat auf explizites `-CreateDevCert` umgestellt, `X509Store` per `finally`/`Dispose()` geschlossen und doppeltes `WebBundle/` aus der portablen ZIP/Setup-Staging (`_web_staging`) entfernt.
+  - `LauncherHost.cs`: Single-Instance-Mutex mit `active_port.txt`, SHA-256-gesteuertes Entpacken mit Alt-Asset-Bereinigung (`.bundle_hash`), `HEAD`/`405`/`400`/`404`-Handling.
+- **Web-UI & Simulation (`Navbar.tsx`, `HandDrawnFrame.tsx`, `usePensionGame.ts`, `ConsoleLogOverlayTab.tsx`, `InteractiveTutorialDock.tsx`, `difficultyConfig.ts`, `gameBalanceEngine.ts`, `pensionEngine.ts`, `cardsData.ts`, `types.ts`):**
+  - `Navbar.tsx`: `py-0.2` auf `py-0.5` korrigiert; `HandDrawnFrame.tsx`: eindeutige SVG-IDs per `useId()` und State-Reset bei `assetPath`-Wechsel; `usePensionGame.ts`: `Map`-Timer-Cleanup in `dismissToast`; `ConsoleLogOverlayTab.tsx`: `localStorage`-Probe in `useEffect` und `envSnapshot`-Abhaengigkeit auf `entries`; `InteractiveTutorialDock.tsx`: redundantes `MotionConfig` entfernt.
+  - `difficultyConfig.ts`: `hardcore` strenger als `hard` (`ratePenaltyThreshold: 19.8`, `youthPenaltyMultiplier: 10.0`).
+  - `gameBalanceEngine.ts`, `types.ts`, `pensionEngine.ts`, `cardsData.ts`: `Math.max` fuer `marketBoostPercent`, ehrliche `marketNote` bei Boost-Override, `oneTimeFederalSubsidyStepMrd` umbenannt, `currentPensionValue` auf `42.52` EUR (DRV Juli 2026) inkl. neu kalibriertem `GRV_EXPENSE_CALIBRATION = 1.1236` aktualisiert, doppelte Beitragssatz-Entlastung auf `card_retirement_68` entfernt.
+- **Build & Zweifache Diagnose (beide Laeufe erfolgreich):**
+  - `npm run build:sync` (`web/dist`: `index.html` 2,20 kB, CSS 55,47 kB, JS 774,21 kB) gebaut und bitgleich nach `targets/macos/Resources/WebBundle` und `targets/ios/Resources/WebBundle` synchronisiert (`diff -qr` fehlerfrei).
+  - Zweimal geprueft: `test -x` & `bash -n` (alle 4 Shell-/Command-Skripte), Zeilenumbrueche (`CRLF` fuer `.bat`/`.ps1`, `LF` fuer `.sh`/`.command`), `tsc --noEmit` inkl. `--noUnusedLocals --noUnusedParameters`, XML/Plist/JSON/XIB/Scheme-Validierung, Klammer-Checks fuer Swift/C#, `bun audit` (148 Pakete, 0 Schwachstellen) sowie Build-/Lint-Check.
+  - Simulations-Verifikation: 2027-Basisbeitragssatz unveraendert (`39,32 EUR / 1,215 = 19,43 %` vs. `42,52 EUR / 1,1236 = 19,43 %`); 2033-Schock mit aktivem Tech-Boom liefert `9,8 %` samt angepasster `marketNote`; `Math.max` fuer `marketBoostPercent` bestaetigt.
+  - Einziger `innerHTML`-Grep-Treffer ist der per `escapeHtml` abgesicherte Fehler-Fallback in `BundleSchemeHandler.swift`.
+  - Offene Umgebungsgrenzen: `xcodebuild`, `actool`, `swiftc`, `csc.exe` und direkter Git-Push sind in der Linux-Sandbox nicht verfuegbar (native Builds laufen ueber GitHub Actions / lokales Xcode & Windows).
+
+---
+
 ## 2026-12-07
 
 ### Dynamische Apple-Farbsteuerung fuer macOS & iOS AppIcon (`AppIcon.icon`)
