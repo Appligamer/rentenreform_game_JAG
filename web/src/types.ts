@@ -99,6 +99,19 @@ export interface TurnFeedback {
   severity: 'info' | 'warning' | 'positive';
 }
 
+export interface TurnSummary {
+  fromYear: number;
+  toYear: number;
+  optionLabel: string;
+  feedback: TurnFeedback;
+  prevMacro: MacroState;
+  nextMacro: MacroState;
+  prevMetrics: GameMetrics;
+  nextMetrics: GameMetrics;
+  scoreDelta: number;
+  totalRounds: number;
+}
+
 export interface CitizenProfile {
   name: string;
   age: number;

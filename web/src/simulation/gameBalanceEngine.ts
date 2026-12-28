@@ -12,6 +12,11 @@ import {
 } from '../types';
 import { getDifficultyConfig } from './difficultyConfig';
 import { PensionMathEngine } from './pensionEngine';
+import {
+  clampTotalRounds,
+  DEFAULT_TOTAL_ROUNDS,
+  getTargetYear,
+} from '../utils/settings';
 
 interface TurnResolutionResult {
   nextMacro: MacroState;
@@ -37,7 +42,8 @@ export function createInitialMetrics(difficulty: DifficultyLevel): GameMetrics {
 function evaluateGameStatus(
   nextMacro: MacroState,
   nextMetrics: GameMetrics,
-  difficulty: DifficultyLevel
+  difficulty: DifficultyLevel,
+  targetYear: number
 ): { status: GameStatus; reason: GameOverReason } {
   const cfg = getDifficultyConfig(difficulty);
 
@@ -53,7 +59,7 @@ function evaluateGameStatus(
     return { status: 'game_over', reason: 'state_insolvency' };
   }
 
-  if (nextMacro.year >= 2045) {
+  if (nextMacro.year >= targetYear) {
     return { status: 'victory', reason: null };
   }
 
@@ -124,8 +130,11 @@ export function resolveTurn(params: {
   modifiers: PolicyModifiers;
   difficulty: DifficultyLevel;
   option?: DilemmaOption;
+  totalRounds?: number;
 }): TurnResolutionResult {
   const { macro, metrics, modifiers, difficulty, option } = params;
+  const clampedRounds = clampTotalRounds(params.totalRounds ?? DEFAULT_TOTAL_ROUNDS);
+  const targetYearLimit = getTargetYear(clampedRounds);
   const cfg = getDifficultyConfig(difficulty);
   const delta = option?.consequences;
   const cost = delta?.capitalCost ?? 0;
@@ -188,7 +197,9 @@ export function resolveTurn(params: {
 
   const youthChange = rateEffect + (delta?.youthDelta ?? 0);
 
-  const pensionDiff = nextMacro.pensionLevel - 48.0;
+  // Ab 2046 liegen keine Jahresdilemmata zum Gegensteuern mehr vor; das Erwartungsniveau folgt dem stabilisierten Nach-2045-Pfad (47,1 %)
+  const retireeBaseline = nextMacro.year <= 2045 ? 48.0 : 47.1;
+  const pensionDiff = nextMacro.pensionLevel - retireeBaseline;
   const pensionEffect =
     pensionDiff >= 0
       ? Math.min(2.0, pensionDiff * 3.0) * (metrics.retireeSatisfaction > 75 ? 0.35 : 1.0)
@@ -253,7 +264,8 @@ export function resolveTurn(params: {
   const { status: nextStatus, reason: gameOverReason } = evaluateGameStatus(
     nextMacro,
     nextMetrics,
-    difficulty
+    difficulty,
+    targetYearLimit
   );
 
   const severity: TurnFeedback['severity'] =

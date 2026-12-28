@@ -11,7 +11,17 @@ import { DesignerAssetExplorer } from './components/DesignerAssetExplorer';
 import { PlatformExportHub } from './components/PlatformExportHub';
 import { ConsoleLogOverlayTab } from './components/ConsoleLogOverlayTab';
 import { WelcomeScreen } from './components/WelcomeScreen';
+import { SettingsModal } from './components/SettingsModal';
 import { consoleLogger } from './utils/consoleLogger';
+import { soundEngine } from './utils/soundEffects';
+import { hapticEngine } from './utils/haptics';
+import {
+  AppSettings,
+  getTargetYear,
+  loadSettings,
+  resetSettings,
+  saveSettings,
+} from './utils/settings';
 import {
   clearScoreHistory,
   createRunId,
@@ -27,8 +37,15 @@ export default function App() {
   const [currentTab, setCurrentTab] = useState<AppTab>('game');
   const [devMode, setDevMode] = useState<boolean>(false);
   const [errorCount, setErrorCount] = useState<number>(0);
+  const [settings, setSettings] = useState<AppSettings>(() => loadSettings());
+  const [showSettingsModal, setShowSettingsModal] = useState<boolean>(false);
   const [scoreHistory, setScoreHistory] = useState<SavedRunScore[]>(() => loadScoreHistory());
   const runIdRef = useRef<string>(createRunId());
+
+  useEffect(() => {
+    soundEngine.setMuted(!settings.soundEnabled);
+    hapticEngine.setEnabled(settings.hapticsEnabled);
+  }, [settings.soundEnabled, settings.hapticsEnabled]);
 
   useEffect(() => {
     return consoleLogger.subscribe((entries) => {
@@ -50,8 +67,28 @@ export default function App() {
     });
   };
 
-  const game = usePensionGame();
+  const targetYear = getTargetYear(settings.totalRounds);
+  const game = usePensionGame(settings.totalRounds, settings.showTurnFeedbackModal);
   const diffConfig = getDifficultyConfig(game.difficulty);
+
+  const handleUpdateSettings = (patch: Partial<AppSettings>) => {
+    const next = saveSettings({ ...settings, ...patch });
+    if (patch.soundEnabled !== undefined) {
+      soundEngine.setMuted(!next.soundEnabled);
+      if (next.soundEnabled) soundEngine.playClick();
+    }
+    if (patch.hapticsEnabled !== undefined) {
+      hapticEngine.setEnabled(next.hapticsEnabled);
+    }
+    setSettings(next);
+  };
+
+  const handleResetSettings = () => {
+    const defaults = resetSettings();
+    soundEngine.setMuted(!defaults.soundEnabled);
+    hapticEngine.setEnabled(defaults.hapticsEnabled);
+    setSettings(defaults);
+  };
 
   // Laufende und abgeschlossene Scores automatisch für den nächsten Boot speichern
   useEffect(() => {
@@ -70,9 +107,11 @@ export default function App() {
         game.gameStatus === 'victory'
           ? calculateAwardTier(game.macro, game.metrics)
           : undefined,
+      totalRounds: settings.totalRounds,
+      targetYear,
     };
     setScoreHistory(upsertRunScore(entry));
-  }, [game.difficulty, game.gameStatus, game.macro, game.metrics]);
+  }, [game.difficulty, game.gameStatus, game.macro, game.metrics, settings.totalRounds, targetYear]);
 
   const handleRestartWithNewRun = () => {
     runIdRef.current = createRunId();
@@ -125,6 +164,9 @@ export default function App() {
           onToggleDevMode={handleToggleDevMode}
           score={game.metrics.score}
           errorCount={errorCount}
+          soundEnabled={settings.soundEnabled}
+          onToggleSound={() => handleUpdateSettings({ soundEnabled: !settings.soundEnabled })}
+          onOpenSettings={() => setShowSettingsModal(true)}
         />
       )}
 
@@ -163,6 +205,14 @@ export default function App() {
                 onToggleHaltelinie={game.toggleHaltelinie}
                 tutorialActive={tutorialActive}
                 onFinishTutorial={() => setTutorialActive(false)}
+                totalRounds={settings.totalRounds}
+                targetYear={targetYear}
+                showTurnFeedbackModal={settings.showTurnFeedbackModal}
+                lastTurnSummary={game.lastTurnSummary}
+                onDismissTurnSummary={game.clearLastTurnSummary}
+                onSetShowTurnFeedbackModal={(show) =>
+                  handleUpdateSettings({ showTurnFeedbackModal: show })
+                }
               />
             )}
 
@@ -178,6 +228,16 @@ export default function App() {
           </>
         )}
       </main>
+
+      <SettingsModal
+        open={showSettingsModal}
+        settings={settings}
+        currentYear={game.macro.year}
+        onClose={() => setShowSettingsModal(false)}
+        onUpdateSettings={handleUpdateSettings}
+        onResetDefaults={handleResetSettings}
+        onRestartCampaign={handleRestartWithNewRun}
+      />
 
       <ToastBanner toasts={game.toasts} onDismiss={game.dismissToast} />
 

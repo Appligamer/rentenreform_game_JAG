@@ -10,6 +10,7 @@ import {
   GameStatus,
   MacroState,
   TurnFeedback,
+  TurnSummary,
 } from '../types';
 import { getDifficultyConfig } from '../simulation/difficultyConfig';
 import { AppleRadialGauge } from './AppleRadialGauge';
@@ -18,6 +19,7 @@ import { DilemmaPanel } from './game/DilemmaPanel';
 import { ReformCardDeck } from './game/ReformCardDeck';
 import { TrajectoryChart } from './game/TrajectoryChart';
 import { GameResultModal } from './game/GameResultModal';
+import { TurnFeedbackModal } from './game/TurnFeedbackModal';
 import { DevSandboxDrawer } from './game/DevSandboxDrawer';
 import {
   InteractiveTutorialDock,
@@ -50,6 +52,12 @@ interface GameChallengeScreenProps {
   onToggleHaltelinie: () => void;
   tutorialActive?: boolean;
   onFinishTutorial?: () => void;
+  totalRounds: number;
+  targetYear: number;
+  showTurnFeedbackModal: boolean;
+  lastTurnSummary: TurnSummary | null;
+  onDismissTurnSummary: () => void;
+  onSetShowTurnFeedbackModal: (show: boolean) => void;
 }
 
 interface TutorialSectionFrameProps {
@@ -122,6 +130,12 @@ export const GameChallengeScreen: React.FC<GameChallengeScreenProps> = ({
   onToggleHaltelinie,
   tutorialActive = false,
   onFinishTutorial,
+  totalRounds,
+  targetYear,
+  showTurnFeedbackModal,
+  lastTurnSummary,
+  onDismissTurnSummary,
+  onSetShowTurnFeedbackModal,
 }) => {
   const [tutorialStep, setTutorialStep] = useState<number>(0);
   const zoneRefs = useRef<Partial<Record<TutorialZoneId, HTMLDivElement | null>>>({});
@@ -200,8 +214,19 @@ export const GameChallengeScreen: React.FC<GameChallengeScreenProps> = ({
           macro={macro}
           metrics={metrics}
           difficulty={difficulty}
+          totalRounds={totalRounds}
+          targetYear={targetYear}
           onRestartGame={onRestartGame}
         />
+
+        {gameStatus === 'playing' && (
+          <TurnFeedbackModal
+            summary={lastTurnSummary}
+            showFuturePopups={showTurnFeedbackModal}
+            onContinue={onDismissTurnSummary}
+            onSetShowFuturePopups={onSetShowTurnFeedbackModal}
+          />
+        )}
 
         <TutorialSectionFrame
           zoneId="hud"
@@ -218,6 +243,7 @@ export const GameChallengeScreen: React.FC<GameChallengeScreenProps> = ({
             onDifficultyChange={onDifficultyChange}
             onRestartGame={onRestartGame}
             lastFeedback={lastFeedback}
+            targetYear={targetYear}
           />
         </TutorialSectionFrame>
 
@@ -317,7 +343,7 @@ export const GameChallengeScreen: React.FC<GameChallengeScreenProps> = ({
             zoneRefs.current.chart = el;
           }}
         >
-          <TrajectoryChart history={history} difficulty={difficulty} />
+          <TrajectoryChart history={history} difficulty={difficulty} targetYear={targetYear} />
         </TutorialSectionFrame>
 
         {devMode && (

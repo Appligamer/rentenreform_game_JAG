@@ -17,6 +17,8 @@ interface GameResultModalProps {
   macro: MacroState;
   metrics: GameMetrics;
   difficulty: DifficultyLevel;
+  totalRounds: number;
+  targetYear: number;
   onRestartGame: () => void;
 }
 
@@ -26,6 +28,8 @@ export const GameResultModal: React.FC<GameResultModalProps> = ({
   macro,
   metrics,
   difficulty,
+  totalRounds,
+  targetYear,
   onRestartGame,
 }) => {
   if (gameStatus === 'playing') return null;
@@ -49,7 +53,7 @@ export const GameResultModal: React.FC<GameResultModalProps> = ({
             <div className="flex flex-wrap items-center justify-center gap-2 text-xs font-mono font-semibold text-red-400">
               <span>Simulation gescheitert</span>
               <span aria-hidden="true" className="h-3 w-px bg-red-400/35" />
-              <span>Jahr {macro.year}</span>
+              <span>Jahr {macro.year} / {targetYear}</span>
               <span aria-hidden="true" className="h-3 w-px bg-red-400/35" />
               <span>Modus {difficultyLabel}</span>
             </div>
@@ -125,7 +129,7 @@ export const GameResultModal: React.FC<GameResultModalProps> = ({
             Generationenvertrag erfolgreich durch den Peak geführt
           </h2>
           <p className="text-xs text-[#86868b] mt-1">
-            Deutschland hat das Zieljahr 2045 mit stabiler Altersvorsorge erreicht.
+            Deutschland hat das Zieljahr {targetYear} nach {totalRounds} Runden mit stabiler Altersvorsorge erreicht.
           </p>
         </div>
 
@@ -145,7 +149,7 @@ export const GameResultModal: React.FC<GameResultModalProps> = ({
             <div className="text-emerald-400 text-sm font-bold">{macro.contributionRate.toFixed(1)} %</div>
           </div>
           <div>
-            <div className="text-[#86868b] text-[10px]">Fonds 2045</div>
+            <div className="text-[#86868b] text-[10px]">Fonds {targetYear}</div>
             <div className="text-amber-400 text-sm font-bold">{macro.generationCapitalFund.toFixed(0)} Mrd. €</div>
           </div>
           <div>
@@ -153,7 +157,7 @@ export const GameResultModal: React.FC<GameResultModalProps> = ({
             <div className="text-sky-400 text-sm font-bold">{macro.pensionLevel.toFixed(1)} %</div>
           </div>
           <div>
-            <div className="text-[#86868b] text-[10px]">Score</div>
+            <div className="text-[#86868b] text-[10px]">Score ({totalRounds} Rd.)</div>
             <div className="text-white text-sm font-bold">{metrics.score}</div>
           </div>
         </div>

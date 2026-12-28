@@ -11,6 +11,8 @@ export interface SavedRunScore {
   pensionLevel: number;
   generationCapitalFund: number;
   awardTier?: AwardTier;
+  totalRounds?: number;
+  targetYear?: number;
 }
 
 const STORAGE_KEY = 'gz_score_history_v1';

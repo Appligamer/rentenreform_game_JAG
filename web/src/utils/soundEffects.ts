@@ -24,6 +24,11 @@ class GameSoundEngine {
     return this.muted;
   }
 
+  setMuted(muted: boolean) {
+    this.muted = muted;
+    return this.muted;
+  }
+
   isMuted() {
     return this.muted;
   }

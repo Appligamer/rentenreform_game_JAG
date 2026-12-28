@@ -10,6 +10,7 @@ import {
   PolicyModifiers,
   ToastNotice,
   TurnFeedback,
+  TurnSummary,
 } from '../types';
 import { PensionMathEngine } from '../simulation/pensionEngine';
 import { DECISION_CARDS } from '../data/cardsData';
@@ -21,8 +22,13 @@ import {
 } from '../simulation/gameBalanceEngine';
 import { soundEngine } from '../utils/soundEffects';
 import { hapticEngine } from '../utils/haptics';
+import { clampTotalRounds, DEFAULT_TOTAL_ROUNDS } from '../utils/settings';
 
-export function usePensionGame() {
+export function usePensionGame(
+  totalRounds: number = DEFAULT_TOTAL_ROUNDS,
+  showTurnFeedbackModal: boolean = true
+) {
+  const effectiveRounds = clampTotalRounds(totalRounds);
   const [difficulty, setDifficulty] = useState<DifficultyLevel>('hard');
   const [gameStatus, setGameStatus] = useState<GameStatus>('playing');
   const [gameOverReason, setGameOverReason] = useState<GameOverReason>(null);
@@ -34,6 +40,7 @@ export function usePensionGame() {
   const [metrics, setMetrics] = useState<GameMetrics>(() => createInitialMetrics('hard'));
   const [playedCardIds, setPlayedCardIds] = useState<string[]>([]);
   const [lastFeedback, setLastFeedback] = useState<TurnFeedback | null>(null);
+  const [lastTurnSummary, setLastTurnSummary] = useState<TurnSummary | null>(null);
   const [toasts, setToasts] = useState<ToastNotice[]>([]);
 
   const toastIdRef = useRef(1);
@@ -79,6 +86,7 @@ export function usePensionGame() {
       setGameStatus('playing');
       setGameOverReason(null);
       setLastFeedback(null);
+      setLastTurnSummary(null);
       setMetrics(createInitialMetrics(targetDiff));
     },
     []
@@ -133,6 +141,7 @@ export function usePensionGame() {
         modifiers,
         difficulty,
         option,
+        totalRounds: effectiveRounds,
       });
 
       setMacro(result.nextMacro);
@@ -144,16 +153,33 @@ export function usePensionGame() {
       if (result.nextStatus === 'game_over') {
         soundEngine.playAlert();
         hapticEngine.error();
+        setLastTurnSummary(null);
         setGameStatus('game_over');
         setGameOverReason(result.gameOverReason);
       } else if (result.nextStatus === 'victory') {
         soundEngine.playVictory();
         hapticEngine.success();
+        setLastTurnSummary(null);
         setGameStatus('victory');
         setGameOverReason(null);
+      } else if (showTurnFeedbackModal) {
+        setLastTurnSummary({
+          fromYear: macro.year,
+          toYear: result.nextMacro.year,
+          optionLabel: option ? option.label : 'Haushaltsfortschreibung ohne Zusatzbeschluss',
+          feedback: result.feedback,
+          prevMacro: macro,
+          nextMacro: result.nextMacro,
+          prevMetrics: metrics,
+          nextMetrics: result.nextMetrics,
+          scoreDelta: result.nextMetrics.score - metrics.score,
+          totalRounds: effectiveRounds,
+        });
+      } else {
+        setLastTurnSummary(null);
       }
     },
-    [difficulty, gameStatus, macro, metrics, modifiers, pushToast]
+    [difficulty, effectiveRounds, gameStatus, macro, metrics, modifiers, pushToast, showTurnFeedbackModal]
   );
 
   const handlePlayCard = useCallback(
@@ -200,6 +226,10 @@ export function usePensionGame() {
     setModifiers((prev) => ({ ...prev, forceHaltelinie48: !prev.forceHaltelinie48 }));
   }, []);
 
+  const clearLastTurnSummary = useCallback(() => {
+    setLastTurnSummary(null);
+  }, []);
+
   return {
     difficulty,
     gameStatus,
@@ -212,6 +242,8 @@ export function usePensionGame() {
     playedCardIds,
     currentDilemma,
     lastFeedback,
+    lastTurnSummary,
+    clearLastTurnSummary,
     toasts,
     dismissToast,
     pushToast,

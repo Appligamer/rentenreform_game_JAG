@@ -33,6 +33,22 @@
   - Einziger `innerHTML`-Grep-Treffer ist der per `escapeHtml` abgesicherte Fehler-Fallback in `BundleSchemeHandler.swift`.
   - Offene Umgebungsgrenzen: `xcodebuild`, `actool`, `swiftc`, `csc.exe` und direkter Git-Push sind in der Linux-Sandbox nicht verfuegbar (native Builds laufen ueber GitHub Actions / lokales Xcode & Windows).
 
+### Einstellungsmenue, Runden-Rueckmeldungs-Popup & variable Rundenzahl (10-40)
+- **Einstellungs-Persistenz & Button (`web/src/utils/settings.ts`, `web/src/components/Navbar.tsx`, `web/src/utils/soundEffects.ts`, `web/src/App.tsx`):**
+  - `gz_settings_v1` in `localStorage` (`try/catch`-geschuetzt) speichert `showTurnFeedbackModal` (Standard `true`), `soundEnabled`, `hapticsEnabled` und `totalRounds` (`10` bis `40`, Standard `19` fuer `2026-2045`).
+  - `Navbar.tsx`: einzelner `Settings`-Icon-Button direkt neben dem bestehenden Ton-Button; Ton-Status zentral ueber `App.tsx` und `soundEngine.setMuted(muted)` synchronisiert (keine Layout-Aenderung am restlichen Spielfeld).
+- **Einstellungsmenue & Runden-Popup (`web/src/components/SettingsModal.tsx`, `web/src/components/game/TurnFeedbackModal.tsx`, `web/src/types.ts`, `web/src/hooks/usePensionGame.ts`):**
+  - `SettingsModal.tsx`: Apple-Dark-Mode-Dialog (`#161617`, Hairline-Borders, `Escape`/Backdrop-Schliessen) mit cleanem Slider fuer die Gesamt-Rundenzahl (`10` bis `40`, Live-Anzeige von Runden und Zieljahr, Neustart-Hinweis falls Zieljahr bereits ueberschritten), Schaltern fuer Runden-Popup, Soundeffekte und Haptik sowie **Standardwerte**-Reset.
+  - `TurnFeedbackModal.tsx`: erscheint nach `handleSelectDilemmaOption` ausschliesslich waehrend `gameStatus === 'playing'` (keine Kollision mit `GameResultModal`), zeigt eine eigene **Reaktion der Bevoelkerung** fuer Jugend/Erwerbstaetige und Senioren/Rentner (Stimmungslabel, SVG-Fortschrittsbalken ohne Inline-Styles, Punkte-Delta und konkrete Ursache), darunter ein ausgerichtetes 2-Spalten-Raster mit vollstaendig lesbaren Kennzahlen in einheitlicher `de-DE`-Formatierung (`Pp.`, `Mrd. €`, `Mon.`, `Pkt.`, Tausenderpunkte), `marketNote`, Auswirkungshinweise und eine kontrollierte Checkbox zum kuenftigen Ausblenden.
+  - `SettingsModal.tsx`: Slider-Track und -Thumb fuer Safari/`WKWebView`/Chrome vertikal exakt zentriert und Rand-Labels umbruchssicher formatiert.
+- **Dynamische Rundenzahl, Score-Anzeige & Nach-2045-Stabilisierung (`web/src/simulation/gameBalanceEngine.ts`, `web/src/simulation/pensionEngine.ts`, `web/src/components/game/CampaignHud.tsx`, `TrajectoryChart.tsx`, `GameResultModal.tsx`, `WelcomeScreen.tsx`, `scoreHistory.ts`):**
+  - `resolveTurn` / `evaluateGameStatus` werten `targetYear = 2026 + totalRounds` dynamisch aus; `CampaignHud`, `TrajectoryChart` (dynamische X-Achse & Ticks), `GameResultModal` und `WelcomeScreen` (inkl. optionaler Felder `totalRounds`/`targetYear` in `SavedRunScore`) zeigen Zieljahr und Rundenanzahl neben dem Score an.
+  - `pensionEngine.ts` und `gameBalanceEngine.ts`: `2026-2045` bleibt unveraendert; ab `2046` stabilisiert sich der gesetzliche Nach-2039-Gleitpfad auf `47,1 %` (passend zum `retireeBaseline`-Erwartungswert), sodass auch 20- bis 40-Runden-Kampagnen ohne Dilemmata nach 2044 gewinnbar bleiben.
+- **Build & Abschluss-Diagnose:**
+  - `npm run build:sync` (`web/dist`: `index.html` 2,20 kB, CSS 60,91 kB, JS 806,73 kB) bitgleich nach `targets/macos/Resources/WebBundle` und `targets/ios/Resources/WebBundle` synchronisiert (`diff -qr` fehlerfrei).
+  - Simulationslauf verifiziert: `10` Runden (`2036`, `victory`, Score `1209`), `19` Runden (`2045`, `victory`, Score `2608`), `40` Runden (`2066`, `victory`, Score `7900`).
+  - Vollstaendige Diagnose (Rechte, `bash -n`, CRLF/LF, `diff -qr`, `tsc --noEmit --noUnusedLocals --noUnusedParameters`, XML/Plist/JSON/XIB/Scheme, Unicode-/Security-Scans, `compile_applet` & `lint_applet`) ohne Fehler bestanden.
+
 ---
 
 ## 2026-12-07

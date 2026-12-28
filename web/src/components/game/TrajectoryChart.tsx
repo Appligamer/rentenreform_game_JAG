@@ -6,9 +6,14 @@ import { ChevronDown, ChevronUp, TrendingUp } from 'lucide-react';
 interface TrajectoryChartProps {
   history: MacroState[];
   difficulty: DifficultyLevel;
+  targetYear: number;
 }
 
-export const TrajectoryChart: React.FC<TrajectoryChartProps> = ({ history, difficulty }) => {
+export const TrajectoryChart: React.FC<TrajectoryChartProps> = ({
+  history,
+  difficulty,
+  targetYear,
+}) => {
   const [showTable, setShowTable] = useState(false);
   const cfg = getDifficultyConfig(difficulty);
 
@@ -26,8 +31,12 @@ export const TrajectoryChart: React.FC<TrajectoryChartProps> = ({ history, diffi
   const minRate = 17.0;
   const maxRate = Math.max(23.5, cfg.maxContributionRate + 0.6);
 
+  const latest = history[history.length - 1];
+  const chartEndYear = Math.max(targetYear, latest.year);
+  const spanYears = Math.max(1, chartEndYear - 2026);
+
   const toX = (year: number) =>
-    padLeft + ((year - 2026) / (2045 - 2026)) * chartW;
+    padLeft + ((year - 2026) / spanYears) * chartW;
   const toYRate = (rate: number) =>
     padTop + chartH - ((Math.min(maxRate, Math.max(minRate, rate)) - minRate) / (maxRate - minRate)) * chartH;
 
@@ -36,7 +45,11 @@ export const TrajectoryChart: React.FC<TrajectoryChartProps> = ({ history, diffi
     .join(' ');
 
   const maxLineY = toYRate(cfg.maxContributionRate);
-  const latest = history[history.length - 1];
+  const tickSet = new Set<number>([2026, chartEndYear]);
+  for (let i = 1; i <= 3; i++) {
+    tickSet.add(Math.round(2026 + (spanYears * i) / 4));
+  }
+  const xTicks = Array.from(tickSet).sort((a, b) => a - b);
 
   return (
     <section className="p-6 rounded-2xl apple-glass space-y-4">
@@ -160,7 +173,7 @@ export const TrajectoryChart: React.FC<TrajectoryChartProps> = ({ history, diffi
           ))}
 
           {/* X-Achse Jahre */}
-          {[2026, 2030, 2035, 2040, 2045].map((yr) => (
+          {xTicks.map((yr) => (
             <text
               key={yr}
               x={toX(yr)}

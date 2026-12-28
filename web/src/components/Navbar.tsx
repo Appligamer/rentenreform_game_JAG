@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Volume2, VolumeX, Shield, Lock, Terminal } from 'lucide-react';
+import { Volume2, VolumeX, Shield, Lock, Terminal, Settings } from 'lucide-react';
 import { soundEngine } from '../utils/soundEffects';
 import { hapticEngine } from '../utils/haptics';
 
@@ -14,6 +14,9 @@ interface NavbarProps {
   onToggleDevMode: () => void;
   score: number;
   errorCount?: number;
+  soundEnabled: boolean;
+  onToggleSound: () => void;
+  onOpenSettings: () => void;
 }
 
 const FOCUS_RING =
@@ -28,9 +31,11 @@ export const Navbar: React.FC<NavbarProps> = ({
   onToggleDevMode,
   score,
   errorCount = 0,
+  soundEnabled,
+  onToggleSound,
+  onOpenSettings,
 }) => {
   const [logoClicks, setLogoClicks] = useState(0);
-  const [muted, setMuted] = useState(soundEngine.isMuted());
   const [showSecretModal, setShowSecretModal] = useState(false);
   const [passcodeInput, setPasscodeInput] = useState('');
   const [passcodeError, setPasscodeError] = useState(false);
@@ -81,9 +86,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 
   const toggleSound = () => {
     hapticEngine.selection();
-    const isNowMuted = soundEngine.toggleMute();
-    setMuted(isNowMuted);
-    if (!isNowMuted) soundEngine.playClick();
+    onToggleSound();
   };
 
   const handlePasscodeSubmit = (e: React.FormEvent) => {
@@ -237,14 +240,27 @@ export const Navbar: React.FC<NavbarProps> = ({
             <button
               type="button"
               onClick={toggleSound}
-              aria-label={muted ? 'Ton aktivieren' : 'Ton stummschalten'}
+              aria-label={soundEnabled ? 'Ton stummschalten' : 'Ton aktivieren'}
               className={`p-2 text-[#86868b] hover:text-white hover:bg-white/5 transition-colors duration-150 cursor-pointer ${FOCUS_RING}`}
             >
-              {muted ? (
-                <VolumeX className="w-4 h-4 text-red-400" />
-              ) : (
+              {soundEnabled ? (
                 <Volume2 className="w-4 h-4" />
+              ) : (
+                <VolumeX className="w-4 h-4 text-red-400" />
               )}
+            </button>
+
+            <button
+              type="button"
+              onClick={() => {
+                hapticEngine.selection();
+                onOpenSettings();
+              }}
+              aria-label="Einstellungen öffnen"
+              title="Einstellungen"
+              className={`p-2 text-[#86868b] hover:text-white hover:bg-white/5 transition-colors duration-150 cursor-pointer ${FOCUS_RING}`}
+            >
+              <Settings className="w-4 h-4" />
             </button>
 
             {devMode ? (

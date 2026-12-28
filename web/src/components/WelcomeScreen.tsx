@@ -41,6 +41,7 @@ function getDifficultyLabel(diff: SavedRunScore['difficulty']): string {
 }
 
 function getStatusText(entry: SavedRunScore): { label: string; colorClass: string } {
+  const goalYear = entry.targetYear ?? 2045;
   if (entry.status === 'victory') {
     const tier =
       entry.awardTier === 'gold'
@@ -48,7 +49,7 @@ function getStatusText(entry: SavedRunScore): { label: string; colorClass: strin
         : entry.awardTier === 'silver'
         ? 'Silber'
         : 'Bronze';
-    return { label: `Sieg 2045 (${tier})`, colorClass: 'text-emerald-400' };
+    return { label: `Sieg ${goalYear} (${tier})`, colorClass: 'text-emerald-400' };
   }
   if (entry.status === 'game_over') {
     return { label: `Gescheitert (${entry.year})`, colorClass: 'text-rose-400' };
@@ -192,7 +193,7 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({
                 <div className="text-lg font-extrabold text-white mt-0.5">{scores.length}</div>
               </div>
               <div className="p-3.5 rounded-xl bg-black/50 border border-white/10">
-                <div className="text-[#86868b] text-[11px]">Siege (2045)</div>
+                <div className="text-[#86868b] text-[11px]">Siege</div>
                 <div className="text-lg font-extrabold text-emerald-400 mt-0.5">{victoryCount}</div>
               </div>
             </div>
@@ -227,7 +228,9 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({
                     </div>
 
                     <div className="text-left sm:text-right font-mono tabular-nums shrink-0">
-                      <span className="text-[11px] text-[#86868b] mr-1.5">Score</span>
+                      <span className="text-[11px] text-[#86868b] mr-1.5">
+                        Score{entry.totalRounds ? ` (${entry.totalRounds} Rd.)` : ''}
+                      </span>
                       <strong className="text-base text-amber-400">{entry.score}</strong>
                     </div>
                   </div>

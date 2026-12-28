@@ -112,7 +112,9 @@ export class PensionMathEngine {
       const yearsWithoutLock = Math.max(1, nextYear - 2026);
       basePensionLevel = Math.max(44.5, 48.0 - 0.16 * Math.min(12, yearsWithoutLock));
     } else if (nextYear > 2039) {
-      basePensionLevel = Math.max(45.5, 48.0 - 0.15 * (nextYear - 2039));
+      // Langfristige Stabilisierung ab 2045 auf dem Niveau 47,1 % (2026-2045 unverändert)
+      const legalGlideYears = Math.min(6, nextYear - 2039);
+      basePensionLevel = Math.max(47.1, 48.0 - 0.15 * legalGlideYears);
     }
 
     const finalPensionLevel = Number(

@@ -10,6 +10,7 @@ interface CampaignHudProps {
   onDifficultyChange: (diff: DifficultyLevel) => void;
   onRestartGame: () => void;
   lastFeedback: TurnFeedback | null;
+  targetYear: number;
 }
 
 export const CampaignHud: React.FC<CampaignHudProps> = ({
@@ -19,6 +20,7 @@ export const CampaignHud: React.FC<CampaignHudProps> = ({
   onDifficultyChange,
   onRestartGame,
   lastFeedback,
+  targetYear,
 }) => {
   const cfg = getDifficultyConfig(difficulty);
 
@@ -43,7 +45,7 @@ export const CampaignHud: React.FC<CampaignHudProps> = ({
         <div className="space-y-1.5">
           <div className="flex flex-wrap items-center gap-2 text-xs font-mono text-[#86868b]">
             <span className="font-bold text-amber-400 tabular-nums">
-              Jahr {macro.year} / 2045
+              Jahr {macro.year} / {targetYear}
             </span>
             <span aria-hidden="true" className="h-3 w-px bg-white/15" />
             <span className="text-white font-semibold">{getPhaseName(macro.year)}</span>
