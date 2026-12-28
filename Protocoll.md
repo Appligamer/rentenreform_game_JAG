@@ -70,6 +70,7 @@
   - `.github/workflows/main.yml`: Tag-Trigger (`v*`), Inno-Setup-Bereitstellung, Artefakt-Verifikation inkl. `SHA256SUMS.txt` sowie automatischer `release`-Job (`softprops/action-gh-release@v2`, `permissions: contents: write`) fuer Windows-`.exe`, portables ZIP, Setup-EXE und macOS-`.app.zip`.
   - Version einheitlich auf `1.1.0` (Build `2`) in `package.json`, `targets/macos/Configs/AppInfo.xcconfig` und `GenerationZukunft_iOS.xcodeproj/project.pbxproj` angehoben.
   - Release Notes unter `docs/RELEASE_NOTES_v1.1.0.md` angelegt und `README.md` auf den automatisierten Release-Prozess aktualisiert.
+- **npm-`ERESOLVE`-Konflikt behoben (`package.json`):** `esbuild` von `^0.25.0` auf `^0.28.0` angehoben (passend zu `vite@8.4.6` und `tsx@4.23.16`), damit `npm install` unter Ubuntu und in GitHub Actions fehlerfrei durchlaeuft.
 
 ---
 
